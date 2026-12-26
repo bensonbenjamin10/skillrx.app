@@ -1,0 +1,1563 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "allergy-anaphylaxis-food-urticaria",
+    "title": "Allergy in children: anaphylaxis, hives, food, drugs, nose and skin",
+    "chapter": 190,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 21
+      }
+    ],
+    "aliases": [
+      "Anaphylactic shock",
+      "Hives",
+      "Food allergy",
+      "Milk allergy",
+      "Eczema",
+      "Bee sting allergy",
+      "Hay fever",
+      "Vernal conjunctivitis",
+      "FPIES",
+      "Hereditary angioedema",
+      "Adrenaline IM dose",
+      "Drug rash"
+    ],
+    "alsoCovers": [
+      182,
+      183,
+      184,
+      186,
+      187,
+      188,
+      189,
+      191,
+      192,
+      193
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "World Allergy Organization: anaphylaxis guidance (2020)",
+      "NICE NG258: anaphylaxis, assessment and referral after treatment (2026)",
+      "Resuscitation Council UK: emergency treatment of anaphylaxis (2021)",
+      "IAP Standard Treatment Guidelines 2022: urticaria",
+      "IAP Standard Treatment Guidelines 2022: cow's milk protein allergy",
+      "IAP Standard Treatment Guidelines 2022: allergic rhinitis",
+      "IAP Standard Treatment Guidelines 2022: allergic conjunctivitis",
+      "WAO: hereditary angioedema (2025)",
+      "Skin Allergy Research Society: atopic dermatitis in India (2026)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-alg-qdose",
+    "q-alg-qhives"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-alg-ana",
+      "level": 1,
+      "text": "Anaphylaxis: thigh first, questions later",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-alg-def",
+      "content": [
+        {
+          "text": "Anaphylaxis is an allergic reaction that reaches the "
+        },
+        {
+          "text": "airway, breathing or circulation",
+          "bold": true
+        },
+        {
+          "text": ". It builds over minutes, seldom beyond 2 hours. In children food leads, then stings and drugs. The child dies of a closed airway, tight bronchi or an empty circulation, often within the first hour."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-alg-crit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Skin or lips",
+              "bold": true
+            },
+            {
+              "text": " (hives, flush, swelling) that came on suddenly, "
+            },
+            {
+              "text": "plus one",
+              "bold": true
+            },
+            {
+              "text": ": wheeze, stridor or low oxygen; low pressure or collapse; severe cramps or repeated vomiting."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "After a "
+            },
+            {
+              "text": "known or very likely trigger",
+              "bold": true
+            },
+            {
+              "text": ": sudden low pressure, bronchospasm or throat swelling, "
+            },
+            {
+              "text": "even with clear skin",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-alg-baby",
+      "content": "A baby cannot say that his throat feels tight. Look for a hoarse cry, sudden drooling, repeated vomiting, going limp or going quiet minutes after a feed or an injection. One or two reactions in ten show no rash."
+    },
+    {
+      "type": "table",
+      "id": "b-alg-dose",
+      "caption": "IM adrenaline 1 mg/mL (1:1,000): 0.01 mg/kg into the outer thigh",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Dose",
+        "Volume"
+      ],
+      "rows": [
+        {
+          "id": "r-d10",
+          "cells": [
+            "10 kg",
+            "0.1 mg",
+            [
+              {
+                "text": "0.1 mL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d15",
+          "cells": [
+            "15 kg",
+            "0.15 mg",
+            [
+              {
+                "text": "0.15 mL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d20",
+          "cells": [
+            "20 kg",
+            "0.2 mg",
+            [
+              {
+                "text": "0.2 mL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d30",
+          "cells": [
+            "30 kg and over, before the teens",
+            "0.3 mg, the most in a child",
+            [
+              {
+                "text": "0.3 mL",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-d50",
+          "cells": [
+            "Teenager and adult",
+            "0.5 mg, the most",
+            [
+              {
+                "text": "0.5 mL",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-alg-steps",
+      "title": "The first 15 minutes",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Suspected anaphylaxis. Stop the trigger, call for help, lay the child flat with legs up (sitting if he cannot breathe; never standing). Give **IM adrenaline now**, then oxygen. Better at 5 minutes?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Watch closely. Start the observation clock"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Second IM dose in the other thigh. Get a vein or a bone needle. What is failing?",
+          "branches": [
+            {
+              "label": "Low pressure",
+              "outcome": "Normal saline or Ringer lactate 10 mL/kg fast (WAO says 20), repeat as needed"
+            },
+            {
+              "label": "Stridor",
+              "outcome": "Nebulised adrenaline 1:1,000, 0.5 mL/kg (at most 5 mL), and call for airway help"
+            },
+            {
+              "label": "Wheeze",
+              "outcome": "Nebulised salbutamol, after the adrenaline"
+            },
+            {
+              "label": "Still failing after two doses",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Refractory. Keep giving IM adrenaline every 5 minutes. Start an adrenaline infusion at 0.05 to 0.1 mcg/kg/min with a monitor. Pulse lost?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "CPR and the arrest dose, 0.01 mg/kg IV (0.1 mL/kg of 1:10,000, at most 1 mg)"
+            },
+            {
+              "label": "No",
+              "outcome": "Intensive care, more fluid, and look for a second cause"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-alg-first",
+      "title": "Where people go wrong: the injection tray",
+      "content": [
+        {
+          "text": "The usual tray holds pheniramine and hydrocortisone, so they go in first. Neither opens an airway or lifts the pressure, and neither prevents a second wave. "
+        },
+        {
+          "text": "Adrenaline IM is the treatment.",
+          "bold": true
+        },
+        {
+          "text": " A dose given in doubt does little harm. The IV push of 1:1,000 has killed children: do not give it."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-alg-qdose",
+      "questionId": "q-alg-qdose"
+    },
+    {
+      "type": "table",
+      "id": "b-alg-obs",
+      "caption": "After recovery: how long to watch (NICE 2026)",
+      "rowHeaders": true,
+      "columns": [
+        "At least",
+        "Who"
+      ],
+      "rows": [
+        {
+          "id": "r-o2",
+          "cells": [
+            [
+              {
+                "text": "2 hours",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "One dose, given within 30 minutes, full recovery in 5 to 10 minutes, "
+              },
+              {
+                "text": "and",
+                "bold": true
+              },
+              {
+                "text": " the family already has adrenaline, knows how to use it, and can watch the child"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-o6",
+          "cells": [
+            [
+              {
+                "text": "6 hours",
+                "bold": true
+              }
+            ],
+            "Two doses, or a past second wave"
+          ]
+        },
+        {
+          "id": "r-o12",
+          "cells": [
+            [
+              {
+                "text": "12 hours",
+                "bold": true
+              }
+            ],
+            "More than two doses, severe asthma or severe breathing trouble, trigger still being absorbed, night time, or home is far from care"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-alg-home",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "A written plan with the trigger, the signs and the dose in mL."
+        },
+        {
+          "id": "i-b",
+          "text": "Adrenaline to carry: an auto-injector if they can get one, 0.15 mg from 15 kg and 0.3 mg from 30 kg. If not, an ampoule with 1 mL syringes, and practice in your room."
+        },
+        {
+          "id": "i-c",
+          "text": "\"Inject first, then phone, then lie down.\""
+        },
+        {
+          "id": "i-d",
+          "text": "Control asthma. Bad asthma is the main risk for death from food allergy."
+        },
+        {
+          "id": "i-e",
+          "text": "An allergist's appointment. If you can, send blood for tryptase within 2 hours, and no later than 4, with a second sample when well."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-alg-qwatch",
+      "questionId": "q-alg-qwatch"
+    },
+    {
+      "type": "heading",
+      "id": "h-alg-hives",
+      "level": 1,
+      "text": "Hives and swelling",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-alg-wheal",
+      "content": [
+        {
+          "text": "A wheal is a raised, itchy patch that "
+        },
+        {
+          "text": "moves: each one is gone within 24 hours",
+          "bold": true
+        },
+        {
+          "text": " and leaves no mark. Angioedema is the same leak deeper down: lips, lids, hands, for up to 72 hours. Under 6 weeks it is acute. In children the usual cause is a "
+        },
+        {
+          "text": "virus",
+          "bold": true
+        },
+        {
+          "text": ", not food. If food is the cause, hives come within 2 hours, every time."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-alg-anti",
+      "caption": "Antihistamine, once a day (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "2 to 5 years",
+        "6 to 11 years",
+        "12 years and over"
+      ],
+      "rows": [
+        {
+          "id": "r-cet",
+          "cells": [
+            [
+              {
+                "text": "Cetirizine",
+                "bold": true
+              }
+            ],
+            "2.5 mg",
+            "5 mg",
+            "10 mg"
+          ]
+        },
+        {
+          "id": "r-lev",
+          "cells": [
+            "Levocetirizine",
+            "1.25 mg",
+            "2.5 mg",
+            "5 mg"
+          ]
+        },
+        {
+          "id": "r-lor",
+          "cells": [
+            "Loratadine",
+            "5 mg",
+            "10 mg",
+            "10 mg"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-alg-chron",
+      "content": [
+        {
+          "text": "Six weeks or more is chronic.",
+          "bold": true
+        },
+        {
+          "text": " It is seldom an allergy, so do not send food panels. A blood count and CRP or ESR are enough, and thyroid tests if the story fits. Give the antihistamine every day, not when itchy. After 2 to 4 weeks a specialist may raise it, up to four times the usual dose. Next comes omalizumab, from 12 years. A bad flare may have "
+        },
+        {
+          "text": "prednisolone 1 to 2 mg/kg/day (at most 40 mg) for 3 to 5 days",
+          "bold": true
+        },
+        {
+          "text": ". Never long steroids."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-alg-qhives",
+      "questionId": "q-alg-qhives"
+    },
+    {
+      "type": "table",
+      "id": "b-alg-look",
+      "caption": "Looks like hives, but is not",
+      "rowHeaders": true,
+      "columns": [
+        "Clue",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-fix",
+          "cells": [
+            "Patch stays over 24 hours, burns, leaves a bruise",
+            "Urticarial vasculitis: urine test, C3, C4, skin biopsy"
+          ]
+        },
+        {
+          "id": "r-tar",
+          "cells": [
+            "Fixed rings with a dark centre, mouth sores",
+            "Erythema multiforme or early Stevens-Johnson"
+          ]
+        },
+        {
+          "id": "r-ser",
+          "cells": [
+            [
+              {
+                "text": "Hives, fever and "
+              },
+              {
+                "text": "swollen joints 1 to 3 weeks",
+                "bold": true
+              },
+              {
+                "text": " after a drug or serum"
+              }
+            ],
+            "Serum sickness, or the milder reaction after cefaclor or amoxicillin"
+          ]
+        },
+        {
+          "id": "r-hae",
+          "cells": [
+            [
+              {
+                "text": "Swelling with no wheal and no itch",
+                "bold": true
+              },
+              {
+                "text": ", belly pain, family history"
+              }
+            ],
+            "Hereditary angioedema"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-alg-hae",
+      "content": [
+        {
+          "text": "Hereditary angioedema.",
+          "bold": true
+        },
+        {
+          "text": " Bradykinin, not histamine, causes it, so adrenaline, antihistamine and steroid "
+        },
+        {
+          "text": "do not work",
+          "bold": true
+        },
+        {
+          "text": ". Attacks build over hours and last 2 to 5 days. Belly attacks lead to needless operations, and throat attacks kill. Send "
+        },
+        {
+          "text": "C4",
+          "bold": true
+        },
+        {
+          "text": " first, then C1 inhibitor level and function. For an attack: icatibant 0.4 mg/kg under the skin (at most 30 mg, from 2 years) or C1 inhibitor 20 IU/kg IV. If neither can be had, give fresh frozen plasma 10 to 20 mL/kg (at most 2 units to start), with a plan for the airway."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-alg-serum",
+      "content": [
+        {
+          "text": "Serum sickness",
+          "bold": true
+        },
+        {
+          "text": " follows horse serum (antivenom, antitoxin, ATG) or an antibody drug by 1 to 3 weeks. Complement is low and there may be protein in urine. The milder drug type has normal complement. Stop the drug, give an antihistamine and ibuprofen or paracetamol. For severe cases prednisolone 1 to 2 mg/kg/day (at most 40 mg), and taper over 1 to 2 weeks. When you give antivenom, tell the family to return for fever and joint pain."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-alg-qhae",
+      "questionId": "q-alg-qhae"
+    },
+    {
+      "type": "heading",
+      "id": "h-alg-food",
+      "level": 1,
+      "text": "Food, drugs and stings",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-alg-types",
+      "caption": "Three ways food makes a child ill",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Timing",
+        "Picture",
+        "Test"
+      ],
+      "rows": [
+        {
+          "id": "r-ige",
+          "cells": [
+            [
+              {
+                "text": "IgE",
+                "bold": true
+              }
+            ],
+            "Minutes to 2 hours",
+            "Hives, swelling, vomiting, wheeze, anaphylaxis",
+            [
+              {
+                "text": "Skin prick or specific IgE to "
+              },
+              {
+                "text": "that",
+                "bold": true
+              },
+              {
+                "text": " food"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-non",
+          "cells": [
+            [
+              {
+                "text": "Not IgE",
+                "bold": true
+              }
+            ],
+            "2 hours to days",
+            "Blood-streaked stool in a well baby; long diarrhoea; poor growth",
+            "Stop the food for 2 to 4 weeks, then give it again"
+          ]
+        },
+        {
+          "id": "r-fpi",
+          "cells": [
+            [
+              {
+                "text": "FPIES",
+                "bold": true
+              }
+            ],
+            "1 to 4 hours",
+            "Repeated vomiting, pale, floppy. No hives, no wheeze. Mistaken for sepsis",
+            "History. Ondansetron 0.15 mg/kg (at most 8 mg) from 6 months, and fluids"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-alg-test",
+      "content": [
+        {
+          "text": "A positive test is not an allergy.",
+          "bold": true
+        },
+        {
+          "text": " It shows that the body has made IgE. Allergy needs a reaction as well. Test only the food in the story. A prick test is positive when the wheal is at least 3 mm wider than the saline one. Stop antihistamines about a week before a skin prick test. When history and test disagree, a supervised food challenge decides. Total IgE, eosinophil counts, IgG food panels and hair tests have no place."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-alg-cmpa",
+      "content": [
+        {
+          "text": "Cow's milk protein allergy",
+          "bold": true
+        },
+        {
+          "text": " affects about 2 to 3 in 100 infants. "
+        },
+        {
+          "text": "Keep breastfeeding",
+          "bold": true
+        },
+        {
+          "text": ", and take milk out of the mother's diet only when symptoms are clear. A bottle-fed baby needs extensively hydrolysed formula, or amino acid formula if severe. Soy is not for the first 6 months. "
+        },
+        {
+          "text": "Goat and buffalo milk cross-react.",
+          "bold": true
+        },
+        {
+          "text": " Review every 6 months. IAP keeps milk out for at least 1 year. About half outgrow it by 1 year and 9 in 10 by 6 years. After an immediate reaction, retest only in hospital."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-alg-peanut",
+      "content": [
+        {
+          "text": "Late feeding does not prevent allergy. In a large trial, high-risk babies who ate peanut from 4 to 11 months had about "
+        },
+        {
+          "text": "80% less",
+          "bold": true
+        },
+        {
+          "text": " peanut allergy at 5 years. From 6 months give egg, and nuts as a smooth paste, and keep them in the diet each week. In an infant with severe eczema, ask an allergist first."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-alg-links",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Egg allergy and vaccines",
+              "bold": true
+            },
+            {
+              "text": ": give MR, MMR and influenza vaccine as usual. Yellow fever vaccine needs an allergist first."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Food then exercise",
+              "bold": true
+            },
+            {
+              "text": ": wheat or prawn alone does nothing, but running within a few hours brings anaphylaxis. Ask about it in a teenager who collapses at sport."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Itchy mouth with raw fruit",
+              "bold": true
+            },
+            {
+              "text": " in a child with pollen allergy: the cooked fruit is usually safe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-alg-qpanel",
+      "questionId": "q-alg-qpanel"
+    },
+    {
+      "type": "table",
+      "id": "b-alg-drug",
+      "caption": "\"He is allergic to that drug\"",
+      "rowHeaders": true,
+      "columns": [
+        "Story",
+        "Meaning",
+        "Next"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            "Flat, mild rash some days into amoxicillin, or a parent's allergy",
+            "Very likely a virus",
+            "Low risk: supervised oral test dose, then clear the label"
+          ]
+        },
+        {
+          "id": "r-imm",
+          "cells": [
+            "Hives, swelling or wheeze within 1 hour (up to 6)",
+            "Likely IgE",
+            "Avoid. Allergist. A cephalosporin with a different side chain is usually safe: about 2 in 100 react"
+          ]
+        },
+        {
+          "id": "r-nsa",
+          "cells": [
+            "Hives or wheeze after ibuprofen or aspirin",
+            "Not IgE",
+            "Avoid the group. Paracetamol is usually fine"
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Blisters, mouth or eye sores, swollen face with fever and high eosinophils",
+            "Stevens-Johnson or DRESS",
+            [
+              {
+                "text": "Stop now, admit, "
+              },
+              {
+                "text": "never again",
+                "bold": true
+              },
+              {
+                "text": ", no test dose"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-alg-sting",
+      "content": [
+        {
+          "text": "Bee, wasp and ant stings.",
+          "bold": true
+        },
+        {
+          "text": " Scrape or pull the bee's sting out at once, for venom goes on pumping in. A swelling over 10 cm that peaks at 1 to 2 days is a "
+        },
+        {
+          "text": "large local reaction",
+          "bold": true
+        },
+        {
+          "text": ": cold pack, antihistamine and a pain-killer, not an antibiotic. Hives alone in a child seldom become anaphylaxis next time. "
+        },
+        {
+          "text": "Anaphylaxis to a sting",
+          "bold": true
+        },
+        {
+          "text": " needs adrenaline to carry and referral for venom immunotherapy, for 3 to 5 years, which protects most children. Fifty or more stings can poison by dose: watch urine, muscle and kidney for a day."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-alg-case",
+      "title": "Floppy, after his first khichdi",
+      "presentation": "A 7-month-old is brought limp and grey. He has vomited eight times, starting 2 hours after rice khichdi. No fever, no rash, chest clear. It happened last week too, and he was treated for sepsis.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is the clue?",
+          "reveal": "The same food, the same delay, twice. This is FPIES. Rice is a known cause, and so are milk and soy."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you give?",
+          "reveal": "Saline 10 to 20 mL/kg, sugar check, ondansetron 0.15 mg/kg. If you cannot exclude sepsis tonight, take cultures and treat that too."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What do you tell the parents?",
+          "reveal": "No rice for now. IgE tests are usually negative. Adrenaline does not treat it. Most outgrow it by 3 to 5 years, and a specialist tests that in hospital."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-alg-atopy",
+      "level": 1,
+      "text": "Nose, eyes and skin",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-alg-march",
+      "content": [
+        {
+          "text": "Atopy",
+          "bold": true
+        },
+        {
+          "text": " is the inherited habit of making IgE to harmless things. A dry, leaky skin lets allergens in, so eczema often comes first, then food allergy, then rhinitis and asthma. Not every child walks the whole road. When you find one, ask about the others: 4 in 5 children with asthma also have rhinitis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-alg-nose",
+      "caption": "Allergic rhinitis and eyes (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Clues",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-mild",
+          "cells": [
+            [
+              {
+                "text": "Mild or on-and-off rhinitis",
+                "bold": true
+              }
+            ],
+            "Sneezing, itch, clear water, blocked nose; nose rubbed upward",
+            "Second-generation antihistamine"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            [
+              {
+                "text": "Lasting or troublesome",
+                "bold": true
+              }
+            ],
+            "Over 4 weeks in a row, or sleep or school suffers. Mouth breathing",
+            [
+              {
+                "text": "Nasal steroid every day",
+                "bold": true
+              },
+              {
+                "text": ": mometasone 50 mcg in each nostril once a day at 2 to 12 years, then 100 mcg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sac",
+          "cells": [
+            [
+              {
+                "text": "Seasonal eye allergy",
+                "bold": true
+              }
+            ],
+            "Both eyes itch, water and look pink",
+            "Cold pack, olopatadine drops"
+          ]
+        },
+        {
+          "id": "r-vkc",
+          "cells": [
+            [
+              {
+                "text": "Vernal keratoconjunctivitis",
+                "bold": true
+              }
+            ],
+            "Boy, hot season, ropy discharge, cobblestones under the upper lid, fear of light",
+            "Eye specialist. Cyclosporine or tacrolimus drops, short steroid under eye pressure checks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-alg-spray",
+      "content": "Aim the nozzle at the ear on the same side, not at the wall between the nostrils. Use the right hand for the left nostril. Benefit takes 1 to 2 weeks, so stopping after 3 days proves nothing. Do not give oral decongestants to children. Steroid eye drops bought without a prescription have blinded children with glaucoma."
+    },
+    {
+      "type": "list",
+      "id": "b-alg-ad",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Diagnose by eye, not by IgE.",
+              "bold": true
+            },
+            {
+              "text": " An itchy skin, plus three of: rash in the folds now, folds involved in the past, dry skin in the last year, asthma or hay fever (or in a close relative under 4 years), onset before 2 years. In infants look at the cheeks and outer limbs."
+            }
+          ]
+        },
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Moisturise",
+              "bold": true
+            },
+            {
+              "text": " the whole body at least twice a day, and within minutes of a short lukewarm bath. Use a plain, unscented product."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Treat the red skin.",
+              "bold": true
+            },
+            {
+              "text": " Hydrocortisone 1% on the face, armpits and groin; a medium steroid such as mometasone 0.1% on the body, elbow and knee folds, once a day until smooth, often 1 to 2 weeks. Then twice a week on the usual spots to hold it."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Spare the steroid",
+              "bold": true
+            },
+            {
+              "text": " on lids, armpits and groin: tacrolimus 0.03% ointment from 2 years."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Look for infection.",
+              "bold": true
+            },
+            {
+              "text": " Yellow crusts: Staphylococcus. Painful punched-out sores with fever: eczema herpeticum, which needs aciclovir the same day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-alg-adfear",
+      "title": "Where people go wrong: steroid fear, and steroid mixtures",
+      "content": [
+        {
+          "text": "Families stop the cream on day 2 because someone warned them. The skin flares, the child sleeps badly, and stronger creams follow. Teach the amount: "
+        },
+        {
+          "text": "one adult fingertip of cream covers two adult palms",
+          "bold": true
+        },
+        {
+          "text": ". The real danger is the cheap tube that mixes a strong steroid with an antibiotic and an antifungal. Never use those."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-alg-india",
+      "content": [
+        {
+          "text": "In a 2022 to 2023 survey around Delhi, parents reported food allergy in only "
+        },
+        {
+          "text": "0.8%",
+          "bold": true
+        },
+        {
+          "text": " of school children, far below Western figures, so doubt long lists of banned foods. Auto-injectors are still hard to find and costly. Teach the ampoule and the 1 mL syringe, and write the mL on the child's card. Icatibant and C1 inhibitor are scarce, so plasma is often what a district hospital has. Hereditary angioedema was added to the national rare disease list, which opens support at a Centre of Excellence. Dupilumab was licensed here only for adults with eczema when the 2026 Indian guideline was written."
+        }
+      ],
+      "sources": [
+        "Food allergy in school children of north India (2024), PMC11227004",
+        "Skin Allergy Research Society: atopic dermatitis in India (2026)",
+        "PIB list under the National Policy for Rare Diseases, August 2024"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-alg-qad",
+      "questionId": "q-alg-qad"
+    },
+    {
+      "type": "summary",
+      "id": "b-alg-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Airway, breathing or circulation after a trigger: IM adrenaline 0.01 mg/kg in the outer thigh, repeat at 5 minutes. No rash is needed."
+        },
+        {
+          "id": "p-b",
+          "text": "Most 0.3 mg in a child, 0.5 mg in a teenager. Then flat, oxygen, fluid. Watch 2, 6 or 12 hours."
+        },
+        {
+          "id": "p-c",
+          "text": "Hives that move in a well child are a virus. Swelling without itch or wheals: send C4."
+        },
+        {
+          "id": "p-d",
+          "text": "Test only the food in the story. A positive IgE without a reaction is not an allergy."
+        },
+        {
+          "id": "p-e",
+          "text": "Rhinitis that lasts needs a daily nasal steroid. Eczema needs moisturiser, and steroid until smooth."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-alg-qdose",
+      "stem": "A 4-year-old of 16 kg gets ceftriaxone IV. Three minutes later she is wheezing, limp and flushed. What do you give first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hydrocortisone 100 mg and pheniramine IV, as she has a line"
+        },
+        {
+          "key": "B",
+          "text": "Adrenaline 1:1,000, 0.16 mL into the outer thigh"
+        },
+        {
+          "key": "C",
+          "text": "Adrenaline 1:1,000, 1.6 mL IV"
+        },
+        {
+          "key": "D",
+          "text": "Saline 20 mL/kg and wait"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both are drawn up and familiar",
+          "C": "A line is in, and IV seems fastest",
+          "D": "She looks shocked"
+        },
+        "whyRight": "The thigh muscle has rich blood flow. IM adrenaline there reaches its peak in about 8 minutes, far sooner than under the skin of the arm.",
+        "memoryCues": [
+          "One hundredth of the weight in mL, into the thigh."
+        ],
+        "allOptions": {
+          "A": "They act slowly and on the skin. She may arrest while you wait",
+          "B": "0.01 mg/kg IM works in minutes on airway, bronchi and vessels",
+          "C": "That is ten times the dose, undiluted into a vein. It can cause fatal arrhythmia",
+          "D": "Fluid leaks out until adrenaline closes the vessels. It comes second"
+        },
+        "references": [
+          {
+            "source": "World Allergy Organization: anaphylaxis guidance (2020)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "adrenaline"
+      ],
+      "teaches": [
+        "b-alg-dose",
+        "b-alg-steps"
+      ]
+    },
+    {
+      "id": "q-alg-qwatch",
+      "stem": "A 9-year-old had throat swelling and wheeze after cashew. She needed two IM doses of adrenaline. An hour later she is well and her father wants to go home, 10 minutes away. What do you say?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go now with cetirizine for 3 days"
+        },
+        {
+          "key": "B",
+          "text": "Go after 2 hours, as she has recovered fully"
+        },
+        {
+          "key": "C",
+          "text": "Stay at least 6 hours from full recovery, then go with adrenaline in hand and a written plan"
+        },
+        {
+          "key": "D",
+          "text": "Give IV hydrocortisone, which lets her leave early"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "She looks normal",
+          "B": "Two hours is a real figure in the guideline",
+          "D": "Steroid to stop a second wave is an old habit"
+        },
+        "whyRight": "About 1 in 20 have a second wave, mostly within 12 hours. It is likelier when more than one dose was needed.",
+        "memoryCues": [
+          "One dose 2, two doses 6, three doses 12."
+        ],
+        "allOptions": {
+          "A": "A second wave can come hours later, and an antihistamine does not prevent it",
+          "B": "It is for one dose, and a family that already holds adrenaline and knows its use",
+          "C": "Two doses put her in the 6-hour group",
+          "D": "Trials do not show that it does"
+        },
+        "references": [
+          {
+            "source": "NICE NG258: anaphylaxis, assessment and referral after treatment (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "observation",
+        "discharge"
+      ],
+      "teaches": [
+        "b-alg-obs"
+      ]
+    },
+    {
+      "id": "q-alg-qhives",
+      "stem": "A 3-year-old with a cold has itchy raised patches that come and go for 2 days. He is playing, with no wheeze or vomiting. He eats egg and milk often. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IgE panel for 40 foods"
+        },
+        {
+          "key": "B",
+          "text": "IM adrenaline"
+        },
+        {
+          "key": "C",
+          "text": "Prednisolone for 10 days"
+        },
+        {
+          "key": "D",
+          "text": "Cetirizine 2.5 mg once a day, danger signs explained, no tests"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Parents want to know the cause",
+          "B": "Hives can come with anaphylaxis",
+          "C": "It clears hives fast"
+        },
+        "whyRight": "Acute hives in a child mostly follow a virus and settle within 2 weeks. The history, not a panel, finds a food cause.",
+        "memoryCues": [
+          "Playing child, moving patches: a virus."
+        ],
+        "allOptions": {
+          "A": "Many positives will mean nothing, and foods he eats safely will be stopped",
+          "B": "Skin alone, for 2 days, in a playing child is not anaphylaxis",
+          "C": "Steroid is only for severe hives, for 3 to 5 days",
+          "D": "A virus is the likely cause, and it will pass"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: urticaria"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "urticaria"
+      ],
+      "teaches": [
+        "b-alg-wheal",
+        "b-alg-anti"
+      ]
+    },
+    {
+      "id": "q-alg-qhae",
+      "stem": "A 12-year-old has a swollen face since last night, with no hives or itch. IM adrenaline, pheniramine and hydrocortisone did nothing. He has had three spells of severe belly pain, and an appendix removed that proved normal. His voice is now hoarse. What is the best next drug?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A second and third dose of IM adrenaline"
+        },
+        {
+          "key": "B",
+          "text": "Methylprednisolone 30 mg/kg"
+        },
+        {
+          "key": "C",
+          "text": "Icatibant 0.4 mg/kg under the skin, with an airway team at the bedside"
+        },
+        {
+          "key": "D",
+          "text": "Oral tranexamic acid"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Repeat doses are right in anaphylaxis",
+          "B": "A bigger steroid dose may seem to be missing",
+          "D": "It is cheap and used in this disease"
+        },
+        "whyRight": "Swelling without wheals, gut attacks and no reply to adrenaline mean C1 inhibitor lack. A hoarse voice is a warning of airway closure.",
+        "memoryCues": [
+          "No itch, no wheal, no reply: bradykinin."
+        ],
+        "allOptions": {
+          "A": "This swelling is from bradykinin, which adrenaline does not oppose",
+          "B": "Steroid has no effect on bradykinin",
+          "C": "It blocks the bradykinin receptor",
+          "D": "It may help to prevent attacks. It does not treat one, least of all in the throat"
+        },
+        "references": [
+          {
+            "source": "WAO: hereditary angioedema (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "angioedema",
+        "C1 inhibitor"
+      ],
+      "teaches": [
+        "b-alg-look",
+        "b-alg-hae"
+      ]
+    },
+    {
+      "id": "q-alg-qpanel",
+      "stem": "A 5-year-old with mild eczema has an \"allergy panel\" showing IgE to wheat, milk, dal, egg and rice. He eats all of them with no reaction. The family has stopped every one, and he has lost 1.5 kg. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give all the foods back"
+        },
+        {
+          "key": "B",
+          "text": "Keep the foods away and repeat the panel in 6 months"
+        },
+        {
+          "key": "C",
+          "text": "Bring back one food a month, with adrenaline at home"
+        },
+        {
+          "key": "D",
+          "text": "Send IgG levels to the same foods"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The report looks scientific",
+          "C": "Caution feels safe",
+          "D": "It sounds like a second opinion"
+        },
+        "whyRight": "False positives are common, most of all in children with eczema. Avoiding a food without cause harms growth and may create a true allergy.",
+        "memoryCues": [
+          "Treat the child, not the panel."
+        ],
+        "allOptions": {
+          "A": "He tolerates them, so the results mean sensitisation, not allergy",
+          "B": "It would starve a child who has no food allergy. He can also lose his tolerance",
+          "C": "He ate these foods last month without harm",
+          "D": "Food IgG shows only that he has eaten the food"
+        },
+        "references": [
+          {
+            "source": "NICE CG116: food allergy in under 19s, assessment and diagnosis (2011)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "food allergy",
+        "IgE test"
+      ],
+      "teaches": [
+        "b-alg-test",
+        "b-alg-types"
+      ]
+    },
+    {
+      "id": "q-alg-qad",
+      "stem": "A 2-year-old has red, scratched elbow and knee folds and dry skin. The mother uses a moisturiser once a week, and gave up a steroid cream after 2 days for fear of thin skin. There are no crusts. What is the best plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop milk, egg and wheat for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Moisturiser twice a day, mometasone 0.1% once a day until smooth, then twice a week"
+        },
+        {
+          "key": "C",
+          "text": "A cream with clobetasol, neomycin and miconazole"
+        },
+        {
+          "key": "D",
+          "text": "Cetirizine alone at night"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Parents often blame food",
+          "C": "It works within days",
+          "D": "Itch is the main complaint"
+        },
+        "whyRight": "Most eczema that \"does not respond\" has had too little cream for too short a time. Used until smooth, a medium steroid does not thin the skin.",
+        "memoryCues": [
+          "Moisturise daily, treat till smooth, then weekends."
+        ],
+        "allOptions": {
+          "A": "Without a clear food reaction, this risks poor growth and new allergy",
+          "B": "It repairs the barrier, clears the flare and holds it",
+          "C": "Very strong steroid in the folds of a toddler thins skin and breeds resistant fungus",
+          "D": "Itch in eczema is mostly not from histamine"
+        },
+        "references": [
+          {
+            "source": "Skin Allergy Research Society: atopic dermatitis in India (2026)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "eczema"
+      ],
+      "teaches": [
+        "b-alg-ad",
+        "b-alg-adfear"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-alg-1",
+      "front": "IM adrenaline in anaphylaxis: dose and most in a child?",
+      "back": "0.01 mg/kg of 1 mg/mL into the outer thigh. At most 0.3 mg in a child, 0.5 mg in a teenager.",
+      "sourceBlockId": "b-alg-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-2",
+      "front": "No better 5 minutes after adrenaline?",
+      "back": "Give it again, and give 10 mL/kg of fluid if pressure is low.",
+      "sourceBlockId": "b-alg-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-3",
+      "front": "Can it be anaphylaxis with clear skin?",
+      "back": "Yes, after a likely trigger, with low pressure, bronchospasm or throat swelling.",
+      "sourceBlockId": "b-alg-crit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-4",
+      "front": "How long to watch after two doses of adrenaline?",
+      "back": "At least 6 hours. After more than two, at least 12.",
+      "sourceBlockId": "b-alg-obs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-5",
+      "front": "How long does one wheal last?",
+      "back": "Under 24 hours, and it leaves no mark.",
+      "sourceBlockId": "b-alg-wheal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-6",
+      "front": "Cetirizine at 2 to 5 years?",
+      "back": "2.5 mg once a day.",
+      "sourceBlockId": "b-alg-anti",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-7",
+      "front": "First blood test for swelling without hives?",
+      "back": "C4, then C1 inhibitor level and function.",
+      "sourceBlockId": "b-alg-hae",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-8",
+      "front": "Icatibant dose?",
+      "back": "0.4 mg/kg under the skin, at most 30 mg, from 2 years.",
+      "sourceBlockId": "b-alg-hae",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-9",
+      "front": "Repeated vomiting and floppy, 1 to 4 hours after a food, no hives?",
+      "back": "FPIES: fluids and ondansetron.",
+      "sourceBlockId": "b-alg-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-10",
+      "front": "Which animal milks can replace cow's milk in milk allergy?",
+      "back": "None. Goat and buffalo milk cross-react.",
+      "sourceBlockId": "b-alg-cmpa",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-11",
+      "front": "Mild flat rash some days into amoxicillin: allergy?",
+      "back": "Probably a virus. Offer a supervised oral test dose.",
+      "sourceBlockId": "b-alg-drug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-12",
+      "front": "Who needs venom immunotherapy?",
+      "back": "A child with anaphylaxis to a sting. It runs for 3 to 5 years.",
+      "sourceBlockId": "b-alg-sting",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-13",
+      "front": "Best drug for lasting allergic rhinitis?",
+      "back": "A nasal steroid every day.",
+      "sourceBlockId": "b-alg-nose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-14",
+      "front": "Eczema with punched-out sores and fever?",
+      "back": "Eczema herpeticum. Aciclovir the same day.",
+      "sourceBlockId": "b-alg-ad",
+      "kind": "manual"
+    },
+    {
+      "id": "c-alg-15",
+      "front": "Fever, hives and swollen joints 10 days after antivenom?",
+      "back": "Serum sickness.",
+      "sourceBlockId": "b-alg-serum",
+      "kind": "manual"
+    }
+  ]
+}

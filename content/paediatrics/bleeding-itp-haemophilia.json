@@ -1,0 +1,1768 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "bleeding-itp-haemophilia",
+    "title": "The child who bruises or bleeds: ITP, haemophilia and von Willebrand disease",
+    "chapter": 533,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 24
+      }
+    ],
+    "aliases": [
+      "ITP in children",
+      "Low platelets in a well child",
+      "Petechiae in a child",
+      "Factor VIII deficiency",
+      "Christmas disease",
+      "Haemarthrosis",
+      "VWD",
+      "Long APTT",
+      "DIC in children",
+      "Late vitamin K deficiency bleeding",
+      "Glanzmann thrombasthenia",
+      "Emicizumab"
+    ],
+    "alsoCovers": [
+      524,
+      525,
+      526,
+      529,
+      530,
+      531,
+      532
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ASH guideline: immune thrombocytopenia, children (2019, kept in the 2026 update)",
+      "Guideline on critical bleeding in ITP, Blood Advances (2026)",
+      "IAP Standard Treatment Guidelines 2022: ITP",
+      "WFH: management of hemophilia, 3rd edition (2020, living updates from 2025)",
+      "IAP Standard Treatment Guidelines 2022: hemophilia",
+      "ASH, ISTH, NHF, WFH: von Willebrand disease (2021)",
+      "ISTH guidance on disseminated intravascular coagulation"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-bih-observe",
+    "q-bih-head"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-bih-start",
+      "level": 1,
+      "text": "Skin or joint? Read the bleeding first",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-bih-two",
+      "content": [
+        {
+          "text": "Blood stops in two steps. "
+        },
+        {
+          "text": "Platelets with von Willebrand factor",
+          "bold": true
+        },
+        {
+          "text": " plug the hole at once. "
+        },
+        {
+          "text": "Clotting factors",
+          "bold": true
+        },
+        {
+          "text": " then set the plug. So the site tells you the fault. Dots on the skin, nose and gums mean the plug is weak. A hot swollen joint, or bleeding that starts hours after a tooth is pulled, means the set is weak."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bih-kinds",
+      "caption": "The bedside split",
+      "rowHeaders": true,
+      "columns": [
+        "Question",
+        "Platelet or von Willebrand",
+        "Clotting factor"
+      ],
+      "rows": [
+        {
+          "id": "r-site",
+          "cells": [
+            "Where",
+            "Petechiae, nose, gums, heavy periods",
+            [
+              {
+                "text": "Joints, muscles, brain",
+                "bold": true
+              },
+              {
+                "text": ", large deep bruises"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-when",
+          "cells": [
+            "When",
+            "At once",
+            [
+              {
+                "text": "Hours later",
+                "bold": true
+              },
+              {
+                "text": ", and again"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "Who",
+            "Either sex",
+            "Haemophilia: boys. Ask about the mother's brothers"
+          ]
+        },
+        {
+          "id": "r-test",
+          "cells": [
+            "Test",
+            "Blood count, von Willebrand tests",
+            "APTT, PT, factor levels"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bih-ask",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Bruises on shins are normal in a child who walks. On the back, ears, neck or buttocks, or in a baby who does not yet roll, test the blood "
+            },
+            {
+              "text": "and",
+              "bold": true
+            },
+            {
+              "text": " think of abuse."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Nose bleeds over 10 minutes from both sides, bleeding after circumcision, teeth or injections, a late bleed from the cord stump."
+        },
+        {
+          "id": "i-c",
+          "text": "Medicines: ibuprofen, aspirin, valproate. Recent virus or vaccine."
+        },
+        {
+          "id": "i-d",
+          "text": "Nodes, spleen, bone pain, fever, a pale child: this is not simple ITP."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bih-screen",
+      "caption": "Four tests, five answers",
+      "rowHeaders": true,
+      "columns": [
+        "Platelets",
+        "PT",
+        "APTT",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-itp",
+          "cells": [
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            "Normal",
+            "Normal",
+            "ITP, dengue, leukaemia, marrow failure"
+          ]
+        },
+        {
+          "id": "r-hae",
+          "cells": [
+            "Normal",
+            "Normal",
+            [
+              {
+                "text": "Long",
+                "bold": true
+              }
+            ],
+            "Haemophilia A or B, von Willebrand disease, factor XI; lupus anticoagulant; heparin in the line"
+          ]
+        },
+        {
+          "id": "r-vk",
+          "cells": [
+            "Normal",
+            [
+              {
+                "text": "Long",
+                "bold": true
+              }
+            ],
+            "Normal or long",
+            "Vitamin K deficiency, early liver disease, factor VII deficiency"
+          ]
+        },
+        {
+          "id": "r-dic",
+          "cells": [
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Long",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Long",
+                "bold": true
+              },
+              {
+                "text": ", fibrinogen low"
+              }
+            ],
+            "DIC; severe liver disease"
+          ]
+        },
+        {
+          "id": "r-nor",
+          "cells": [
+            "Normal",
+            "Normal",
+            "Normal",
+            [
+              {
+                "text": "von Willebrand disease, platelet function defects, "
+              },
+              {
+                "text": "factor XIII deficiency",
+                "bold": true
+              },
+              {
+                "text": ", scurvy, Ehlers-Danlos, abuse"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bih-mix",
+      "content": [
+        {
+          "text": "A long APTT with no bleeding: repeat from a clean vein first. Then mix with normal plasma. "
+        },
+        {
+          "text": "It corrects: a factor is missing. It does not: an inhibitor",
+          "bold": true
+        },
+        {
+          "text": ", usually a harmless lupus anticoagulant after a virus. Rarely that antibody also lowers prothrombin: PT is long, and the child does bleed."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-bih-steps",
+      "title": "A child who bruises or bleeds",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Head injury, drowsy, shocked, or blood in the airway?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Vein, cross-match, count, PT and APTT. Known haemophilia: factor now. Known ITP: the critical bleed list. Then CT"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Fever with spreading purpura, or does he look ill?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Sepsis with DIC until proved otherwise. Ceftriaxone and fluids now"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Platelets low?",
+          "branches": [
+            {
+              "label": "Low alone, well child, clean film",
+              "outcome": "ITP. Let the bleeding decide the treatment"
+            },
+            {
+              "label": "Low with other odd cells, nodes, spleen or bone pain",
+              "outcome": "Marrow test, before any steroid"
+            },
+            {
+              "label": "Normal",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Which clotting time is long?",
+          "branches": [
+            {
+              "label": "APTT alone",
+              "outcome": "Mix with normal plasma, then factors VIII, IX and XI and von Willebrand tests"
+            },
+            {
+              "label": "PT, with or without APTT",
+              "outcome": "Vitamin K IV, liver tests. Repeat PT in 6 hours"
+            },
+            {
+              "label": "Neither",
+              "outcome": "von Willebrand tests, platelet function, factor XIII. Is the story of the injury true?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-bih-itp",
+      "level": 1,
+      "text": "ITP: treat the bleeding, not the number",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-bih-itpwhat",
+      "content": [
+        {
+          "text": "In "
+        },
+        {
+          "text": "immune thrombocytopenia",
+          "bold": true
+        },
+        {
+          "text": " antibodies coat platelets, and the spleen clears them. The usual child is 2 to 6 years old, had a cold 1 to 4 weeks ago, and wakes up covered in spots yet runs about. Platelets are "
+        },
+        {
+          "text": "below 100,000/mm3",
+          "bold": true
+        },
+        {
+          "text": ", often below 20,000, and "
+        },
+        {
+          "text": "everything else on the count and film is normal",
+          "bold": true
+        },
+        {
+          "text": ". About three in four are well within 6 months, treated or not. After 12 months it is called chronic."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bih-itpdx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "See the film: a few large platelets, normal white cells, no blasts, no fragments, no clumps."
+        },
+        {
+          "id": "i-b",
+          "text": "Hb is normal, or low only in step with the blood lost."
+        },
+        {
+          "id": "i-c",
+          "text": "No large nodes, spleen, bone pain, lasting fever or odd thumbs."
+        },
+        {
+          "id": "i-d",
+          "text": "HIV and hepatitis C test if there is risk; dengue and malaria in season. ANA in a teenage girl or when it lasts."
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "No routine marrow test",
+              "bold": true
+            },
+            {
+              "text": " (ASH, IAP). Do it for any odd feature, or for no response to treatment. Many Indian units still do one before steroids: at the least, let an experienced eye see the film first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bih-itptx",
+      "caption": "What to do",
+      "rowHeaders": true,
+      "columns": [
+        "Bleeding",
+        "Plan"
+      ],
+      "rows": [
+        {
+          "id": "r-none",
+          "cells": [
+            [
+              {
+                "text": "None, or skin only",
+                "bold": true
+              },
+              {
+                "text": ", at any count"
+              }
+            ],
+            [
+              {
+                "text": "Observe at home.",
+                "bold": true
+              },
+              {
+                "text": " No steroid, no immunoglobulin (ASH). Admit if the diagnosis is in doubt, home is far, or follow-up is uncertain"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-muc",
+          "cells": [
+            [
+              {
+                "text": "Mucosal, not dangerous",
+                "bold": true
+              },
+              {
+                "text": ", or life badly affected"
+              }
+            ],
+            [
+              {
+                "text": "Prednisolone 2 to 4 mg/kg a day, at most 120 mg, for 5 to 7 days, then stop.",
+                "bold": true
+              },
+              {
+                "text": " Or IVIG 1 g/kg once (a second day if needed)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-crit",
+          "cells": [
+            [
+              {
+                "text": "Critical",
+                "bold": true
+              },
+              {
+                "text": ": brain, eye, spine, shock, airway"
+              }
+            ],
+            "All together, at once: see the next list"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bih-itpcrit",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Methylprednisolone "
+            },
+            {
+              "text": "30 mg/kg IV a day, at most 1 g, for 3 days",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "IVIG 1 g/kg",
+              "bold": true
+            },
+            {
+              "text": ", repeat next day."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Platelets",
+              "bold": true
+            },
+            {
+              "text": ", 10 to 15 mL/kg, repeated while he bleeds. They live briefly, but they buy time."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Tranexamic acid 10 to 15 mg/kg IV, at most 1 g, 8-hourly.",
+              "bold": true
+            },
+            {
+              "text": " Avoid it when there is blood in the urine."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Romiplostim 5 to 10 micrograms/kg under the skin where you have it. CT, and call the surgeon. Emergency splenectomy is the last step."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bih-itphome",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "The spots look worse than they are. Bleeding in the brain is rare, under 1 in 100."
+        },
+        {
+          "id": "i-b",
+          "text": "No ibuprofen or aspirin, no injection into muscle, no contact sport or cycling without a helmet until platelets recover."
+        },
+        {
+          "id": "i-c",
+          "text": "Come at once for a headache with vomiting, drowsiness, a nose bleed over 20 minutes, black stool or a head injury."
+        },
+        {
+          "id": "i-d",
+          "text": "Count once a week at first. Then every 2 to 4 weeks. The number may fall again with a cold."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bih-observe",
+      "questionId": "q-bih-observe"
+    },
+    {
+      "type": "trap",
+      "id": "b-bih-blast",
+      "title": "Where people go wrong: steroid for a child who was not looked at twice",
+      "content": [
+        {
+          "text": "A child with low platelets, a pale face and leg pain gets prednisolone for \"ITP\". The count rises, and the leukaemia hides for a month with its cure made harder. "
+        },
+        {
+          "text": "Bone pain, pallor beyond the blood loss, nodes, spleen or any odd white cell means a marrow test before a single dose of steroid.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "b-bih-born",
+      "type": "pearl",
+      "content": [
+        {
+          "text": "Low platelets since birth, in the family, or untouched by treatment: think again.",
+          "bold": true
+        },
+        {
+          "text": " A boy with eczema, infections and "
+        },
+        {
+          "text": "small platelets",
+          "bold": true
+        },
+        {
+          "text": " may have Wiskott-Aldrich syndrome. Giant platelets suggest Bernard-Soulier syndrome or MYH9 disease. Look at the forearms for absent radii. Steroid given for \"ITP\" does not help them."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-bih-second",
+      "content": [
+        {
+          "text": "When it lasts.",
+          "bold": true
+        },
+        {
+          "text": " Most children with chronic ITP need no drug. If bleeding or fear limits life, ASH prefers a "
+        },
+        {
+          "text": "thrombopoietin receptor agonist",
+          "bold": true
+        },
+        {
+          "text": ", then rituximab, then splenectomy. Eltrombopag (IAP): 25 mg a day at 1 to 5 years, 50 mg from 6 years, at most 75 mg. Give it at least 2 hours before or 4 hours after milk, curd, calcium or iron, and check liver enzymes. Splenectomy waits at least 12 months, and until after 5 years of age."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bih-pred",
+      "questionId": "q-bih-pred"
+    },
+    {
+      "type": "heading",
+      "id": "h-bih-hae",
+      "level": 1,
+      "text": "Haemophilia: factor first",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-bih-haewhat",
+      "content": [
+        {
+          "text": "Haemophilia A",
+          "bold": true
+        },
+        {
+          "text": " lacks factor VIII, "
+        },
+        {
+          "text": "haemophilia B",
+          "bold": true
+        },
+        {
+          "text": " factor IX. Both are X-linked. About one in three boys has no family history. A is about 1 in 5,000 boys, B 1 in 30,000. APTT is long; PT and platelets are normal. The first sign may be a brain bleed at birth, bleeding after circumcision or a vaccine, or large bruises when he starts to crawl."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bih-haesev",
+      "caption": "Severity",
+      "rowHeaders": true,
+      "columns": [
+        "Grade",
+        "Factor level",
+        "Bleeds"
+      ],
+      "rows": [
+        {
+          "id": "r-sev",
+          "cells": [
+            [
+              {
+                "text": "Severe",
+                "bold": true
+              }
+            ],
+            "Below 1%",
+            "By itself, into joints and muscles"
+          ]
+        },
+        {
+          "id": "r-mod",
+          "cells": [
+            "Moderate",
+            "1 to 5%",
+            "After small injuries"
+          ]
+        },
+        {
+          "id": "r-mild",
+          "cells": [
+            "Mild",
+            "Above 5 to 40%",
+            "After surgery, teeth or a real injury. Girls who are carriers can be here"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bih-first",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Factor first, scan later.",
+              "bold": true
+            },
+            {
+              "text": " After any head injury, give factor before the CT, even if he looks well."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "A tingling or stiff joint is a bleed. Treat within 2 hours if you can. Do not wait for swelling."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Hip held bent, groin pain, numb thigh: iliopsoas bleed",
+              "bold": true
+            },
+            {
+              "text": ", not appendicitis. He can lose a great deal of blood there."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "No injection into muscle, no aspirin or ibuprofen. Paracetamol 15 mg/kg 6-hourly for pain, at most 1 g a dose. "
+            },
+            {
+              "text": "Vaccines on time",
+              "bold": true
+            },
+            {
+              "text": ", with a fine needle under the skin, or into muscle after factor, with 5 minutes of firm pressure."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": "Ice, rest and a splint for a day or two, then physiotherapy."
+        },
+        {
+          "id": "i-f",
+          "text": "A known haemophilic boy knows his own bleeds. Believe him and his mother."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bih-factor",
+      "caption": "Factor level to aim for (WFH, as given by IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Bleed",
+        "Factor VIII",
+        "Factor IX",
+        "Days"
+      ],
+      "rows": [
+        {
+          "id": "r-joint",
+          "cells": [
+            "Joint, most muscles",
+            "40 to 60%",
+            "40 to 60%",
+            "1 to 3"
+          ]
+        },
+        {
+          "id": "r-psoas",
+          "cells": [
+            "Iliopsoas",
+            "80 to 100%, then 30 to 60%",
+            "60 to 80%, then 30 to 60%",
+            "1 to 2, then 3 to 5 or longer"
+          ]
+        },
+        {
+          "id": "r-head",
+          "cells": [
+            [
+              {
+                "text": "Head, neck, throat, gut",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "80 to 100%",
+                "bold": true
+              },
+              {
+                "text": ", then 50%"
+              }
+            ],
+            [
+              {
+                "text": "60 to 80%",
+                "bold": true
+              },
+              {
+                "text": ", then 30%"
+              }
+            ],
+            "7, then to 14 (head 21)"
+          ]
+        },
+        {
+          "id": "r-surg",
+          "cells": [
+            "Major surgery",
+            "80 to 100% before",
+            "80 to 100% before (WFH accepts 60 to 80)",
+            "Falling over 7 to 14"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bih-dose",
+      "content": [
+        {
+          "text": "The sum.",
+          "bold": true
+        },
+        {
+          "text": " Factor VIII units = weight x rise wanted x 0.5, every 8 to 12 hours. Factor IX units = weight x rise wanted, every 18 to 24 hours; recombinant factor IX needs more. Round up to whole vials. Example: 20 kg, head injury, haemophilia A: 20 x 100 x 0.5 = "
+        },
+        {
+          "text": "1,000 units now",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bih-proph",
+      "caption": "Preventing bleeds",
+      "rowHeaders": true,
+      "columns": [
+        "Method",
+        "Dose",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Factor, low dose",
+                "bold": true
+              },
+              {
+                "text": " (WFH accepts it where money is short)"
+              }
+            ],
+            "VIII 10 to 15 units/kg, 2 to 3 days a week. IX 10 to 15 units/kg, 2 days a week",
+            "Much better than treating each bleed. Raise it if he still bleeds"
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            "Factor, intermediate dose",
+            "VIII 15 to 25 units/kg, 3 days a week. IX 20 to 40 units/kg twice a week",
+            [
+              {
+                "text": "Start "
+              },
+              {
+                "text": "before 3 years",
+                "bold": true
+              },
+              {
+                "text": ", or before the second joint bleed"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-emi",
+          "cells": [
+            [
+              {
+                "text": "Emicizumab",
+                "bold": true
+              },
+              {
+                "text": ", under the skin, haemophilia A only"
+              }
+            ],
+            "3 mg/kg weekly for 4 weeks, then 1.5 mg/kg weekly, 3 mg/kg 2-weekly or 6 mg/kg 4-weekly",
+            [
+              {
+                "text": "Works with or without inhibitors. "
+              },
+              {
+                "text": "APTT turns normal, but he still needs factor for a big bleed or surgery",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bih-head",
+      "questionId": "q-bih-head"
+    },
+    {
+      "type": "list",
+      "id": "b-bih-other",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Tranexamic acid",
+              "bold": true
+            },
+            {
+              "text": " for mouth and nose: 25 mg/kg by mouth 8-hourly, at most 1.5 g a dose, for up to 7 days. "
+            },
+            {
+              "text": "Not with blood in the urine",
+              "bold": true
+            },
+            {
+              "text": ": clots block the ureter."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Desmopressin",
+              "bold": true
+            },
+            {
+              "text": " in mild haemophilia A that has shown a response: 0.3 micrograms/kg IV over 30 minutes, at most 20 micrograms (some units 30). Not under 2 years. Restrict water for 24 hours: low sodium can cause a fit."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": "No concentrate? For A, cryoprecipitate: one bag holds about 70 to 80 units of factor VIII in 30 to 40 mL, so count bags from the sum above. For B, plasma, since cryoprecipitate has no factor IX. Then send him where concentrate is."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Inhibitor",
+              "bold": true
+            },
+            {
+              "text": ": usual doses stop working, mostly in the first 50 days of factor use, in about 30% of severe A and 1 to 5% of B. In B it can first show as anaphylaxis to factor IX. Measure by Bethesda assay. Above 5 units, bleeds need "
+            },
+            {
+              "text": "recombinant factor VIIa 90 micrograms/kg every 2 to 3 hours",
+              "bold": true
+            },
+            {
+              "text": ", or activated prothrombin complex 50 to 100 units/kg, at most 200 a day. "
+            },
+            {
+              "text": "With emicizumab, factor VIIa is the choice.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bih-psoas",
+      "questionId": "q-bih-psoas"
+    },
+    {
+      "type": "heading",
+      "id": "h-bih-rest",
+      "level": 1,
+      "text": "Von Willebrand, vitamin K, liver and DIC",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-bih-vwd",
+      "caption": "Von Willebrand disease: the commonest inherited one",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Fault",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-t1",
+          "cells": [
+            [
+              {
+                "text": "Type 1",
+                "bold": true
+              },
+              {
+                "text": ", most"
+              }
+            ],
+            [
+              {
+                "text": "Too little factor. Level "
+              },
+              {
+                "text": "below 30%, or below 50% with abnormal bleeding",
+                "bold": true
+              }
+            ],
+            "Desmopressin if a test dose works, tranexamic acid"
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "Type 2",
+            "Faulty factor: activity much lower than antigen",
+            [
+              {
+                "text": "Concentrate with von Willebrand factor. "
+              },
+              {
+                "text": "In 2B desmopressin can drop platelets",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "Type 3",
+            "None. Factor VIII very low. Joint bleeds, recessive",
+            "Concentrate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-bih-vwdp",
+      "content": [
+        {
+          "text": "The factor rises with fever, crying, exercise, pregnancy and the pill. "
+        },
+        {
+          "text": "One normal level does not clear her.",
+          "bold": true
+        },
+        {
+          "text": " Repeat it when she is well. Think of it in a girl with heavy periods from the first one who needs iron again and again. Platelet function defects bleed the same way with a normal count: "
+        },
+        {
+          "text": "Glanzmann thrombasthenia",
+          "bold": true
+        },
+        {
+          "text": ", common after cousin marriage, and Bernard-Soulier with giant, few platelets."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-bih-acq",
+      "caption": "Bleeding that comes with an illness",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue",
+        "Give"
+      ],
+      "rows": [
+        {
+          "id": "r-vk",
+          "cells": [
+            [
+              {
+                "text": "Late vitamin K deficiency",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Breastfed, 2 to 12 weeks, no injection at birth, or pale stools. PT very long, platelets normal. "
+              },
+              {
+                "text": "Half or more bleed into the brain",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Vitamin K "
+              },
+              {
+                "text": "1 mg IV slowly now",
+                "bold": true
+              },
+              {
+                "text": ", plasma 10 to 15 mL/kg if serious. PT improves within hours"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-liv",
+          "cells": [
+            [
+              {
+                "text": "Liver disease",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "PT long, not corrected by vitamin K. Factor V low, "
+              },
+              {
+                "text": "factor VIII normal or high",
+                "bold": true
+              }
+            ],
+            "Vitamin K 5 to 10 mg IV once. Plasma only for bleeding or a procedure"
+          ]
+        },
+        {
+          "id": "r-dic",
+          "cells": [
+            [
+              {
+                "text": "DIC",
+                "bold": true
+              }
+            ],
+            "Sick child: sepsis, dengue shock, snake bite, trauma, promyelocytic leukaemia. All tests abnormal, D-dimer high",
+            [
+              {
+                "text": "Treat the cause.",
+                "bold": true
+              },
+              {
+                "text": " Products for bleeding, not for numbers"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-bih-dictx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "Platelets below 50,000/mm3: 10 to 15 mL/kg."
+        },
+        {
+          "id": "i-b",
+          "text": "PT or APTT over 1.5 times normal: plasma 10 to 15 mL/kg."
+        },
+        {
+          "id": "i-c",
+          "text": "Fibrinogen below 150 mg/dL after plasma: cryoprecipitate 5 mL/kg."
+        },
+        {
+          "id": "i-d",
+          "text": "A newborn with black, spreading skin patches (purpura fulminans) may lack protein C. Plasma at once, and a specialist."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bih-vwdq",
+      "questionId": "q-bih-vwdq"
+    },
+    {
+      "type": "case",
+      "id": "b-bih-case",
+      "title": "Forty days old and drowsy",
+      "presentation": "A breastfed girl born at home is brought with vomiting and a high cry. She is pale, the fontanelle is full, and the vaccine site from yesterday still oozes. PT is above 100 seconds, platelets 380,000/mm3.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you give before the scan?",
+          "reveal": "Vitamin K 1 mg IV slowly, plasma 10 to 15 mL/kg, oxygen, head up. Check glucose."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you look for next?",
+          "reveal": "Stool colour and direct bilirubin. Biliary atresia often shows itself this way."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "How could it have been prevented?",
+          "reveal": "One injection of vitamin K 1 mg at birth. Ask for it at every first visit."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-bih-screenq",
+      "questionId": "q-bih-screenq"
+    },
+    {
+      "type": "india",
+      "id": "b-bih-india",
+      "content": [
+        {
+          "text": "WFH counts about "
+        },
+        {
+          "text": "26,000 people with haemophilia diagnosed in India, of some 1.4 lakh expected",
+          "bold": true
+        },
+        {
+          "text": ". Most boys are missed, or found with ruined joints. Several states give free factor at government hospitals, some down to the district, and Kerala, Karnataka, Tamil Nadu and Maharashtra fund prevention. Register each boy with the nearest treatment centre and the Hemophilia Federation (India) chapter. Offer the mother and sisters carrier testing. In fever with low platelets, exclude dengue and malaria before you say ITP."
+        }
+      ],
+      "sources": [
+        "WFH Annual Global Survey 2024",
+        "Evolving landscape of haemophilia care in India (2026), PMC13224281",
+        "IAP Standard Treatment Guidelines 2022: hemophilia"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-bih-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Skin and mucosa: platelets or von Willebrand. Joints and late bleeds: factors."
+        },
+        {
+          "id": "p-b",
+          "text": "ITP with skin signs only: observe at any count. Mucosal: prednisolone for 5 to 7 days."
+        },
+        {
+          "id": "p-c",
+          "text": "Critical ITP bleed: methylprednisolone, IVIG, platelets and tranexamic acid together."
+        },
+        {
+          "id": "p-d",
+          "text": "Haemophilia: factor first, scan later. VIII = weight x rise x 0.5. IX = weight x rise."
+        },
+        {
+          "id": "p-e",
+          "text": "Prevention before 3 years, at a low dose if need be. Emicizumab for A."
+        },
+        {
+          "id": "p-f",
+          "text": "Bleeding at 6 weeks with a long PT: vitamin K 1 mg IV now."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-bih-observe",
+      "stem": "A lively 4-year-old has petechiae on both legs and three bruises after a cold. Platelets are 8,000/mm3. The rest of the count and the film are normal. There is no other bleeding. The family lives nearby. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IVIG 1 g/kg, as the count is under 10,000"
+        },
+        {
+          "key": "B",
+          "text": "Explain, observe at home, and see her within a few days"
+        },
+        {
+          "key": "C",
+          "text": "Platelet transfusion"
+        },
+        {
+          "key": "D",
+          "text": "Prednisolone for 4 weeks"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The number is frightening",
+          "C": "It would raise the count",
+          "D": "Steroid raises platelets"
+        },
+        "whyRight": "Bleeding decides, not the count. No treatment has been shown to prevent the rare brain bleed in a child with skin signs only.",
+        "memoryCues": [
+          "Skin only? Sit tight."
+        ],
+        "allOptions": {
+          "A": "ASH strongly recommends against it with skin signs only. It brings headache, cost and admission",
+          "B": "She has skin bleeding only, and most recover on their own",
+          "C": "The antibody clears donor platelets within hours. Keep them for a critical bleed",
+          "D": "It is not needed here, and never for more than 7 days in children"
+        },
+        "references": [
+          {
+            "source": "ASH guideline: immune thrombocytopenia, children (2019, kept in the 2026 update)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "ITP"
+      ],
+      "teaches": [
+        "b-bih-itptx",
+        "b-bih-itpwhat"
+      ]
+    },
+    {
+      "id": "q-bih-pred",
+      "stem": "A 5-year-old with ITP (platelets 6,000/mm3) has oozing gums and a nose bleed of 15 minutes that has now stopped. Pulse and Hb are normal. What do you prescribe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Methylprednisolone, IVIG and platelets together"
+        },
+        {
+          "key": "B",
+          "text": "Observation alone"
+        },
+        {
+          "key": "C",
+          "text": "Dexamethasone 0.6 mg/kg a day for 4 days, as the first choice"
+        },
+        {
+          "key": "D",
+          "text": "Prednisolone 2 to 4 mg/kg a day, at most 120 mg, for 5 to 7 days"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He is really bleeding",
+          "B": "Most children need nothing",
+          "C": "It works in adults"
+        },
+        "whyRight": "Short courses work as well as long ones. Weeks of steroid bring infection, weight and mood changes, and no lasting gain.",
+        "memoryCues": [
+          "One week, not one month."
+        ],
+        "allOptions": {
+          "A": "That package is for critical bleeds",
+          "B": "Mucosal bleeding is the point at which treatment is reasonable",
+          "C": "ASH prefers prednisolone in children. Dexamethasone is the second choice",
+          "D": "A short burst, then stop"
+        },
+        "references": [
+          {
+            "source": "ASH guideline: immune thrombocytopenia, children (2019, kept in the 2026 update)"
+          },
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: ITP"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ITP",
+        "steroid"
+      ],
+      "teaches": [
+        "b-bih-itptx",
+        "b-bih-itpcrit"
+      ]
+    },
+    {
+      "id": "q-bih-head",
+      "stem": "A 16 kg boy with severe haemophilia A fell from a bed 2 hours ago. He has a scalp swelling, is alert, and has not vomited. The CT queue is 3 hours. What first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Factor VIII 800 units IV now, then CT"
+        },
+        {
+          "key": "B",
+          "text": "CT, and factor if there is blood"
+        },
+        {
+          "key": "C",
+          "text": "Observe for 6 hours, as he is alert"
+        },
+        {
+          "key": "D",
+          "text": "Tranexamic acid by mouth"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Treat what you can see",
+          "C": "Most falls are harmless",
+          "D": "It helps gum bleeds"
+        },
+        "whyRight": "Brain bleeding is the leading cause of death from haemophilia. A dose given for nothing costs money. A dose given late costs the boy.",
+        "memoryCues": [
+          "Factor, then film."
+        ],
+        "allOptions": {
+          "A": "50 units/kg lifts him to about 100% before you know the answer",
+          "B": "Brain bleeds can start slowly, and hours decide the outcome",
+          "C": "Not in severe haemophilia",
+          "D": "It cannot replace factor in a possible brain bleed"
+        },
+        "references": [
+          {
+            "source": "WFH: management of hemophilia, 3rd edition (2020, living updates from 2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "haemophilia",
+        "head injury"
+      ],
+      "teaches": [
+        "b-bih-first",
+        "b-bih-dose"
+      ]
+    },
+    {
+      "id": "q-bih-psoas",
+      "stem": "A 12-year-old with haemophilia B has right groin pain since morning. He limps, lies with the hip bent, and has a numb patch on the front of the thigh. Temperature is 37.6 °C and Hb has dropped by 2 g/dL. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take him to theatre for appendicitis"
+        },
+        {
+          "key": "B",
+          "text": "Aspirate the hip"
+        },
+        {
+          "key": "C",
+          "text": "Factor IX to 60 to 80% now, then ultrasound of the iliopsoas"
+        },
+        {
+          "key": "D",
+          "text": "Cryoprecipitate and bed rest"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Right-sided pain with a bent hip",
+          "B": "Septic arthritis holds a hip bent",
+          "D": "It is at hand"
+        },
+        "whyRight": "The muscle can hide a litre of blood and crush the femoral nerve. Keep levels up for days, and start walking again slowly, as bleeding often returns.",
+        "memoryCues": [
+          "Bent hip, numb thigh: psoas."
+        ],
+        "allOptions": {
+          "A": "The numb thigh and falling Hb point behind the gut. Surgery without factor can kill",
+          "B": "It adds a bleed. An ultrasound tells the two apart",
+          "C": "Factor first, then look",
+          "D": "It has no factor IX"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: hemophilia"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "iliopsoas"
+      ],
+      "teaches": [
+        "b-bih-first",
+        "b-bih-factor"
+      ]
+    },
+    {
+      "id": "q-bih-vwdq",
+      "stem": "A 13-year-old has had periods lasting 9 days since the first one, and iron deficiency twice. Her mother bled after a tooth extraction. Platelets, PT and APTT are normal. von Willebrand factor, taken in the emergency room during a heavy bleed, is 62%. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tell her she has no bleeding disorder"
+        },
+        {
+          "key": "B",
+          "text": "Give iron and see her in a year"
+        },
+        {
+          "key": "C",
+          "text": "Start factor VIII"
+        },
+        {
+          "key": "D",
+          "text": "Repeat von Willebrand antigen, activity and factor VIII when she is well"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The level is in the normal range",
+          "B": "She does need iron",
+          "C": "A family that bleeds may have haemophilia"
+        },
+        "whyRight": "Heavy periods from the first one, with a family history, need two or three well-timed tests. Tranexamic acid and hormones can begin now.",
+        "memoryCues": [
+          "Test her calm."
+        ],
+        "allOptions": {
+          "A": "Stress and bleeding push it up. The story is strong",
+          "B": "The cause goes on, and the next surgery or birth could be dangerous",
+          "C": "APTT is normal, and that is not the treatment",
+          "D": "Below 50% with this history makes the diagnosis"
+        },
+        "references": [
+          {
+            "source": "ASH, ISTH, NHF, WFH: von Willebrand disease (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "von Willebrand disease"
+      ],
+      "teaches": [
+        "b-bih-vwd",
+        "b-bih-vwdp"
+      ]
+    },
+    {
+      "id": "q-bih-screenq",
+      "stem": "A 6-year-old with fever for 5 days and shock oozes from every puncture. Platelets are 32,000/mm3, PT 28 seconds, APTT 70 seconds, fibrinogen 80 mg/dL. Which statement is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "This is haemophilia made worse by fever"
+        },
+        {
+          "key": "B",
+          "text": "This is DIC. Treat shock and sepsis, and give platelets, plasma and cryoprecipitate because he is bleeding"
+        },
+        {
+          "key": "C",
+          "text": "Give vitamin K alone and wait"
+        },
+        {
+          "key": "D",
+          "text": "Give heparin at once"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "APTT is long",
+          "C": "PT is long",
+          "D": "Clots use up the factors"
+        },
+        "whyRight": "Clotting runs wild and uses up platelets and factors. It stops only when its cause is treated.",
+        "memoryCues": [
+          "Everything low, child sick: DIC."
+        ],
+        "allOptions": {
+          "A": "Platelets, PT and fibrinogen are normal in haemophilia",
+          "B": "All four tests are abnormal in a sick child who bleeds",
+          "C": "Platelets and fibrinogen are normal in vitamin K deficiency",
+          "D": "It is for the rare child with clots as the main problem, not one who oozes"
+        },
+        "references": [
+          {
+            "source": "ISTH guidance on disseminated intravascular coagulation"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "coagulation"
+      ],
+      "teaches": [
+        "b-bih-screen",
+        "b-bih-acq"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-bih-1",
+      "front": "Where do factor defects bleed?",
+      "back": "Joints, muscles and brain, hours after the injury.",
+      "sourceBlockId": "b-bih-kinds",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-2",
+      "front": "Bleeding with normal platelets, PT and APTT?",
+      "back": "von Willebrand disease, platelet function defect, factor XIII deficiency, vessel disease, abuse.",
+      "sourceBlockId": "b-bih-screen",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-3",
+      "front": "Long APTT that does not correct on mixing?",
+      "back": "An inhibitor, usually a lupus anticoagulant.",
+      "sourceBlockId": "b-bih-mix",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-4",
+      "front": "ITP with 5,000 platelets and skin signs only?",
+      "back": "Observe at home.",
+      "sourceBlockId": "b-bih-itptx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-5",
+      "front": "Steroid course for mucosal bleeding in ITP?",
+      "back": "Prednisolone 2 to 4 mg/kg a day, at most 120 mg, for 5 to 7 days.",
+      "sourceBlockId": "b-bih-itptx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-6",
+      "front": "Four things to give together for a brain bleed in ITP?",
+      "back": "Methylprednisolone 30 mg/kg (at most 1 g), IVIG 1 g/kg, platelets, tranexamic acid.",
+      "sourceBlockId": "b-bih-itpcrit",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-7",
+      "front": "Signs that forbid steroid before a marrow test?",
+      "back": "Bone pain, nodes, spleen, odd white cells, pallor beyond the blood loss.",
+      "sourceBlockId": "b-bih-blast",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-8",
+      "front": "Factor level in severe haemophilia?",
+      "back": "Below 1%.",
+      "sourceBlockId": "b-bih-haesev",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-9",
+      "front": "Factor VIII dose for a head injury?",
+      "back": "50 units/kg, for a level of about 100%.",
+      "sourceBlockId": "b-bih-dose",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-10",
+      "front": "Bent hip, groin pain and a numb thigh in haemophilia?",
+      "back": "Iliopsoas bleed. Factor first.",
+      "sourceBlockId": "b-bih-first",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-11",
+      "front": "Low-dose prevention in haemophilia A?",
+      "back": "Factor VIII 10 to 15 units/kg, 2 to 3 days a week.",
+      "sourceBlockId": "b-bih-proph",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-12",
+      "front": "When is tranexamic acid wrong?",
+      "back": "With blood in the urine.",
+      "sourceBlockId": "b-bih-other",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-13",
+      "front": "von Willebrand level that makes type 1?",
+      "back": "Below 30%, or below 50% with abnormal bleeding.",
+      "sourceBlockId": "b-bih-vwd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-14",
+      "front": "Factor that tells liver disease from DIC?",
+      "back": "Factor VIII: normal or high in liver disease, low in DIC.",
+      "sourceBlockId": "b-bih-acq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-bih-15",
+      "front": "First drug for a 6-week-old who bleeds with a very long PT?",
+      "back": "Vitamin K 1 mg IV slowly.",
+      "sourceBlockId": "b-bih-acq",
+      "kind": "manual"
+    }
+  ]
+}

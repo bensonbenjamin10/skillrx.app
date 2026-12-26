@@ -1,0 +1,1967 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "solid-wilms-neuroblastoma-rb",
+    "title": "The belly lump, the white pupil and the painful bone: solid tumours in children",
+    "chapter": 548,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 29
+      },
+      {
+        "segment": "practice",
+        "minutes": 25
+      },
+      {
+        "segment": "pg",
+        "minutes": 29
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 23
+      }
+    ],
+    "aliases": [
+      "Wilms tumour",
+      "Nephroblastoma",
+      "Neuroblastoma in children",
+      "Retinoblastoma in children",
+      "Leukocoria",
+      "Cat's eye reflex",
+      "Abdominal mass in a child",
+      "Rhabdomyosarcoma",
+      "Ewing sarcoma in children",
+      "Osteosarcoma in children",
+      "Raccoon eyes",
+      "Dancing eyes"
+    ],
+    "alsoCovers": [
+      547,
+      551,
+      549,
+      550
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ICMR consensus document for management of Wilms tumour (2017)",
+      "UMBRELLA SIOP-RTSG 2016 protocol: renal tumours of childhood",
+      "International Neuroblastoma Risk Group staging system, J Clin Oncol 2009",
+      "COG revised neuroblastoma risk classification, J Clin Oncol 2021",
+      "AAOOP consensus on screening children at risk of retinoblastoma, Ophthalmology 2018",
+      "NICE NG12: suspected cancer, childhood cancers",
+      "EURAMOS-1: osteosarcoma, Lancet Oncol 2016"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sld-massq",
+    "q-sld-rbq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sld-belly",
+      "level": 1,
+      "text": "The lump in the belly",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-sld-find",
+      "content": [
+        {
+          "text": "A parent finds it at bath time, or you find it while looking for something else. "
+        },
+        {
+          "text": "A lump in the belly of a child under 5 is a tumour until an ultrasound says otherwise.",
+          "bold": true
+        },
+        {
+          "text": " Get the ultrasound the same day or the next. NICE asks for a specialist within 48 hours. Feel once, gently, and write \"do not palpate\" on the file: a Wilms tumour can burst."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-compare",
+      "caption": "Wilms tumour or neuroblastoma?",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Wilms tumour",
+        "Neuroblastoma"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Age",
+            "Peak 3 to 4 years",
+            "Most under 5, many under 2"
+          ]
+        },
+        {
+          "id": "r-child",
+          "cells": [
+            "The child",
+            [
+              {
+                "text": "Well",
+                "bold": true
+              },
+              {
+                "text": ", lump found by chance"
+              }
+            ],
+            [
+              {
+                "text": "Ill",
+                "bold": true
+              },
+              {
+                "text": ": pain, pallor, fever, limp, cross"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-feel",
+          "cells": [
+            "Feel",
+            "Smooth, one side, seldom crosses the midline",
+            [
+              {
+                "text": "Hard, knobbly, "
+              },
+              {
+                "text": "often crosses the midline",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-scan",
+          "cells": [
+            "Scan",
+            [
+              {
+                "text": "Grows out of the kidney ("
+              },
+              {
+                "text": "claw sign",
+                "bold": true
+              },
+              {
+                "text": "), into the renal vein and vena cava"
+              }
+            ],
+            [
+              {
+                "text": "Pushes the kidney down, "
+              },
+              {
+                "text": "wraps round the aorta",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-calc",
+          "cells": [
+            "Calcium on CT",
+            "About 1 in 10",
+            "Most"
+          ]
+        },
+        {
+          "id": "r-urine",
+          "cells": [
+            "Urine",
+            "Blood in about a quarter",
+            [
+              {
+                "text": "High VMA and HVA",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Spreads to",
+            [
+              {
+                "text": "Lung",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Marrow, bone",
+                "bold": true
+              },
+              {
+                "text": ", liver, skin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sld-steps",
+      "title": "A child with a lump in the belly",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Check BP, eyes, skin, limbs, genitals and gait. Is there full bladder or stool only, gone after emptying?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat the cause and feel again in a few days"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Ultrasound with Doppler today or tomorrow. Where does it start?",
+          "branches": [
+            {
+              "label": "Kidney, solid",
+              "to": "n-n3"
+            },
+            {
+              "label": "Above the kidney or beside the spine",
+              "to": "n-n4"
+            },
+            {
+              "label": "Liver",
+              "outcome": "AFP and hepatitis B. Think of hepatoblastoma under 3 years"
+            },
+            {
+              "label": "Bowel or nodes, growing by the day",
+              "outcome": "Burkitt lymphoma. LDH, uric acid and potassium now"
+            },
+            {
+              "label": "Pelvis",
+              "outcome": "AFP and hCG. Germ cell tumour, or rhabdomyosarcoma of the bladder"
+            },
+            {
+              "label": "Kidney, only fluid",
+              "outcome": "Hydronephrosis or cysts: urology"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Contrast CT or MRI of the belly, CT chest. No biopsy without the cancer team. Age 6 months to about 6 years with a typical scan?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Treat as Wilms tumour at a cancer centre"
+            },
+            {
+              "label": "No",
+              "outcome": "The team decides on early removal (young infant) or a needle biopsy (older child, odd scan)"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Urine VMA and HVA, both marrow sides, MIBG scan, needle biopsy with MYCN. Weak legs, or a full bladder?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Spinal cord at risk: MRI and the cancer team tonight"
+            },
+            {
+              "label": "No",
+              "outcome": "Stage, then treat by risk group"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sld-massq",
+      "questionId": "q-sld-massq"
+    },
+    {
+      "type": "text",
+      "id": "b-sld-wilms",
+      "content": [
+        {
+          "text": "Wilms tumour",
+          "bold": true
+        },
+        {
+          "text": " is the commonest kidney cancer of childhood. About 7% have both kidneys involved. Look for the clues of a syndrome: "
+        },
+        {
+          "text": "no iris",
+          "bold": true
+        },
+        {
+          "text": " (WAGR), one big limb or a large tongue (Beckwith-Wiedemann), abnormal genitals with protein in the urine (Denys-Drash). Children with these syndromes have a kidney ultrasound every 3 months until the 7th birthday."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-wstage",
+      "caption": "Wilms tumour: stage in plain words",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Where the tumour is"
+      ],
+      "rows": [
+        {
+          "id": "r-1",
+          "cells": [
+            "I",
+            "Inside the kidney, removed whole"
+          ]
+        },
+        {
+          "id": "r-2",
+          "cells": [
+            "II",
+            "Through the capsule or into vessels, still removed whole"
+          ]
+        },
+        {
+          "id": "r-3",
+          "cells": [
+            "III",
+            [
+              {
+                "text": "Left behind in the belly: nodes, cut edge, "
+              },
+              {
+                "text": "spill or rupture",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-4",
+          "cells": [
+            "IV",
+            "Lung, liver, bone or brain"
+          ]
+        },
+        {
+          "id": "r-5",
+          "cells": [
+            "V",
+            "Both kidneys"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sld-wtreat",
+      "content": [
+        {
+          "text": "Two routes, one result: about 9 in 10 cured.",
+          "bold": true
+        },
+        {
+          "text": " The American route removes the kidney first and stages an untouched tumour. In that system any biopsy before surgery makes it stage III. The European route (SIOP) gives vincristine and dactinomycin for "
+        },
+        {
+          "text": "4 weeks first",
+          "bold": true
+        },
+        {
+          "text": ", then operates. If the lungs are involved, doxorubicin is added and it takes 6 weeks. The tumour shrinks and bursts less often. Know which route the child is on, since \"stage III\" does not mean the same in both."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sld-windia",
+      "content": [
+        {
+          "text": "The ICMR consensus prefers the SIOP route, because Indian children come late with large tumours: 4 weeks of vincristine and dactinomycin (6 with doxorubicin if spread), then removal of the kidney with node sampling. "
+        },
+        {
+          "text": "Survival in Indian series ranges from 48% to 89%",
+          "bold": true
+        },
+        {
+          "text": ", far wider than the biology explains. Late arrival, poor nutrition and stopping treatment make the gap. Give the family one named contact, a bed near the hospital and a PM-JAY or state scheme card in the first week."
+        }
+      ],
+      "sources": [
+        "ICMR consensus document for management of Wilms tumour (2017)",
+        "Systematic review of Indian series quoted in: Wilms' tumor, an audit (2024)"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sld-anap",
+      "content": [
+        {
+          "text": "Histology decides as much as stage. "
+        },
+        {
+          "text": "Diffuse anaplasia",
+          "bold": true
+        },
+        {
+          "text": " means a tumour that resists drugs. In the American system, loss of 1p and 16q or gain of 1q also calls for stronger treatment. Radiation is mainly for stage III disease, lung spread that does not clear, and anaplasia."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-otherkid",
+      "caption": "A solid kidney tumour that is not Wilms",
+      "rowHeaders": true,
+      "columns": [
+        "Tumour",
+        "Child",
+        "Why it matters"
+      ],
+      "rows": [
+        {
+          "id": "r-mes",
+          "cells": [
+            [
+              {
+                "text": "Mesoblastic nephroma",
+                "bold": true
+              }
+            ],
+            "Under 3 to 6 months, sometimes seen before birth",
+            "Usually cured by removal alone"
+          ]
+        },
+        {
+          "id": "r-ccs",
+          "cells": [
+            [
+              {
+                "text": "Clear cell sarcoma",
+                "bold": true
+              }
+            ],
+            "2 to 4 years",
+            "Spreads to bone and brain: scan both. Needs doxorubicin and radiation"
+          ]
+        },
+        {
+          "id": "r-rha",
+          "cells": [
+            [
+              {
+                "text": "Rhabdoid tumour",
+                "bold": true
+              }
+            ],
+            "Infant, often with high calcium",
+            "SMARCB1 lost. Scan the brain. Poor outlook"
+          ]
+        },
+        {
+          "id": "r-rcc",
+          "cells": [
+            [
+              {
+                "text": "Renal cell carcinoma",
+                "bold": true
+              }
+            ],
+            "Teenager",
+            "Surgery is the main treatment"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sld-wilmq",
+      "questionId": "q-sld-wilmq"
+    },
+    {
+      "type": "heading",
+      "id": "h-sld-nb",
+      "level": 1,
+      "text": "Neuroblastoma: the great pretender",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-sld-nbwhat",
+      "content": [
+        {
+          "text": "It grows from the cells that should become the adrenal medulla and the sympathetic chain. So it can sit anywhere from neck to pelvis, most often in the "
+        },
+        {
+          "text": "adrenal",
+          "bold": true
+        },
+        {
+          "text": ". It ranges from a baby's lump that melts away by itself to one of the hardest cancers to cure. "
+        },
+        {
+          "text": "Age, stage and the MYCN gene",
+          "bold": true
+        },
+        {
+          "text": " tell you which."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-nbface",
+      "caption": "The faces of neuroblastoma",
+      "rowHeaders": true,
+      "columns": [
+        "What you see",
+        "Why"
+      ],
+      "rows": [
+        {
+          "id": "r-eyes",
+          "cells": [
+            [
+              {
+                "text": "Black eyes with no injury",
+                "bold": true
+              },
+              {
+                "text": ", bulging eye"
+              }
+            ],
+            "Spread to the orbit. Not abuse, not a clotting disorder"
+          ]
+        },
+        {
+          "id": "r-bone",
+          "cells": [
+            "Limp, bone pain, pallor, fever",
+            "Marrow and bone; mistaken for arthritis or leukaemia"
+          ]
+        },
+        {
+          "id": "r-leg",
+          "cells": [
+            [
+              {
+                "text": "Weak legs, constipation, full bladder",
+                "bold": true
+              }
+            ],
+            "Tumour through the spinal foramen onto the cord"
+          ]
+        },
+        {
+          "id": "r-horner",
+          "cells": [
+            "Small pupil, droopy lid, a paler iris",
+            "Tumour at the top of the chest or neck"
+          ]
+        },
+        {
+          "id": "r-skin",
+          "cells": [
+            "Baby with blue skin lumps and a huge liver",
+            "Stage MS"
+          ]
+        },
+        {
+          "id": "r-omas",
+          "cells": [
+            [
+              {
+                "text": "Dancing eyes, jerks, unsteady walk",
+                "bold": true
+              }
+            ],
+            "Immune attack on the brain. About half of such children have a neuroblastoma"
+          ]
+        },
+        {
+          "id": "r-vip",
+          "cells": [
+            "Watery stool that will not stop, low potassium",
+            "Tumour makes VIP"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sld-nbtests",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ur",
+          "text": [
+            {
+              "text": "Urine VMA and HVA",
+              "bold": true
+            },
+            {
+              "text": ", corrected for creatinine: raised in 8 to 9 of 10 children. A normal result does not rule it out."
+            }
+          ]
+        },
+        {
+          "id": "i-im",
+          "text": [
+            {
+              "text": "MRI or CT of the primary, including the spinal canal. "
+            },
+            {
+              "text": "MIBG scan",
+              "bold": true
+            },
+            {
+              "text": " for spread; FDG PET if it does not take up MIBG or there is no scanner."
+            }
+          ]
+        },
+        {
+          "id": "i-ma",
+          "text": [
+            {
+              "text": "Marrow aspirate and trephine from "
+            },
+            {
+              "text": "both",
+              "bold": true
+            },
+            {
+              "text": " sides."
+            }
+          ]
+        },
+        {
+          "id": "i-bi",
+          "text": [
+            {
+              "text": "Needle biopsy with "
+            },
+            {
+              "text": "MYCN",
+              "bold": true
+            },
+            {
+              "text": ", chromosomes 1p and 11q, and ALK."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-nbstage",
+      "caption": "International (INRG) stage",
+      "rowHeaders": true,
+      "columns": [
+        "Stage",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-l1",
+          "cells": [
+            "L1",
+            "One body region, and no vital structure wrapped by tumour on the scan"
+          ]
+        },
+        {
+          "id": "r-l2",
+          "cells": [
+            "L2",
+            "Local, but with one or more such risk features on the scan"
+          ]
+        },
+        {
+          "id": "r-m",
+          "cells": [
+            "M",
+            "Distant spread"
+          ]
+        },
+        {
+          "id": "r-ms",
+          "cells": [
+            [
+              {
+                "text": "MS",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Under 18 months",
+                "bold": true
+              },
+              {
+                "text": ", spread only to skin, liver or marrow (under 10% of cells), and none to bone"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-sld-nbcase",
+      "title": "Two black eyes",
+      "presentation": "A 3-year-old girl is referred for possible abuse. Both upper lids are bruised and she has not walked for 5 days. She is pale and irritable, with a temperature of 38 C. There is no history of injury.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What else do you examine?",
+          "reveal": "The belly, spine, leg power, reflexes, bladder, BP, nodes and skin. A hard mass crosses the midline."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Which tests in the first day?",
+          "reveal": "Blood count and film, clotting, urine VMA and HVA, ultrasound. MRI of the spine tonight if power, reflexes or bladder are abnormal."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Do you drop the abuse question?",
+          "reveal": "Record the injuries and the history as always. Bruised lids with no swelling, pallor and a mass point to neuroblastoma. Tell the family what you suspect."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Marrow shows clumps of small round cells. MYCN is amplified. Risk group?",
+          "reveal": "High risk: she is over 18 months with spread, and MYCN alone would put her there."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sld-nbq",
+      "questionId": "q-sld-nbq"
+    },
+    {
+      "type": "trap",
+      "id": "b-sld-cord",
+      "title": "Where people go wrong: waiting for a plan while the legs weaken",
+      "content": [
+        {
+          "text": "A child who stops walking, with constipation or a full bladder, has a cord at risk. Do the MRI that night. In neuroblastoma, "
+        },
+        {
+          "text": "chemotherapy decompresses the cord as well as surgery does",
+          "bold": true
+        },
+        {
+          "text": ", with less later curving of the spine. Neurosurgery is for a child who is failing fast or has no diagnosis. Power that has been gone for days may not return."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-nbrisk",
+      "caption": "Risk group decides everything",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "Who",
+        "Treatment",
+        "Outlook"
+      ],
+      "rows": [
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Low",
+                "bold": true
+              }
+            ],
+            "L1 without MYCN amplification; many babies with MS and good biology",
+            "Watch, or surgery alone",
+            "Nearly all live"
+          ]
+        },
+        {
+          "id": "r-mid",
+          "cells": [
+            [
+              {
+                "text": "Intermediate",
+                "bold": true
+              }
+            ],
+            "Mostly infants with L2 or M and no MYCN amplification",
+            "A few cycles of chemotherapy, then surgery",
+            "Over 9 in 10 live"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "High",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Spread at 18 months or over; or MYCN amplified",
+                "bold": true
+              },
+              {
+                "text": " with L2, M or MS"
+              }
+            ],
+            "Chemotherapy, surgery, high-dose treatment with stem cell rescue, radiation, then anti-GD2 antibody and isotretinoin",
+            "About half to two thirds live 5 years"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sld-cordq",
+      "questionId": "q-sld-cordq"
+    },
+    {
+      "type": "heading",
+      "id": "h-sld-eye",
+      "level": 1,
+      "text": "Retinoblastoma: the white pupil",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-sld-rbwhat",
+      "content": [
+        {
+          "text": "Retinoblastoma is the commonest eye cancer of childhood. Nearly all are found before 5 years. "
+        },
+        {
+          "text": "A white pupil is the first sign, a squint the second.",
+          "bold": true
+        },
+        {
+          "text": " Often a mother sees it in a phone photo and is told it is nothing. Later signs are a red painful eye, a large eye, and a bulging eye. Caught inside the eye, it is almost always curable. Once it leaves the eye, it often is not."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-white",
+      "caption": "White pupil: what else?",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Clue"
+      ],
+      "rows": [
+        {
+          "id": "r-rb",
+          "cells": [
+            [
+              {
+                "text": "Retinoblastoma",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Creamy mass, "
+              },
+              {
+                "text": "calcium",
+                "bold": true
+              },
+              {
+                "text": " on ultrasound, family history"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cat",
+          "cells": [
+            "Cataract",
+            "White at the lens itself; rubella, Down syndrome"
+          ]
+        },
+        {
+          "id": "r-coa",
+          "cells": [
+            "Coats disease",
+            "Older boy, one eye, yellow fluid, no calcium"
+          ]
+        },
+        {
+          "id": "r-tox",
+          "cells": [
+            "Toxocara",
+            "Inflamed eye, contact with puppies"
+          ]
+        },
+        {
+          "id": "r-rop",
+          "cells": [
+            "Retinopathy of prematurity",
+            "Born very preterm"
+          ]
+        },
+        {
+          "id": "r-pfv",
+          "cells": [
+            "Persistent fetal vessels",
+            "Small eye from birth"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-rbgene",
+      "caption": "Two hits in RB1 (chromosome 13q14)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Heritable, about 40%",
+        "Not heritable, about 60%"
+      ],
+      "rows": [
+        {
+          "id": "r-hit",
+          "cells": [
+            "First hit",
+            [
+              {
+                "text": "In every cell",
+                "bold": true
+              }
+            ],
+            "In one retinal cell"
+          ]
+        },
+        {
+          "id": "r-eye",
+          "cells": [
+            "Eyes",
+            "All with both eyes; about 1 in 7 with one eye",
+            "One eye, one tumour"
+          ]
+        },
+        {
+          "id": "r-age",
+          "cells": [
+            "Age",
+            "About 1 year",
+            "About 2 years"
+          ]
+        },
+        {
+          "id": "r-kid",
+          "cells": [
+            "Risk to own child",
+            [
+              {
+                "text": "1 in 2",
+                "bold": true
+              }
+            ],
+            "Low"
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Other cancers",
+            [
+              {
+                "text": "Pineal tumour; "
+              },
+              {
+                "text": "osteosarcoma",
+                "bold": true
+              },
+              {
+                "text": " and others for life, more after radiation"
+              }
+            ],
+            "No extra risk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sld-needle",
+      "title": "Where people go wrong: a needle in the eye",
+      "content": [
+        {
+          "text": "Never biopsy an eye that may hold retinoblastoma.",
+          "bold": true
+        },
+        {
+          "text": " The tumour seeds along the track into the orbit. The diagnosis is made by examination under anaesthesia and ultrasound. MRI of the orbits and brain shows the optic nerve and the pineal gland. Avoid CT: a child with an RB1 fault should not have radiation that can be avoided."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sld-rbgroup",
+      "caption": "Retinoblastoma inside the eye: groups A to E",
+      "rowHeaders": true,
+      "columns": [
+        "Group",
+        "What the eye shows"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            [
+              {
+                "text": "A",
+                "bold": true
+              }
+            ],
+            "Tumour 3 mm or less, away from the macula and disc"
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "B",
+                "bold": true
+              }
+            ],
+            "Larger than 3 mm, or close to the macula or disc. No seeds"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            [
+              {
+                "text": "C",
+                "bold": true
+              }
+            ],
+            "Seeds within 3 mm of the tumour"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            [
+              {
+                "text": "D",
+                "bold": true
+              }
+            ],
+            "Seeds more than 3 mm from the tumour"
+          ]
+        },
+        {
+          "id": "r-e",
+          "cells": [
+            [
+              {
+                "text": "E",
+                "bold": true
+              }
+            ],
+            "Over half the eye filled, or an eye with glaucoma, bleeding or invasion. Usually removed"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sld-rbrx",
+      "content": [
+        {
+          "text": "Life first, then the eye, then sight.",
+          "bold": true
+        },
+        {
+          "text": " Small tumours: laser or freezing. Larger ones: vincristine, etoposide and carboplatin, or melphalan into the eye artery, then laser. An eye full of tumour, or one with glaucoma and no sight, is "
+        },
+        {
+          "text": "removed with a long piece of optic nerve",
+          "bold": true
+        },
+        {
+          "text": ". The report then decides on more chemotherapy. Radiation is a last resort. Brothers, sisters and children of a carrier are examined from birth, unless a gene test clears them."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sld-rbq",
+      "questionId": "q-sld-rbq"
+    },
+    {
+      "type": "text",
+      "id": "b-sld-rbindia",
+      "content": [
+        {
+          "text": "In India it comes late.",
+          "bold": true
+        },
+        {
+          "text": " Among 600 children at AIIMS, New Delhi (Br J Ophthalmol 2016), the middle age at arrival was 29 months. "
+        },
+        {
+          "text": "More than 1 in 4 already had tumour outside the eye",
+          "bold": true
+        },
+        {
+          "text": ", and 5-year survival was 65%, against nearly all in rich countries. Two habits change this: check the "
+        },
+        {
+          "text": "red reflex",
+          "bold": true
+        },
+        {
+          "text": " in both eyes at birth and at vaccine visits, and act the same week on a parent's photo. Many families refuse removal of the eye. Let them meet a child with an artificial eye."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-sld-sarc",
+      "level": 1,
+      "text": "Sarcomas of muscle and bone",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-sld-rms",
+      "caption": "Rhabdomyosarcoma: it turns up where you do not expect muscle",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Child"
+      ],
+      "rows": [
+        {
+          "id": "r-orb",
+          "cells": [
+            "Orbit",
+            "Bulging eye over days to weeks, taken for infection. Outlook good"
+          ]
+        },
+        {
+          "id": "r-pm",
+          "cells": [
+            "Nose, ear, sinus",
+            [
+              {
+                "text": "Blocked or bleeding nose, "
+              },
+              {
+                "text": "ear polyp",
+                "bold": true
+              },
+              {
+                "text": ", facial palsy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-gu",
+          "cells": [
+            "Bladder, prostate",
+            "Cannot pass urine, blood in the urine"
+          ]
+        },
+        {
+          "id": "r-vag",
+          "cells": [
+            "Vagina",
+            [
+              {
+                "text": "Grape-like lump",
+                "bold": true
+              },
+              {
+                "text": " and bleeding in a toddler"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-par",
+          "cells": [
+            "Beside the testis",
+            "Painless hard lump in the scrotum"
+          ]
+        },
+        {
+          "id": "r-lim",
+          "cells": [
+            "Limb, trunk",
+            "Teenager, deep growing lump, nodes involved. Outlook worse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sld-rmsrx",
+      "content": [
+        {
+          "text": "Two forms matter: embryonal (young child, better) and alveolar (teenager, limbs). "
+        },
+        {
+          "text": "The FOXO1 fusion predicts outcome better than the look of the cells.",
+          "bold": true
+        },
+        {
+          "text": " Treatment is vincristine, dactinomycin and an alkylating drug, with surgery or radiation for every site. At Tata Memorial, 221 children treated from 2013 to 2018 had 5-year survival of about 56%, and about 63% if there was no spread."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sld-rmsq",
+      "questionId": "q-sld-rmsq"
+    },
+    {
+      "type": "table",
+      "id": "b-sld-bone",
+      "caption": "Two bone cancers and the infection they copy",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Osteosarcoma",
+        "Ewing sarcoma",
+        "Osteomyelitis"
+      ],
+      "rows": [
+        {
+          "id": "r-age",
+          "cells": [
+            "Age",
+            "Teenage growth spurt",
+            "5 to 20 years",
+            "Any, often under 10"
+          ]
+        },
+        {
+          "id": "r-site",
+          "cells": [
+            "Site",
+            [
+              {
+                "text": "Metaphysis at the knee",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Shaft, "
+              },
+              {
+                "text": "pelvis",
+                "bold": true
+              },
+              {
+                "text": ", rib, spine"
+              }
+            ],
+            "Metaphysis"
+          ]
+        },
+        {
+          "id": "r-gen",
+          "cells": [
+            "General",
+            "Well",
+            [
+              {
+                "text": "Fever, high ESR",
+                "bold": true
+              }
+            ],
+            "Fever, high CRP, very tender"
+          ]
+        },
+        {
+          "id": "r-film",
+          "cells": [
+            "Film",
+            "Sunburst, Codman triangle, bone-forming",
+            "Onion skin, moth-eaten",
+            "Normal at first, changes at 10 to 14 days"
+          ]
+        },
+        {
+          "id": "r-cell",
+          "cells": [
+            "Cell and gene",
+            "Makes osteoid; RB1, TP53",
+            [
+              {
+                "text": "Small round blue cell, CD99, "
+              },
+              {
+                "text": "t(11;22)",
+                "bold": true
+              }
+            ],
+            "Pus, culture positive"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-sld-night",
+      "content": [
+        {
+          "text": "Bone pain that wakes a child at night, or a limp beyond 2 weeks, needs a film of the whole bone.",
+          "bold": true
+        },
+        {
+          "text": " Knee pain with a normal knee: examine and film the hip and thigh. A sports injury that is not better in 3 weeks is a new question."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sld-bonerx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-mri",
+          "text": [
+            {
+              "text": "MRI of the "
+            },
+            {
+              "text": "whole",
+              "bold": true
+            },
+            {
+              "text": " bone with its joints, then CT chest and PET-CT or a bone scan."
+            }
+          ]
+        },
+        {
+          "id": "i-bx",
+          "text": [
+            {
+              "text": "Biopsy last, "
+            },
+            {
+              "text": "by the surgeon who will remove the tumour",
+              "bold": true
+            },
+            {
+              "text": ", in the line of the final cut."
+            }
+          ]
+        },
+        {
+          "id": "i-os",
+          "text": "Osteosarcoma: cisplatin, doxorubicin and often methotrexate, then surgery, then more drugs. It does not respond well to radiation."
+        },
+        {
+          "id": "i-ew",
+          "text": "Ewing: chemotherapy every 2 weeks, then surgery or radiation. It responds to both."
+        },
+        {
+          "id": "i-nail",
+          "text": [
+            {
+              "text": "Never nail a fracture through an unknown lesion.",
+              "bold": true
+            },
+            {
+              "text": " Splint, image, biopsy."
+            }
+          ]
+        },
+        {
+          "id": "i-out",
+          "text": "About 60 to 70% are cured without spread, and about 1 in 4 with it. Most keep the limb."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sld-boneq",
+      "questionId": "q-sld-boneq"
+    },
+    {
+      "type": "summary",
+      "id": "b-sld-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Belly lump: one gentle feel, ultrasound within a day, no needle in the clinic."
+        },
+        {
+          "id": "p-b",
+          "text": "Well child, claw sign: Wilms. Ill child, midline, high VMA: neuroblastoma."
+        },
+        {
+          "id": "p-c",
+          "text": "In India Wilms gets 4 weeks of drugs before surgery, 6 if it has spread."
+        },
+        {
+          "id": "p-d",
+          "text": "Black eyes, dancing eyes or weak legs: look for neuroblastoma."
+        },
+        {
+          "id": "p-e",
+          "text": "White pupil: eye centre within days, no needle, no CT, test RB1."
+        },
+        {
+          "id": "p-f",
+          "text": "Fever with onion-skin bone: histology as well as culture."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sld-massq",
+      "stem": "A mother feels a lump while bathing her well 3-year-old son. It is smooth, firm and fills the left flank without crossing the midline. BP is 128/84 mmHg. What is the best next step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine needle sample in the clinic"
+        },
+        {
+          "key": "B",
+          "text": "Ultrasound with Doppler within a day, one gentle examination only, and referral to a cancer centre"
+        },
+        {
+          "key": "C",
+          "text": "Deworm him and review in 2 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Intravenous urogram"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It gives a quick tissue answer",
+          "C": "Worms are often blamed for a big belly",
+          "D": "It was the classic test for a kidney lump"
+        },
+        "whyRight": "A well child of 3 with a smooth flank mass and high BP has Wilms tumour until shown otherwise. The BP rises because the tumour makes renin or squeezes the kidney.",
+        "memoryCues": [
+          "Well child, bath-time lump: Wilms."
+        ],
+        "allOptions": {
+          "A": "A blind needle can spill a Wilms tumour and raise its stage",
+          "B": "It shows the organ, the veins and the other kidney with no harm",
+          "C": "Worms do not make a smooth flank mass, and he loses 2 weeks",
+          "D": "Ultrasound, then CT or MRI, has replaced it"
+        },
+        "references": [
+          {
+            "source": "NICE NG12: suspected cancer, childhood cancers"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Wilms tumour",
+        "abdominal mass"
+      ],
+      "teaches": [
+        "b-sld-find",
+        "b-sld-compare"
+      ]
+    },
+    {
+      "id": "q-sld-wilmq",
+      "stem": "A 4-year-old girl has a 14 cm tumour of the right kidney with a claw sign, a normal left kidney and a clear chest CT. The centre follows the ICMR consensus. What is the plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remove the kidney this week, then decide on drugs"
+        },
+        {
+          "key": "B",
+          "text": "Open biopsy first, then plan"
+        },
+        {
+          "key": "C",
+          "text": "Radiation to the flank, then surgery"
+        },
+        {
+          "key": "D",
+          "text": "Vincristine and dactinomycin for 4 weeks, then removal of the kidney with node sampling"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a cancer, and it can be removed",
+          "B": "Cancer usually needs tissue",
+          "C": "It shrank tumours in old trials"
+        },
+        "whyRight": "The specimen then sets the later treatment by stage and by what survived the drugs. If the lungs were involved she would have 6 weeks, with doxorubicin.",
+        "memoryCues": [
+          "SIOP: four weeks, then the knife."
+        ],
+        "allOptions": {
+          "A": "That is the American route. With a large tumour the risk of rupture is higher",
+          "B": "With a typical scan at this age SIOP starts on imaging, and an open biopsy can spill tumour",
+          "C": "Drugs do this with less harm",
+          "D": "It shrinks the tumour, lowers the risk of rupture and shows how it responds"
+        },
+        "references": [
+          {
+            "source": "ICMR consensus document for management of Wilms tumour (2017)"
+          },
+          {
+            "source": "UMBRELLA SIOP-RTSG 2016 protocol: renal tumours of childhood"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Wilms tumour",
+        "treatment"
+      ],
+      "teaches": [
+        "b-sld-wtreat",
+        "b-sld-windia"
+      ]
+    },
+    {
+      "id": "q-sld-nbq",
+      "stem": "A 20-month-old boy became unsteady over 2 weeks after a cold. His eyes dart in all directions, even in sleep. His limbs jerk and he is very irritable. MRI of the brain is normal. What must you look for?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neuroblastoma: MRI or CT from neck to pelvis, urine VMA and HVA, and an MIBG scan"
+        },
+        {
+          "key": "B",
+          "text": "Nothing more, as this is ataxia after a viral infection"
+        },
+        {
+          "key": "C",
+          "text": "Epilepsy: start valproate"
+        },
+        {
+          "key": "D",
+          "text": "Medulloblastoma of the cerebellum"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It followed a cold, and the brain scan is normal",
+          "C": "Jerks look like myoclonic fits",
+          "D": "Unsteady gait in a toddler raises it"
+        },
+        "whyRight": "This is opsoclonus-myoclonus. Urine tests may be normal with a small tumour, so scan too. The tumour usually does well. The child's learning often does not, so immune treatment starts early.",
+        "memoryCues": [
+          "Dancing eyes, scan the trunk."
+        ],
+        "allOptions": {
+          "A": "About half of such children have one, often small",
+          "B": "That does not cause darting eyes or jerks, and it improves within weeks",
+          "C": "These jerks come from the brainstem and cerebellum",
+          "D": "The brain MRI is normal"
+        },
+        "references": [
+          {
+            "source": "International Neuroblastoma Risk Group staging system, J Clin Oncol 2009"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "neuroblastoma",
+        "opsoclonus"
+      ],
+      "teaches": [
+        "b-sld-nbface",
+        "b-sld-nbtests"
+      ]
+    },
+    {
+      "id": "q-sld-cordq",
+      "stem": "A 10-month-old girl stopped kicking her legs 2 days ago and has not passed stool since. Her bladder is full. MRI shows a mass beside the spine that enters the canal and presses the cord. Urine VMA and HVA are high. What is the best first treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wide laminectomy over five levels tonight"
+        },
+        {
+          "key": "B",
+          "text": "Radiation to the spine"
+        },
+        {
+          "key": "C",
+          "text": "Urgent chemotherapy with dexamethasone, and a neurosurgeon watching her power"
+        },
+        {
+          "key": "D",
+          "text": "Physiotherapy and laxatives while the biopsy report is awaited"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pressure on a cord sounds like a surgical emergency",
+          "B": "It is the usual answer in adults with cancer",
+          "D": "A diagnosis is needed before cancer drugs"
+        },
+        "whyRight": "Neuroblastoma is very sensitive to chemotherapy. Studies found the same recovery with drugs, surgery or radiation, but fewer bent spines with drugs alone. She has lost power for only 2 days, so speed matters.",
+        "memoryCues": [
+          "Neuroblastoma on the cord: drugs tonight."
+        ],
+        "allOptions": {
+          "A": "In neuroblastoma it helps no more than drugs, and the spine often bends later",
+          "B": "It harms the growing spine and is kept for failure of the other treatments",
+          "C": "The tumour shrinks within days and the spine is spared",
+          "D": "High VMA and HVA with this scan are enough to act, with tissue taken at the same time if it costs no delay"
+        },
+        "references": [
+          {
+            "source": "International Neuroblastoma Risk Group staging system, J Clin Oncol 2009"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "neuroblastoma",
+        "cord compression"
+      ],
+      "teaches": [
+        "b-sld-cord",
+        "b-sld-nbface"
+      ]
+    },
+    {
+      "id": "q-sld-rbq",
+      "stem": "A 14-month-old girl has a white glow in one eye in photographs for 2 months. The other eye looks normal. Ultrasound shows a mass with calcium. What is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Review in 3 months, since only one eye is involved"
+        },
+        {
+          "key": "B",
+          "text": "Needle sample of the mass to confirm"
+        },
+        {
+          "key": "C",
+          "text": "Examination of both eyes under anaesthesia at a retinoblastoma centre within days, MRI, and RB1 test"
+        },
+        {
+          "key": "D",
+          "text": "CT of the orbits every 3 months"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One eye sounds less serious",
+          "B": "Cancer is usually proved by tissue",
+          "D": "It shows calcium well"
+        },
+        "whyRight": "A mass with calcium in a white pupil under 3 years is retinoblastoma until an expert says otherwise. One child in 7 with a single eye involved still carries the gene.",
+        "memoryCues": [
+          "White glow: days, not months."
+        ],
+        "allOptions": {
+          "A": "Weeks decide whether the eye, and the life, can be saved",
+          "B": "It can carry tumour into the orbit",
+          "C": "It confirms, stages, checks the other eye and informs the family",
+          "D": "Radiation adds cancer risk if she carries the gene, and MRI shows the nerve better"
+        },
+        "references": [
+          {
+            "source": "AAOOP consensus on screening children at risk of retinoblastoma, Ophthalmology 2018"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "retinoblastoma"
+      ],
+      "teaches": [
+        "b-sld-white",
+        "b-sld-needle"
+      ]
+    },
+    {
+      "id": "q-sld-rmsq",
+      "stem": "A 4-year-old boy has had a blood-stained discharge from one ear for 7 weeks, despite 3 courses of antibiotics. A polyp fills the canal. Since yesterday that side of his face does not move. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A fourth antibiotic with steroid drops"
+        },
+        {
+          "key": "B",
+          "text": "Pull out the polyp in the clinic"
+        },
+        {
+          "key": "C",
+          "text": "Oral prednisolone for Bell palsy"
+        },
+        {
+          "key": "D",
+          "text": "MRI this week, then a biopsy by an ENT surgeon with the cancer team"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Discharge and a polyp are common in chronic ear infection",
+          "B": "It blocks the canal and is easy to reach",
+          "C": "It is the commonest facial palsy"
+        },
+        "whyRight": "Rhabdomyosarcoma beside the skull base looks like a stubborn ear or sinus infection until a nerve fails. Histology and the FOXO1 result set the treatment.",
+        "memoryCues": [
+          "Bloody ear, polyp, palsy: scan."
+        ],
+        "allOptions": {
+          "A": "Three courses have failed, and a facial palsy is new",
+          "B": "It can bleed heavily, and a scan must come first",
+          "C": "Bell palsy has no ear polyp or bloody discharge",
+          "D": "A tumour of the middle ear must be excluded"
+        },
+        "references": [
+          {
+            "source": "NICE NG12: suspected cancer, childhood cancers"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rhabdomyosarcoma"
+      ],
+      "teaches": [
+        "b-sld-rms"
+      ]
+    },
+    {
+      "id": "q-sld-boneq",
+      "stem": "An 11-year-old boy has had pain in the mid-thigh for 6 weeks with evening fever. ESR is 85. The film shows a moth-eaten femoral shaft with layers of new bone. An operation finds soft grey material, and the culture is negative after 2 weeks of cloxacillin. What was missed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resistant staphylococcus: change to vancomycin"
+        },
+        {
+          "key": "B",
+          "text": "Tissue for histology with CD99 and the EWSR1 fusion"
+        },
+        {
+          "key": "C",
+          "text": "TB of the bone: start TB drugs"
+        },
+        {
+          "key": "D",
+          "text": "Repeat drainage"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Cultures can be negative after antibiotics",
+          "C": "TB is common, and evening fever fits",
+          "D": "The bone looks badly infected"
+        },
+        "whyRight": "The rule at every bone operation is to culture the tumour and send the pus for histology. Ewing tissue looks like pus to the eye.",
+        "memoryCues": [
+          "Onion skin and fever: send both pots."
+        ],
+        "allOptions": {
+          "A": "Six weeks, the shaft and layered bone need a cancer answer first",
+          "B": "Ewing sarcoma copies osteomyelitis in every point here",
+          "C": "It rarely gives this shaft picture. Send CBNAAT too, but do not treat blind",
+          "D": "More cuts spread tumour through clean tissue and can cost the limb"
+        },
+        "references": [
+          {
+            "source": "NICE NG12: suspected cancer, childhood cancers"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "Ewing sarcoma",
+        "osteomyelitis"
+      ],
+      "teaches": [
+        "b-sld-bone",
+        "b-sld-night"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sld-1",
+      "front": "Scan sign that a mass starts in the kidney?",
+      "back": "The claw sign: kidney stretched round the tumour.",
+      "sourceBlockId": "b-sld-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-2",
+      "front": "Two urine markers of neuroblastoma?",
+      "back": "VMA and HVA.",
+      "sourceBlockId": "b-sld-compare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-3",
+      "front": "No iris and a kidney tumour: which syndrome?",
+      "back": "WAGR, a deletion at 11p13 that includes WT1.",
+      "sourceBlockId": "b-sld-wilms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-4",
+      "front": "Drugs before surgery in the SIOP route without spread?",
+      "back": "Vincristine and dactinomycin for 4 weeks.",
+      "sourceBlockId": "b-sld-wtreat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-5",
+      "front": "What does tumour spill do to the stage of a Wilms tumour?",
+      "back": "Makes it stage III.",
+      "sourceBlockId": "b-sld-wstage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-6",
+      "front": "Black eyes without injury in a toddler?",
+      "back": "Neuroblastoma spread to the orbits.",
+      "sourceBlockId": "b-sld-nbface",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-7",
+      "front": "Stage MS?",
+      "back": "Under 18 months, spread only to skin, liver or under 10% of marrow.",
+      "sourceBlockId": "b-sld-nbstage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-8",
+      "front": "Gene that makes neuroblastoma high risk?",
+      "back": "MYCN amplification.",
+      "sourceBlockId": "b-sld-nbrisk",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-9",
+      "front": "Usual first treatment for cord compression from neuroblastoma?",
+      "back": "Chemotherapy, started at once.",
+      "sourceBlockId": "b-sld-cord",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-10",
+      "front": "Finding on eye ultrasound that points to retinoblastoma?",
+      "back": "Calcium in the mass.",
+      "sourceBlockId": "b-sld-white",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-11",
+      "front": "Chance that a carrier of an RB1 fault passes it on?",
+      "back": "1 in 2.",
+      "sourceBlockId": "b-sld-rbgene",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-12",
+      "front": "Why no biopsy in suspected retinoblastoma?",
+      "back": "It seeds tumour into the orbit.",
+      "sourceBlockId": "b-sld-needle",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-13",
+      "front": "Grape-like lump in a toddler's vagina?",
+      "back": "Botryoid (embryonal) rhabdomyosarcoma.",
+      "sourceBlockId": "b-sld-rms",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-14",
+      "front": "Translocation of Ewing sarcoma?",
+      "back": "t(11;22), EWSR1-FLI1.",
+      "sourceBlockId": "b-sld-bone",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sld-15",
+      "front": "Who should biopsy a bone tumour?",
+      "back": "The surgeon who will remove it.",
+      "sourceBlockId": "b-sld-bonerx",
+      "kind": "manual"
+    }
+  ]
+}
