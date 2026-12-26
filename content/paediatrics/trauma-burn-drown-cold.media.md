@@ -36,5 +36,5 @@ Reviewer (26 Dec 2026):
 Dose check, later on 26 Dec 2026 (settles the lines above where they differ):
 - Corrected: 2 first breaths "American" to "American Red Cross", as the AHA papers name no number. Red Cross guideline database: 2. Resuscitation Council UK 2025: 5 for any child. No Indian number was found.
 
-Morphine dose lowered, 26 Dec 2026, on Benson's yes (same as the Anaesthesiology note):
-- IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
+Morphine dose lowered, 26 Dec 2026, on Benson's yes (over 1 year, same as the Anaesthesiology note):
+- IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed, at most 5 doses in an hour. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.

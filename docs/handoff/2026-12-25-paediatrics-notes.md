@@ -31,7 +31,7 @@
 
 - **Children's IV morphine lowered on Benson's yes (26 Dec):** over 1 year, 25 to 50 microgram/kg, at most 2 mg a dose, in sedation, GI bleed and pancreatitis, fractures,
   surgical abdomen, and trauma and burns. **For Benson to check:** sickle pain and tet spells stay at 0.1 mg/kg; babies of 1 to 12 months stay at 0.05 mg/kg in the sedation note,
-  although Perth gives 25 microgram/kg at 6 to 12 months and Melbourne 10 to 20 under 12 months.
+  although the Anaesthesiology note now says 10 to 25 microgram/kg under 1 year (Perth 25 at 6 to 12 months, Melbourne 10 to 20 under 12 months).
 
 ## Still not confirmed after the dose check
 

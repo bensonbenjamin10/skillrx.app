@@ -29,5 +29,5 @@ Reviewer (26 Dec 2026):
 - Added: `b-sab-adhes` (adhesions, closed loop, ileus); long or wide objects; Meckel figures; name of the pyloric operation.
 - UNCHECKED, standard teaching: target about 3 cm; gap before a repeat enema; stricture watch from 3 weeks; morphine 5 mg as the largest first dose; Meckel "2 feet, 2%"; high-dose steroid for deep caustic burns (PMC12790899 as read by the builder, not found again).
 
-Morphine dose lowered, 26 Dec 2026, on Benson's yes (same as the Anaesthesiology note):
-- IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
+Morphine dose lowered, 26 Dec 2026, on Benson's yes (over 1 year, same as the Anaesthesiology note):
+- IV morphine over 1 year of age. Old: 0.05 to 0.1 mg/kg, at most 5 mg. New: 25 to 50 microgram/kg, at most 2 mg a dose, every 15 minutes if needed, at most 5 doses in an hour. Perth Children's Hospital monograph: 25 to 50 microgram/kg, 1 to 2 mg above 40 kg, at most 5 doses in 60 minutes. Royal Children's Hospital Melbourne: 2 mg at most, as recorded in the Anaesthesiology note. This replaces any older morphine line above.
