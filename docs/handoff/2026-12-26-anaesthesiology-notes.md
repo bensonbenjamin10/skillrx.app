@@ -4,9 +4,11 @@
   the book, on Benson's request of 25 Dec 2026 to do the departments with the most seats next. The coordinator chose the book;
   Benson may change it.
 - **Done:** the contents file (59 chapters) and 58 notes; chapters by note are in each file.  Each was checked by a separate agent.
-- **Next:** the rest of the plan, in `content/chapter-maps/anaes-run/PLAN.md` in the project's shared files, beside the brief, the dose
-  sheet, the tools and the sources (`src/*.note`). A `.note` with an `@reviewed` line has been reviewed; one without has not, and is not in the
-  repository yet. A new session can carry on from there.
+- **Next:** every planned note is written and reviewed (chapter 1, on the specialty itself, has none by choice). What is left is loading, below.
+  The sources, dose sheet and tools are in `content/chapter-maps/anaes-run/` in the project's shared files; edit the `.note` there, never only the JSON.
+- **Known clashes in other subjects, not edited here:** `content/medicine/net-gep-neuroendocrine.json` gives octreotide first in carcinoid
+  crisis (ours: vasopressor first); the surgery spine note allows suxamethonium until 48 hours after injury (ours: 24); the surgery and medicine
+  transfusion notes predate the 2025 AABB advice for an acute infarct.
 - **To load:** once the specialty (R1-299) and these files are deployed, create the book with `pagesVerified: false`; Benson presses the
   contents import on SkillRx's own card; then the notes load as drafts. **Nothing is loaded or live.** Benson publishes.
 - **Left out on purpose:** the atropine regimen for organophosphate poisoning (the autonomic note does not teach it).
