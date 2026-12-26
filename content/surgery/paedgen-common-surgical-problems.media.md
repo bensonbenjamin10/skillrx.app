@@ -22,7 +22,7 @@ Confirmed while building, 25 Dec 2026:
 - NICE NG29 page read: bolus 10 mL/kg under 10 minutes; expert advice at 40 to 60 mL/kg; 100/50/20 mL/kg a day; sodium 131 to 154 mmol/L; 2.7% saline 2 mL/kg, maximum 100 mL.
 - NICE CG99 page read: red flags, macrogol first, enemas only after oral treatment fails, manual evacuation last.
 - HIP trial: 28% against 18%, 55 weeks (PMC10966421).
-- Paracetamol, ibuprofen, morphine, intranasal fentanyl: Royal Children's Hospital Melbourne page (it allows paracetamol 90 mg/kg a day for 48 hours by mouth; the note keeps 60, and morphine up to 0.2 mg/kg after 12 months; the note keeps 0.1).
+- Paracetamol, ibuprofen, morphine, intranasal fentanyl: Royal Children's Hospital Melbourne page (it allows paracetamol 90 mg/kg a day for 48 hours by mouth; the note keeps 60, and morphine up to 0.2 mg/kg after 12 months). IV morphine above 1 year lowered from 50 to 100 to 25 to 50 micrograms/kg on 26 Dec 2026: Benson chose the lower range, as in the Anaesthesiology note. The dose from 1 to 12 months (0.05 mg/kg) is unchanged and is higher than that note's 10 to 25 micrograms/kg under 1 year: Benson to decide.
 - Battery: removal ideally within 2 hours whatever the fasting state, honey or sucralfate over 1 year, multiple magnets (ESPGHAN 2026, PMC13539702); 10 mL every 10 minutes, up to 6 doses, within 12 hours (PMC10569471).
 - Normal chest film in inhaled object: 19% (PMC13598887) and 32% (PMC12890345).
 
