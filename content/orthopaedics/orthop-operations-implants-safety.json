@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T18:40:00+05:30"
+    "draftedAt": "2026-12-26T18:40:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-opx-abx",
@@ -71,18 +72,18 @@
     {
       "type": "text",
       "id": "b-opx-intro",
-      "content": "This is what every orthopaedic operation has in common, whichever bone is on the table. As a new resident you prepare the patient, give the antibiotic, put on the tourniquet, hand up the right implant and make the first round that evening. After reading you should be able to do each of these safely, explain why an implant is made of one metal and not another, and say what bone graft, osteotomy, frame, fusion and cement are for."
+      "content": "This is what every orthopaedic operation has in common. As a new resident you prepare the patient, give the antibiotic, put on the tourniquet, hand up the right implant and make the first round that evening. After reading you should be able to do each safely, explain why an implant is made of one metal and not another, and say what bone graft, osteotomy, frame, fusion and cement are for."
     },
     {
       "type": "text",
       "id": "b-opx-plan",
       "content": [
         {
-          "text": "The operation is won before the first cut.",
+          "text": "Write down",
           "bold": true
         },
         {
-          "text": " Write down why this patient needs it, what happens without it, the steps with a fallback, and what the patient expects. Template: lay the outline of the implant over a film of known magnification to choose size and position. Check that the implant, one size either side, the instruments, the image intensifier (theatre X-ray) and blood are in the building. Record the skin, the pulses and every nerve in the limb, so that a new deficit afterwards is recognised as new."
+          "text": " why this patient needs it, what happens without it, the steps with a fallback, and what the patient expects. Template: lay the outline of the implant over a film of known magnification to choose size and position. Check that the implant, one size either side, the instruments, the image intensifier (theatre X-ray) and blood are in the building. Record the skin, the pulses and every nerve in the limb; otherwise nobody can say later whether a deficit is new."
         }
       ]
     },
@@ -257,7 +258,7 @@
         },
         {
           "id": "i-stop",
-          "text": "Stop at the end of the operation, and never beyond 24 hours for a clean case."
+          "text": "Stop at the end of the operation, and never beyond 24 hours for a clean case. Longer courses only breed resistance."
         }
       ]
     },
@@ -270,7 +271,7 @@
           "bold": true
         },
         {
-          "text": " Tranexamic acid slows the breakdown of clot: 1 g IV before the incision lowers blood loss in joint replacement; topical and oral routes work too. Lying still and injured veins cause clots in the legs. After hip surgery: enoxaparin 40 mg under the skin once daily, less if the kidneys are poor, for 4 to 5 weeks. After knee replacement a tested plan is rivaroxaban 10 mg daily for 5 days, then aspirin 75 to 81 mg daily for 9 days. For limb, pelvic and acetabular fractures, the PREVENT CLOT trial found aspirin 81 mg twice daily no worse than enoxaparin 30 mg twice daily for death at 90 days, with slightly more clots in the calf. A patient with a previous clot or cancer needs an anticoagulant, not aspirin. Early walking counts in all."
+          "text": " Tranexamic acid slows the breakdown of clot: 1 g IV before the incision lowers blood loss in joint replacement; topical and oral routes work too. After hip surgery: enoxaparin 40 mg under the skin once daily, less if the kidneys are poor, for 4 to 5 weeks. After knee replacement a tested plan is rivaroxaban 10 mg daily for 5 days, then aspirin 75 to 81 mg daily for 9 days. For limb, pelvic and acetabular fractures, the PREVENT CLOT trial found aspirin 81 mg twice daily no worse than enoxaparin 30 mg twice daily for death at 90 days, with slightly more clots in the calf. A patient with a previous clot or cancer needs an anticoagulant, not aspirin."
         }
       ]
     },
@@ -285,9 +286,6 @@
         {
           "text": "A leaking wound over metal needs a surgeon, deep samples and early debridement.",
           "bold": true
-        },
-        {
-          "text": " Long courses after a clean operation do not lower infection either. They breed resistance."
         }
       ]
     },
@@ -426,7 +424,7 @@
     {
       "type": "table",
       "id": "b-opx-cuff",
-      "caption": "The tourniquet: limits from the British Orthopaedic Association standard (BOAST)",
+      "caption": "The tourniquet. Pressures and 2-hour limit: British Orthopaedic Association standard (BOAST)",
       "rowHeaders": true,
       "columns": [
         "Point",
@@ -451,6 +449,9 @@
               {
                 "text": "50 to 100 mmHg",
                 "bold": true
+              },
+              {
+                "text": ". Under 16 years, use this range for the arm or the leg"
               }
             ]
           ]
@@ -486,7 +487,7 @@
                 "bold": true
               },
               {
-                "text": ". If you need longer, let the cuff down for at least 30 minutes first"
+                "text": ". If you need longer, let the cuff down for at least 30 minutes before you inflate again"
               }
             ]
           ]
@@ -659,10 +660,7 @@
       "id": "b-opx-mech",
       "content": [
         {
-          "text": "An implant must outlast the fracture. "
-        },
-        {
-          "text": "Five words the examiner wants. Stress",
+          "text": "Stress",
           "bold": true
         },
         {
@@ -673,7 +671,7 @@
           "bold": true
         },
         {
-          "text": " is the change in length for that stress. The slope between them is the "
+          "text": " is the change in length as a share of the original length. Stress divided by strain is the "
         },
         {
           "text": "elastic modulus",
@@ -912,14 +910,7 @@
           "bold": true
         },
         {
-          "text": " In front, start "
-        },
-        {
-          "text": "about 3 cm behind the anterior superior spine",
-          "bold": true
-        },
-        {
-          "text": ": closer than that weakens the spine, which can break off, and threatens the lateral femoral cutaneous nerve. Cut down on the crest, lift the muscle off the inner side with its periosteum, open a window, and scoop out cancellous bone between the two tables. Leave the rim. Stop the bleeding. At the back there is more bone. Stay within about 4 cm of the posterior superior spine, because the cluneal nerves cross the crest beyond that, and keep clear of the sciatic notch, where the superior gluteal artery lies. Warn about pain at this site, which may outlast that of the main operation. Reaming the femur is another source, with a risk of fracture and blood loss."
+          "text": " In front, start at least 3 cm behind the anterior superior spine. Closer in, the spine may break off and the lateral femoral cutaneous nerve is at risk. Cut down on the crest, lift the muscle off the inner side with its periosteum, open a window, and scoop out cancellous bone between the two tables. Leave the rim. Stop the bleeding. There is more bone at the back. The usual advice is to stay within 8 cm of the posterior superior spine, because the superior cluneal nerves (skin of the buttock) cross the crest further out. One branch may cross about 4.5 cm from it, so keep the cut short and close to the spine. Stay clear of the sciatic notch, where the superior gluteal artery lies. Warn that this site may hurt for longer than the main one. Reaming the femur is another source, but it can break."
         }
       ],
       "segments": [
@@ -1040,7 +1031,7 @@
           "bold": true
         },
         {
-          "text": ": faster tears the new tissue and the nerves, slower lets it join too soon. Use the limb throughout. Then hold until it hardens, about twice as long as the stretching took. As a rule of thumb the frame stays on for 30 to 50 days per centimetre gained, and longer if healing is slow."
+          "text": ": faster tears the new tissue and the nerves, slower lets it join too soon. Use the limb throughout. Then hold until it hardens, about twice as long as the stretching took. The frame stays on for about 30 to 50 days per centimetre gained."
         }
       ]
     },
@@ -1291,7 +1282,7 @@
                 "bold": true
               }
             ],
-            "Large-head versions have been largely given up. Existing ones need follow-up"
+            "Large-head versions have been largely given up; those still in place need follow-up"
           ]
         },
         {
@@ -1314,7 +1305,7 @@
         "height": 1145
       },
       "alt": "Front and side radiographs of a hip with a metal stem and a large metal head shell. Blue arrows point to the inner head, which sits off centre in the shell. Red arrows point to dark, ragged areas of lost bone round the top of the stem.",
-      "caption": "Wear, then osteolysis. The small inner head no longer sits in the centre of its shell (blue arrows), because the plastic between them has worn through. Round the top of the stem the bone is dark and eaten away (red arrows).",
+      "caption": "Wear, then osteolysis, in a bipolar half-replacement (a small head turning in a plastic-lined metal shell). The small head no longer sits in the centre of its shell (blue arrows), because the plastic between them has worn through. Round the top of the stem the bone is dark and eaten away (red arrows).",
       "source": {
         "origin": "open-licence",
         "title": "Hip radiographs: eccentric head from polyethylene wear, with osteolysis round the stem (Figure 1)",
@@ -1330,7 +1321,7 @@
       "title": "Where people go wrong: trusting a normal film in a metal-on-metal hip",
       "content": [
         {
-          "text": "The film can look perfect while tissue is dying round the joint. In a painful hip exclude infection first, then measure blood "
+          "text": "In a painful hip exclude infection first, then measure blood "
         },
         {
           "text": "cobalt and chromium",
@@ -1377,14 +1368,14 @@
           "bold": true
         },
         {
-          "text": " (the level in each breath out); an awake patient becomes breathless or confused. Grade 1 is a fall in systolic pressure of more than 20% or a moderate fall in saturation. Grade 2 is a fall of more than 40%, saturation below 88%, or loss of consciousness. Grade 3 is cardiac arrest. "
+          "text": " (the level in each breath out); an awake patient becomes breathless or confused. Grade 1 is a fall in systolic pressure of more than 20% or saturation below 94%. Grade 2 is a fall of more than 40%, saturation below 88%, or loss of consciousness. Grade 3 is cardiac arrest. "
         },
         {
           "text": "Prevent it:",
           "bold": true
         },
         {
-          "text": " say \"cementing now\", wash and dry the canal, vent it, and do not force the pressure in a frail patient with a bad heart or lungs. "
+          "text": " say \"cementing now\", wash, dry and vent the canal, and pressurise gently in a frail patient with a bad heart or lungs. "
         },
         {
           "text": "Treat it",
@@ -1518,14 +1509,14 @@
           "bold": true
         },
         {
-          "text": " The metal-on-metal ASR hip was recalled worldwide in 2010. India cancelled its import licence in 2012, about 4,700 operations had been done here, and most of those patients could not be traced. There is still no national register of everyone who carries an implant. The "
+          "text": " The metal-on-metal ASR hip was recalled worldwide in 2010. India cancelled its import licence in 2012, about 4,700 operations had been done here, and most of those patients could not be traced. The "
         },
         {
           "text": "Medical Devices Rules 2017",
           "bold": true
         },
         {
-          "text": " place devices in classes A to D by risk; report adverse events to the Materiovigilance Programme. Paste the lot stickers in the notes, give the patient a copy, and enter the case in the Indian joint registry. The National Pharmaceutical Pricing Authority (NPPA) caps the price of knee implants; hip implants have no such cap."
+          "text": " place devices in classes A to D by risk; report adverse events to the Materiovigilance Programme. Give the patient a copy of the sticker, and enter the case in the Indian joint registry. The National Pharmaceutical Pricing Authority (NPPA) caps the price of knee implants; hip implants have no such cap."
         }
       ],
       "sources": [
@@ -1563,7 +1554,7 @@
         },
         {
           "id": "p-7",
-          "text": "Polyethylene wear: osteolysis. Metal wear: soft tissue mass. Pressure falls at cementing: cement syndrome. Loose: infected until shown otherwise."
+          "text": "Polyethylene wear: osteolysis. Metal wear: soft tissue mass. Pressure falls at cementing: cement syndrome."
         }
       ]
     }

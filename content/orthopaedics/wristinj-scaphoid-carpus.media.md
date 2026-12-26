@@ -49,6 +49,17 @@ Second pass, 26 Dec 2026 (text read in PMC):
 - Picture: downloaded, sha256 matches, caption and alt fit, CC BY.
 - UNCHECKED: child pattern changing at about 12 years, Mayfield and Herbert wording (standard teaching).
 
+### Review, second pass
+
+26 Dec 2026, a different agent from the builder. No answer key, id or reviewed limit changed.
+
+- Confirmed: perilunate reduction (traction, extend, then flex with the thumb on the lunate), clunk, open reduction over 90 degrees (PMC10381215, PMC12981874, PMC13426297: 4 of 16 closed); sedation with muscle relaxation and finger traps (PMC13387790); screw 2 to 4 mm short (PMC12696132); front approach (PMC13199185); lower radio-ulnar reduction, palmar type palm-down (PMC13093099); child sites 45.7% and 45.4% (PMC13290241), over 90% unite (PMC13515140).
+- Sources differ: PMC10381215 operates 3 to 5 days after reduction, PMC13070682 ideally within 7 days. "Within about a week" stays.
+- Added: NICE explained; the normal side view shows an open growth plate, which a beginner could take for a fracture.
+- Clarified: the line on teenagers.
+- Pictures: the three new files downloaded, sha256 and size match, looked at in full size; captions fit the papers' legends; CC BY; no face or name.
+- Concepts: three checked against their blocks.
+
 ## Pictures to import
 
 CC BY (licence read in the PMC open-data JSON), looked at, no faces, names or brands.

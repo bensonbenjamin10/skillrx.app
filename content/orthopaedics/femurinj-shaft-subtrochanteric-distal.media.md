@@ -55,6 +55,16 @@ Checked 25 Dec 2026:
 - Still standard teaching: overgrowth for a year or two, twisting the cords of the splint with a stick.
 - Cefazolin, fat embolism and resuscitation values: FACTS.md, unchanged.
 
+### Review, second pass
+
+26 Dec 2026, a different agent:
+
+- Opened and confirmed: Thomas splint steps, 4.5 kg, foot gap, windlass, pin sites and directions, 10 years, one-tenth to one-seventh of body weight (PMC7515792); nail entry points (PMC13133578, PMC13788877, PMC13646787, PMC11043553, PMC5447924 for limits in children); reaming (PMC13852347, PMC11331199); spica (PMC12336004); Hoffa screws (PMC13740897); golf-club deformity (PMC10936154); Su (PMC13148570); NICE NG38 age list.
+- Corrected: malunion in the review from low- and middle-income countries. PMC12519559 gives 4.8% in its results and 20% in its discussion (non-union 6.46% and 5.6%); the note now gives both.
+- Clarified: distal femoral pin also two to three finger breadths to the inner side; where to press when moulding a spica; nail, external fixator, locking, ball spike, NICE and AO/OTA explained. Repetition trimmed.
+- Pictures: all four downloaded; sha256, size, CC BY, caption and alt match; no name or face.
+- UNCHECKED (standard teaching, not care limits): overgrowth for a year or two.
+
 Drawings wanted:
 
 - after `b-fmj-thomas`: Thomas splint on a leg, ring on the ischial tuberosity, slings, cords, skin traction, foot gap.

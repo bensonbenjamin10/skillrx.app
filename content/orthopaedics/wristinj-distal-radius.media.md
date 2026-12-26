@@ -52,6 +52,20 @@ Second pass, 26 Dec 2026 (text read in PMC):
 - Picture: downloaded, sha256 matches, caption and alt fit, CC BY.
 - UNCHECKED: 1.6 mm wire size, Colles 2.5 cm definition, Frykman and Fernandez details (standard teaching).
 
+### Review, second pass
+
+26 Dec 2026, a different agent from the builder. No answer key, id or reviewed limit changed.
+
+- Confirmed in the PMC13436675 PDF (its S3 text file leaves out the tables and boxes): 21 gauge, 1 to 3 cm above, 30 to 45 degrees, blood drawn back first, 5 to 10 ml of 1%, 5 to 10 minutes; pull, more backward tilt, push; Smith mirrored; repeats rarely help. Third moulding point: "proximal forearm in the same direction as point 1". So the builder's change is right.
+- Dose: 5 to 10 ml of 1% is 50 to 100 mg, inside 3 mg/kg for 34 kg and over. Added: 10 mg in each ml, 15 ml at most at 50 kg, halve the volume of 2% (arithmetic from FACTS.md).
+- Other care facts confirmed: weights 2 to 5 kg and 15 minutes (PMC7448324); padding, layers, water (PMC12341944); 32 to 64% slip (PMC12126326); cast index (PMC12362666); wires 1.6 mm (PMC13721539); oval hole (PMC12681545).
+- Child limits: 20 degrees and under 1 cm below 10 years confirmed (PMC13515140; PMC13436675 Table 4 gives 25 front to back, 20 sideways at 5 to 9). 15 degrees now starts at 10 years, not "teenager" (Table 4). Added, for a fracture that bends again in the cast: 30, 25 and 20 degrees (PMC13515140).
+- Corrected: the algorithm sent every broken lip to a palmar plate; a dorsal Barton needs its plate at the back.
+- Added: mould a Smith cast the opposite way; do not inject if no blood comes back.
+- Cut from about 3,855 to about 3,600 words (validator count): repeats, captions, alt text. No step removed.
+- Pictures: all four sha256 and sizes match the notes, the three new ones looked at in full size; captions fit the papers' legends; CC BY; no face or name.
+- Concepts: three checked against their blocks.
+
 ## Pictures to import
 
 CC BY (licence read in the PMC open-data JSON), looked at, no faces, names or brands.

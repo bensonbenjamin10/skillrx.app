@@ -53,6 +53,17 @@ Sources opened for this pass:
 - Still standard teaching, no treatment depends on it: ranges of movement, gait causes, 60% stance, Shoemaker line, MRI signal.
 - No reviewed dose, limit or answer key was changed. Shortened out: the sentence on metal and MRI (kept in the note on operations and implants).
 
+### Review, second pass
+
+Reviewer (not the builder), 26 Dec 2026.
+
+- Confirmed by opening the source: knee aspiration position, entry point, needle, syringe and 45 degree direction (PMC11554445, guide read as images); warfarin 871 procedures, 1.5% (PMC9898419); CRP peak day 2 (PMC13644098); EMG in the first 2 to 3 weeks (PMC13869240); Thomas test end point (PMC8310997); first web space sensation (PMC13861327); Nelaton and Bryant (PMC4836251); Klein line (PMC8025792, PMC4063129); axillary nerve signs (PMC13754499).
+- Added: axillary and femoral nerve tests; how to draw the Hilgenreiner, Perkins and Klein lines (Hilgenreiner and Perkins: standard teaching, no treatment depends on it).
+- Corrected: two cards (Thomas test, fat globules) pointed to blocks that no longer held the answer; they now point to the step lists. HLA-B27 is "also found", not "common", in healthy people.
+- Trimmed for repetition only. No dose, cut-off, answer key or id changed.
+- Pictures: all four downloaded and looked at; sha256, size and CC BY 4.0 match; no face or name. Captions checked against the papers' legends.
+- UNCHECKED, not care: ranges of movement, gait causes, Shoemaker line, MRI signal table.
+
 ## Drawings wanted
 
 - After `b-odx-tren`: back view of a patient standing on one leg, twice: pelvis level (normal), and pelvis dropped on the lifted side (positive). Label the weak gluteus medius on the STANDING side. Open photographs found do not say whether the test is positive.

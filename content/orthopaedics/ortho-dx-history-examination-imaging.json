@@ -54,7 +54,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T18:30:00+05:30"
+    "draftedAt": "2026-12-26T18:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-odx-lag",
@@ -78,7 +79,7 @@
       "id": "b-odx-story",
       "content": [
         {
-          "text": "Let the patient tell the story, then fill the gaps in a fixed order: "
+          "text": "Let the patient talk, then fill the gaps in order: "
         },
         {
           "text": "pain, stiffness, swelling, deformity, weakness, instability, change in feeling, loss of function.",
@@ -199,7 +200,7 @@
               "bold": true
             },
             {
-              "text": " squatting, sitting cross-legged and using a squat toilet matter to many Indian patients as much as walking distance."
+              "text": " ask about squatting, sitting cross-legged and using a squat toilet, not only about walking."
             }
           ]
         }
@@ -221,7 +222,7 @@
     {
       "type": "text",
       "id": "b-odx-examwhy",
-      "content": "Keep the same order, so that a tired mind misses nothing. Examine the normal side first, to learn what is normal for this patient."
+      "content": "Keep the same order, so that you miss nothing when tired. Examine the normal side first: it shows what is normal for this patient."
     },
     {
       "type": "list",
@@ -272,7 +273,7 @@
               "bold": true
             },
             {
-              "text": " pulses, capillary refill (normally within 2 seconds), nerves, and the joints above and below. Record nerves and pulses "
+              "text": " pulses, capillary refill (normally within 2 seconds), the nerves (next list), and the joints above and below. Record nerves and pulses "
             },
             {
               "text": "before and after",
@@ -290,6 +291,18 @@
       "id": "b-odx-nerves",
       "style": "bullet",
       "items": [
+        {
+          "id": "i-axill",
+          "text": [
+            {
+              "text": "Axillary:",
+              "bold": true
+            },
+            {
+              "text": " push the elbow out against resistance and feel the deltoid tighten. Touch the outer side of the upper arm."
+            }
+          ]
+        },
         {
           "id": "i-median",
           "text": [
@@ -323,6 +336,18 @@
             },
             {
               "text": " spread the fingers against resistance. Touch the little fingertip."
+            }
+          ]
+        },
+        {
+          "id": "i-femoral",
+          "text": [
+            {
+              "text": "Femoral:",
+              "bold": true
+            },
+            {
+              "text": " straighten the knee. Touch the front of the thigh."
             }
           ]
         },
@@ -565,7 +590,7 @@
           "cells": [
             "Trendelenburg",
             "The trunk leans over the standing leg; on both sides, a waddle",
-            "Weak abductors, a bent-down femoral neck (coxa vara), a dislocated or painful hip"
+            "Weak abductors, a femoral neck set too flat (coxa vara), a dislocated or painful hip"
           ]
         },
         {
@@ -619,7 +644,7 @@
           "bold": true
         },
         {
-          "text": " Can the hip abductors hold the pelvis level? Stand behind the patient, eyes at pelvis height. The patient stands on one leg, with the other hip only slightly bent. Normally the pelvis stays level or rises on the lifted side. If it drops, or the trunk sways over the standing leg, the test is positive for the "
+          "text": " Stand behind the patient, eyes at pelvis height. The patient stands on one leg, with the other hip only slightly bent. Normally the pelvis stays level or rises on the lifted side. If it drops, or the trunk sways over the standing leg, the test is positive for the "
         },
         {
           "text": "standing",
@@ -653,7 +678,7 @@
           "bold": true
         },
         {
-          "text": " xiphisternum or umbilicus to medial malleolus, legs parallel. Fixed adduction makes a leg look short; fixed abduction makes it look long. To check, stand the patient on blocks until the pelvis is level."
+          "text": " xiphisternum or umbilicus to medial malleolus, legs parallel. Fixed adduction makes a leg look short; fixed abduction makes it look long. Check by standing the patient on blocks until the pelvis is level."
         }
       ]
     },
@@ -676,7 +701,7 @@
           "bold": true
         },
         {
-          "text": " a level pelvis but uneven ankles: one leg is truly longer. "
+          "text": " a level pelvis but uneven ankles: the leg bones truly differ in length. "
         },
         {
           "text": "B:",
@@ -781,7 +806,7 @@
               "bold": true
             },
             {
-              "text": " hip up until the back just presses your hand, and no further. The pelvis is now level."
+              "text": " hip up until the back just presses your hand, and no further: beyond that the pelvis tilts and invents a deformity. The pelvis is now level."
             }
           ]
         },
@@ -814,7 +839,7 @@
       "type": "trap",
       "id": "b-odx-thomas",
       "title": "Where people go wrong: missing a flexed hip",
-      "content": "The hip looks straight, because the lumbar spine has arched to hide the deformity. Feel that hollow in every hip examination. Bending the good hip too far is the opposite mistake: it tilts the pelvis and invents a deformity."
+      "content": "The hip looks straight, because the lumbar spine has arched to hide the deformity. Feel for the hollow of the back in every hip examination."
     },
     {
       "type": "text",
@@ -862,7 +887,7 @@
           "bold": true
         },
         {
-          "text": " Rule of twos: two views at right angles, because a fracture can hide in one; two joints, above and below; two sides in a child if in doubt; two occasions when a fracture is suspected but not seen. Standing films of the hip, knee and foot show the true joint space and the true angle of a deformity."
+          "text": " Rule of twos: two views at right angles, because a fracture can hide in one; two joints, above and below; two sides in a child if in doubt; two occasions if a suspected fracture is not seen. Standing films of the hip, knee and foot show the true joint space and the true angle of a deformity."
         }
       ]
     },
@@ -927,7 +952,7 @@
               "bold": true
             },
             {
-              "text": " is the space even and are the surfaces parallel? Look for spurs, erosions and loose pieces. Draw the lines below."
+              "text": " is the space even and are the surfaces parallel? Look for spurs, erosions and loose pieces."
             }
           ]
         },
@@ -939,7 +964,7 @@
               "bold": true
             },
             {
-              "text": " bone, part, pattern, displacement, angulation, joint involved or not. Then look again: the second fracture is the one that is missed."
+              "text": " bone, part, pattern, displacement, angulation, joint involved or not. Then look for a second fracture."
             }
           ]
         }
@@ -985,7 +1010,7 @@
           "cells": [
             "Pelvis and hip",
             "AP pelvis, lateral hip; frog lateral in a child who can bear it; inlet, outlet and Judet (oblique) views in trauma",
-            "Shenton line, a smooth arch from femoral neck to pubic ramus. In a child, Hilgenreiner and Perkins lines (dislocation) and Klein line (slipped epiphysis)"
+            "Shenton line, a smooth arch from femoral neck to pubic ramus. In a baby, Hilgenreiner line (across both triradiate cartilages) and Perkins line (down from the acetabular edge): the head belongs in the lower inner quarter. In an older child, Klein line along the top of the neck should cut the head; if it misses, suspect a slipped epiphysis"
           ]
         },
         {
@@ -1200,7 +1225,7 @@
           "bold": true
         },
         {
-          "text": " Phase 1 is flow (seconds), phase 2 is blood pool (minutes), phase 3 is bone uptake (2 to 4 hours). Cellulitis is hot in the first two and fades. Osteomyelitis and a fresh fracture are hot in all three. An old, healed lesion is cold early and may stay warm late."
+          "text": " Phase 1 is flow (seconds), phase 2 is blood pool (minutes), phase 3 is bone uptake (2 to 4 hours). Cellulitis is hot in the first two and fades. Osteomyelitis and a fresh fracture are hot in all three."
         }
       ]
     },
@@ -1299,7 +1324,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "MRI for a hidden fracture of hip or scaphoid or a stress fracture; CT if MRI cannot be had. Protect the limb meanwhile."
+              "outcome": "MRI for a hidden fracture of hip or scaphoid or a stress fracture; CT if MRI cannot be had. Protect the limb."
             },
             {
               "label": "No",
@@ -1344,7 +1369,7 @@
       "type": "trap",
       "id": "b-odx-mritrap",
       "title": "Where people go wrong: treating the scan",
-      "content": "Meniscal tears, disc bulges and cuff tears are common on MRI in people with no pain, more so with age. Ask whether the finding matches the side, the level and the test you found positive. If it does not, it is not the cause."
+      "content": "Meniscal tears, disc bulges and cuff tears are common on MRI in people with no pain, more so with age. Does the finding match the side, the level and the test you found positive? If not, look for another cause."
     },
     {
       "type": "question",
@@ -1416,7 +1441,7 @@
           "cells": [
             "Anti-CCP and rheumatoid factor (rheumatoid arthritis), HLA-B27 (spondyloarthritis), uric acid (gout)",
             "Only when the story fits",
-            "Uric acid can be normal in acute gout; HLA-B27 is common in healthy people"
+            "Uric acid can be normal in acute gout; HLA-B27 is also found in healthy people"
           ]
         }
       ]
@@ -1480,7 +1505,7 @@
           "bold": true
         },
         {
-          "text": " A hot joint is aspirated the same day, before antibiotics. Go through clean skin, never through cellulitis or psoriasis. Leave a prosthetic joint to the orthopaedic team, in theatre. Warfarin need not be stopped: in 871 injections and aspirations done on warfarin, bleeding was seen in about 1.5%. When arthritis has lasted for weeks, send tissue as well as fluid."
+          "text": " Go through clean skin, never through cellulitis or psoriasis. A replaced joint is aspirated in theatre, by or with a senior. Warfarin need not be stopped: in 871 injections and aspirations done on warfarin, bleeding was seen in about 1.5%."
         }
       ]
     },
@@ -1540,7 +1565,7 @@
               "bold": true
             },
             {
-              "text": " with an 18 to 20 gauge needle on a 20 mL syringe. Tilt the patella towards you with the other hand. Aim behind it and across, pulling on the plunger as you advance."
+              "text": " with an 18 to 20 gauge needle on a 20 mL syringe. Tilt the patella towards you with the other hand. Aim behind it and across the joint, at about 45 degrees, pulling on the plunger as you advance."
             }
           ]
         },
@@ -1576,7 +1601,7 @@
               "bold": true
             },
             {
-              "text": " cell count, Gram stain, culture and crystals. Fat globules on blood mean a fracture into the joint. Tell the patient to return for fever or more pain."
+              "text": " cell count, Gram stain, culture and crystals. Fat globules on blood mean a fracture into the joint. Dress the site; the patient returns if there is fever or more pain."
             }
           ]
         }
@@ -1592,7 +1617,7 @@
         "height": 704
       },
       "alt": "Axial CT just above the knee. In front of the bright ring of the femur, a black layer of fat lies on top of a flat grey layer of fluid. A blue arrow and the words Fat and Fluid mark the level.",
-      "caption": "Lipohaemarthrosis: black marrow fat floats on grey blood in front of the femur, with a flat level between them. It leaked in through a tibial plateau fracture.",
+      "caption": "Lipohaemarthrosis: black marrow fat floats on grey blood in front of the femur, with a flat level between them (the printed words sit a little high). It leaked in through a tibial plateau fracture.",
       "source": {
         "origin": "open-licence",
         "title": "CT of the knee: fat-fluid level of lipohaemarthrosis (Figure 2)",
@@ -1678,7 +1703,7 @@
       "type": "trap",
       "id": "b-odx-whoops",
       "title": "Where people go wrong: a transverse cut over a lump",
-      "content": "A calf lump is removed through a neat transverse cut under local anaesthetic. The report says sarcoma. Every plane opened is now contaminated, and a limb that could have been saved may need a flap or an amputation. A lump that is deep, large or growing gets an MRI and a referral first."
+      "content": "A calf lump is removed through a neat transverse cut, and proves to be a sarcoma. Every plane opened is now contaminated, and the limb may need a flap or an amputation. A lump that is deep, large or growing gets an MRI and a referral first."
     },
     {
       "type": "text",
@@ -1689,14 +1714,14 @@
           "bold": true
         },
         {
-          "text": " (a camera in the joint) is now a treatment more than a test, because MRI answers most questions. It repairs menisci, cuffs and ligaments, removes loose bodies and washes out infection. In a worn knee, even with a meniscal tear, the BMJ Rapid Recommendation (2017) advises strongly against it. "
+          "text": " (a camera in the joint) is now more treatment than test, because MRI answers most questions. It repairs menisci, cuffs and ligaments, removes loose bodies and washes out infection. In a worn knee, even with a meniscal tear, the BMJ Rapid Recommendation (2017) advises strongly against it. "
         },
         {
           "text": "Nerves near the entry cuts (portals):",
           "bold": true
         },
         {
-          "text": " knee, infrapatellar branch of the saphenous; shoulder, axillary below and musculocutaneous in front; ankle, superficial peroneal at the anterolateral portal; elbow, radial and posterior interosseous; hip, lateral cutaneous nerve of the thigh. Other harms: clots, infection, scuffed cartilage."
+          "text": " knee, infrapatellar branch of the saphenous; shoulder, axillary below and musculocutaneous in front; ankle, superficial peroneal at the anterolateral portal; elbow, radial and posterior interosseous; hip, lateral cutaneous nerve of the thigh."
         }
       ],
       "segments": [
@@ -1710,7 +1735,7 @@
       "id": "b-odx-india",
       "content": [
         {
-          "text": "One joint that has been swollen or stiff for weeks, with wasted muscle and little heat, is tuberculosis until tissue says otherwise. The Indian Council of Medical Research (ICMR) asks for tissue for a molecular test, culture and histology "
+          "text": "One joint that has been swollen or stiff for weeks, with wasted muscle and little heat, is tuberculosis until tissue says otherwise. Send tissue, not only fluid, for a molecular test, culture and histology (Indian Council of Medical Research, ICMR) "
         },
         {
           "text": "before",
@@ -1745,7 +1770,7 @@
         },
         {
           "id": "p-exam",
-          "text": "Active lost with passive kept is a motor problem; both lost is the joint."
+          "text": "Active lost, passive kept: the motor. Both lost: the joint."
         },
         {
           "id": "p-tren",
@@ -2198,8 +2223,9 @@
       "id": "c-odx-thomas",
       "front": "When do you stop flexing the good hip in the Thomas test?",
       "back": "When the lumbar lordosis has just gone.",
-      "sourceBlockId": "b-odx-thomas",
-      "kind": "manual"
+      "sourceBlockId": "b-odx-thomashow",
+      "kind": "manual",
+      "sourcePart": "i-flex"
     },
     {
       "id": "c-odx-twos",
@@ -2243,8 +2269,9 @@
       "id": "c-odx-fatblood",
       "front": "Fat globules on a bloody aspirate?",
       "back": "A fracture into the joint.",
-      "sourceBlockId": "b-odx-aspirate",
-      "kind": "manual"
+      "sourceBlockId": "b-odx-asphow",
+      "kind": "manual",
+      "sourcePart": "i-send"
     },
     {
       "id": "c-odx-crp",

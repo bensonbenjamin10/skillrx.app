@@ -55,7 +55,17 @@ Reviewer (a different agent), 26 Dec 2026:
 - Joint step of about 2 mm: PMC13561054, PMC13495416 (ankle; the figure varies by joint).
 - Rotation over 10 degrees goes with worse function after femoral nailing: PMC12636791.
 - Corrected, removed: no fact. No answer key, dose or limit changed. Clipped cells written out.
-- Still standard teaching, not opened: Volkmann treatment steps, prone test for rotation, block test for length.
+- Still standard teaching, not opened: prone test for rotation, block test for length.
+
+### Review, second pass
+
+Reviewer (a different agent), 26 Dec 2026:
+
+- Volkmann treatment now by grade, as in the open injury note: mild, tendon lengthening; moderate, muscle slide with nerve release; severe, excision, neurolysis and free working muscle (PMC3506839, PMC5122254, options listed there; mild and moderate as treated in that series).
+- Corrected: caption of the hypertrophic non-union (a line still shows at 3 months on the side view); its title and credit now equal the surgery note's ("X-rays:", branch claude/project-thread-htsusc). RUST card now points to the block that teaches it. Prone test says which rotation is which.
+- Pictures: all four downloaded and looked at; sha256, size and licence agree. Boy with the bar, 3 cm short: PMC12681248.
+- Terms explained: valgus osteotomy, epiphysis, metaphysis, debridement. No id, answer key, dose or limit changed. Concepts checked against their blocks.
+- UNCHECKED (not care limits): block test, prone test (standard teaching).
 
 ## Pictures to import
 
@@ -72,5 +82,5 @@ Added 26 Dec 2026 (looked at at full size, CC BY 4.0 read in the article XML):
 
 | Library id | File | sha256 | Size | Title | Credit | Licence | From | Retrieved |
 |---|---|---|---|---|---|---|---|---|
-| femur-hypertrophic-nonunion-plate-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13503584.1/fmed-13-1877644-g0001.webp | 8fcb2059e0919864bfba53db48868738a68cd93177a063a87ebe9afc9d4d649f | 1417x1440 | Hypertrophic femoral non-union before and after added plating (Figure 1) | X-ray: Front Med (Lausanne) 2026;13:1877644, CC BY 4.0, via PMC | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13503584/ | 2026-12-26 |
+| femur-hypertrophic-nonunion-plate-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13503584.1/fmed-13-1877644-g0001.webp | 8fcb2059e0919864bfba53db48868738a68cd93177a063a87ebe9afc9d4d649f | 1417x1440 | Hypertrophic femoral non-union before and after added plating (Figure 1) | X-rays: Front Med (Lausanne) 2026;13:1877644, CC BY 4.0, via PMC | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13503584/ | 2026-12-26 |
 | infraspinatus-myositis-ossificans-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC6878087.1/CCR3-7-2260-g003.jpg | 0fc1fc4891c382caefcb0cc52918dcbc178ead34a807a8cdff30d65f9c557701 | 709x552 | CT: myositis ossificans of infraspinatus with a denser rim (Figure 3) | CT: Clin Case Rep 2019;7(11):2260-2, CC BY 4.0, via PMC | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6878087/ | 2026-12-26 |

@@ -62,6 +62,18 @@ Reviewer (a different agent), 26 Dec 2026:
 - Special type III wounds: standard teaching, no open source opened that lists them.
 - Dose, limit, answer keys and ids unchanged.
 
+### Review, second pass
+
+Reviewer (a different agent), 26 Dec 2026:
+
+- Confirmed (source opened): BOAST Open fractures (bssh.ac.uk copy): antibiotic within 1 hour, at once / 12 / 24 hours, saline gauze and film, no washout in casualty, internal fixation only with cover at once, 72 hours. Leg fasciotomy distances and nerve level PMC4320895, inner cut 2 cm PMC2704180 and PMC4320895. Pressure measurement PMC5434345 (18-gauge, 45 degrees, level transducer, 0.5 mL, 20 to 30 seconds, within 5 cm), resting 10 mmHg PMC8610431. Cast release in dogs, 65% then 10 to 20%, PMC13189577. Ankle-brachial index 0.9 PMC6504268, PMC12282563. Antibiotic doses and delta pressure 30 mmHg or less: FACTS.md, unchanged.
+- "Not into the fracture" (needle): PMC6848051 does not state it. Kept as standard teaching: a needle in the haematoma reads the haematoma and not the muscle.
+- Corrected: introduction no longer calls fat embolism a threat to the limb; the animal study is named as plaster casts on dogs; "external fixator" explained at first use.
+- Trimmed: repetition, from 3,787 words to about 3,600. Late timing series for Volkmann surgery left out. No dose, limit, answer key or id changed.
+- Pictures: all four looked at, sha256 and size match, CC BY 4.0 (the two new ones read in the article XML), no face or name.
+- Concepts (4): each fact is in its block, all under 200 characters.
+- UNCHECKED: stretch tests outside the anterior and lateral leg, special type III wounds (standard teaching).
+
 ## Pictures to import
 
 | Library id | S3 URL | sha256 | WxH | Title | Credit | Licence | From | retrievedAt |

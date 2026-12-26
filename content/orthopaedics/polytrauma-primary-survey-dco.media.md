@@ -63,6 +63,18 @@ Reviewer (a different agent), 26 Dec 2026:
 - ECG signs of high potassium, creatine kinase as a marker of dead muscle, citrate binding calcium: standard teaching.
 - Dose, limit, answer keys and ids unchanged.
 
+### Review, second pass
+
+Reviewer (a different agent), 26 Dec 2026:
+
+- Corrected: femoral pins now go "from the front round to the outer side", with the great vessels on the inner side and the sciatic nerve behind, and stop at the far cortex. AO Surgery Reference calls the anterolateral and direct lateral zones safest on the shaft (femoral shaft, locations for pin placement), and the anterior to direct lateral region safe (distal femur, safe zones, with the sciatic nerve warning).
+- Added: the log-roll rule in full (scoop stretcher, tilt no more than about 20 degrees until imaging clears the pelvis; roll early after a penetrating injury): repo surgery/trauma-primary-survey.
+- Confirmed (source opened): tibial pins 2 cm below the plateau and front-inner surface (AO, proximal tibia); tourniquet steps PMC13150883; neck fracture missed in up to 30% PMC3666926; days 2 to 4, 5 to 10 and 2 weeks PMC4045290, PMC12116692; bedsheet passed under the legs and worked up PMC11730525; binder 60 to 16 mm PMC12986503. Tranexamic acid, lactate, pH, base excess: FACTS.md, unchanged.
+- Trimmed: repetition, from 3,817 words to about 3,600. No dose, limit, answer key or id changed.
+- Pictures: all four looked at, sha256 and size match, CC BY 4.0 (the three new ones read in the article XML), no face or name.
+- Concepts (4): each fact is in its block, all under 200 characters.
+- UNCHECKED: linked injuries other than calcaneum with spine, one frame in about an hour (standard teaching).
+
 ## Pictures to import
 
 | Library id | S3 URL | sha256 | WxH | Title | Credit | Licence | From | retrievedAt |

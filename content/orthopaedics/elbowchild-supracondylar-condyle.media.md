@@ -55,6 +55,16 @@ Reviewer (a different agent), 26 Dec 2026:
 - UNCHECKED: CRITOE ages, Leitch type IV, Milch, Metaizeau steps, fishtail deformity (standard teaching).
 - Picture: downloaded, looked at, sha256 matches, caption and alt agree with the film, no name or face. Licence CC BY 4.0 as recorded.
 
+### Review, second pass
+
+Reviewer (a different agent), 26 Dec 2026. Full text opened at the PMC open-data store, and the BOAST page:
+
+- Confirmed: BOAST 2020 (day of injury, urgent if no pulse, no exploration without ischaemia, exploration if ischaemia stays, two wires past the fracture, 2 mm where possible, record the inner wire). Traction 5 to 10 minutes, about 10 degrees of bend, wire start at the lateral condyle, 2.0 and 1.6 mm, inner wire never blind, wires out at 3 to 4 weeks: PMC12818852. Palm down for inward and up for outward shift: PMC12636784. Splint at 30 to 40 degrees: PMC8856849. Lateral condyle and radial neck limits: PMC13515140, table 3. Judet grades: PMC13277176.
+- Added: slab angle in the slab steps; keep the elbow bent while wiring (PMC13086515); one wire not more than twice (PMC12818852); practice differs on the pink hand that stays without a pulse after wiring (PMC11352739 and PMC12818852 explore, BOAST does not). BOAST stays the main advice.
+- No key, id, dose or limit changed against origin/main.
+- Pictures: all four downloaded, looked at; sha256, size, caption and alt agree; no name or face.
+- UNCHECKED: none that affects care.
+
 ## Pictures to import
 
 All CC BY 4.0 (read in the PMC open-data JSON and the article XML), looked at at full size: no faces, names or brands. New hashes checked against the image register and all notes: not used before.

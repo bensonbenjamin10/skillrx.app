@@ -62,7 +62,7 @@ Reviewer (a different agent), 26 Dec 2026:
 - Key muscles: PMC13646650 (chart of an ISNCSCI examination). Bulbocavernosus reflex method: PMC13230311, PMC13716329.
 - Outlook: Brown-Sequard best and cauda equina better than cord: PMC7788418, PMC11663410. Conus at T12 to L1, symmetrical, mixed signs: PMC10943478.
 - Vital capacity under 15 mL/kg or rising carbon dioxide: PMC9861966 (PMC11840280 gives 10 mL/kg for urgent intubation).
-- Catheter every 4 to 6 hours, bladder under 500 mL: PMC13550118. No nitrate within 48 hours of sildenafil or tadalafil: PMC10744198.
+- Catheter every 4 to 6 hours, bladder under 500 mL: PMC13550118. Nitrates after sildenafil or tadalafil: see the second-pass review below.
 - Spinal shock, neurogenic shock, stomach tube, ulcer protection: surgery/spinetrauma note.
 - Still standard teaching: power grades 0 to 5, anterior cord poor outlook, about three levels each side in stiff spines, skin landmarks.
 - Changed wording, no limit changed: TLICS and AO points as before; the 282-patient series shortened.
@@ -76,3 +76,17 @@ Reviewer (a different agent), 26 Dec 2026:
 | lumbar-l1-burst-fracture-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC9857445.1/medi-102-e32712-g001.jpg | CT: L1 burst fracture with a bone fragment in the spinal canal, sagittal and axial (Figure 1) | CT: Medicine (Baltimore) 2023;102(3):e32712, CC BY 4.0, via PMC | 8f455d14e11c776449ec92b3a5b840eaf2e9c8aacb1565563bc0f40f0756ada4 |
 
 Sizes: traction 750x245, burst 800x687, odontoid 729x363. Both new pictures CC BY (S3 record), retrieved 2026-12-26. Reused, no import: `b-spi-facetimg`, spinetrauma-c4-c5-facet-dislocation-xray, 750x1407, sha256 40344c02b84b844687a6ad89033eefa49ad5b2ad3548ae500fe353d1f6759cc6.
+
+### Review, second pass
+
+Reviewer (a different agent), 26 Dec 2026. Whole note read as a first-month resident; the four pictures' captions and alt text checked. The three imported files were downloaded, looked at, sha256 and size match, no face, name or hospital.
+
+- Corrected, nitrates: 24 hours after sildenafil and 48 hours after tadalafil, not 48 for both. Sources: New South Wales Health spinal safety notice 2010 (24 hours sildenafil, 4 days tadalafil), tadalafil US label section on nitrates (at least 48 hours), PMC3418979 and PMC10744198 (24 to 48 hours for the class).
+- Corrected, order in dysreflexia: with systolic pressure 150 mmHg or more give the drug before the rectal examination; below 150 empty the rectum (PMC10744198, NSW notice). A rise of 20 mmHg counts; usual pressure about 90 to 100 systolic (NSW notice).
+- Vital capacity under 15 mL/kg kept: an indication for intubation in PMC9861966; Queensland service lists under 15 to 20 mL/kg as a warning; Denver Health uses under 10 or falling. The note now says call for a planned intubation, and adds the falling trend.
+- Steroid: NICE NG41 recommendation 1.7.3 (do not use) added; AO Spine 2017 option of 24 hours begun within 8 hours, not later: PMC5684846.
+- Mean pressure 75 to 80 up to 90 to 95 mmHg, 3 to 7 days, and 24 hours: match FACTS.md.
+- Tongs: 1 cm above the ear in line with the canal, 1 mm stem, 2.5 kg every 20 min, over 5 mm gap (PMC10540047). Added below the equator of the skull, not too far forward: musculoskeletalkey.com, Gardner-Wells chapter. The first weight of 4.5 kg follows AANS/CNS; the Mexican unit starts with 5 kg plus 2.5 kg a level.
+- Added what counts as movement in ASIA C (anal squeeze, or more than three levels below the motor level): PMC8080912.
+- Trimmed: repeats on the stiff spine, traction and scores; SLIC table folded to two columns, points unchanged; the 282-patient series line taken out. No id, key, dose or cut-off lost.
+- UNCHECKED, not a dose or limit: outlook of anterior cord syndrome, three levels each side in stiff spines, skin landmarks.

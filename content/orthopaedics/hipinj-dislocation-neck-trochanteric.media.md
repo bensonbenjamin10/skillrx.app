@@ -50,7 +50,19 @@ Checked 25 Dec 2026:
 - Front and inner cortex support after reduction: PMC13869066, PMC12237448.
 - Cement technique: PMC13248526, PMC13642383.
 - Fascia iliaca landmark, two pops, 1 to 2 mm, aspirate every 5 mL: PMC12900194, PMC8391022, PMC11409903; 30 mL of 0.25% bupivacaine: PMC13773378; limit 2 mg/kg: FACTS.md; pain score at 30 minutes: PMC12646812; lipid emulsion: surgery note on anaesthesia. For the reviewer: 30 mL of 0.25% is 75 mg, so it passes 2 mg/kg below 37.5 kg.
-- Still standard teaching: leg positions by type of dislocation, sizing of the hemiarthroplasty head, trabecular reading of Garden types. NICE CG124 list of quickly correctable causes: from knowledge, page not opened.
+- Still standard teaching: leg positions by type of dislocation, sizing of the hemiarthroplasty head, trabecular reading of Garden types.
+
+### Review, second pass
+
+26 Dec 2026, a different agent:
+
+- Opened: NICE CG124 recommendations page. The full list of correctable conditions (1.2.2) is now in the note, with paracetamol every 6 hours, opioid if needed and no NSAIDs (1.3). Same page confirms MRI or CT within 24 hours, surgery the same or next day, total hip criteria, cement, approach, sliding hip screw except for reverse oblique.
+- Corrected: fascia iliaca dose. The weight limit now comes first: 2 mg/kg (FACTS.md, PMC12900194), which is 0.8 mL per kg of 0.25%. The volume guide of 20, 25 and 30 mL by weight is from PMC8391022 and stays under the limit from 25 kg up. Signs of local anaesthetic poisoning added (standard teaching).
+- Confirmed: block landmark, two pops, 1 to 2 mm (PMC12900194, PMC8391022), aspiration every 5 mL (PMC11409903); reduction methods (PMC4821229); trochanteric entry (PMC13133578); 135 degree guide (PMC10797560); screw start level (PMC13154488); 160 degrees (PMC13745476); Delbet (PMC12963123); Sandhu (PMC4292324); cement grades (PMC12674061); Indian series (PMC11823883).
+- Added: how to reduce an anterior dislocation (PMC4821229).
+- Removed: leg turned out "often to 90 degrees" (no source).
+- Pictures: all four downloaded; sha256, size, CC BY and alt match. The dislocation film shows the lesser trochanter, so the caption now says that this sign is not constant.
+- UNCHECKED (not care limits): trabecular reading of Garden III and IV, sizing of the hemiarthroplasty head.
 
 Drawings wanted:
 

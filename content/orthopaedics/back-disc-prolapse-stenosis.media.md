@@ -71,3 +71,14 @@ Independent review, 25 Dec 2026 (claude-opus-5-6). Whole note, every question, c
 - Removed: nothing.
 - UNCHECKED: test angles, Schober, Schizas and Modic wording, Waddell count (standard teaching).
 - Not opened again by the reviewer: NICE NG59 text (agrees with medicine/backpain-red-flags-sciatica and general knowledge).
+
+### Review, second pass
+
+Reviewer (a different agent), 26 Dec 2026. Whole note read as a first-month resident. Both new pictures downloaded, looked at, sha256 and size match, captions and alt agree, no face or name.
+
+- Confirmed again in the English (GIRFT) pathway PDF: MRI within 4 hours of the request, incomplete syndrome operated on as quickly as possible, retention within 24 hours of MRI, 200 mL (20 times more likely), 600 mL (catheter), no rectal examination needed, two weeks for sciatica on both sides without other signs.
+- Corrected: the pathway says that a talk with the spinal surgeon is not needed before the MRI and may delay it. The exam list now says ask radiology first and warn the spinal team.
+- Added from the same PDF: about 6 in 10 patients who had emergency surgery had under 200 mL left.
+- Explained: dimples of Venus, pars, gibbus.
+- No id, answer key, dose or cut-off changed. Concepts in ortho-h.jsonl agree with their blocks, all under 200 characters.
+- UNCHECKED, not a dose or limit: root table, stage table wording.

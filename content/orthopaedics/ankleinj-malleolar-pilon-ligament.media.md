@@ -39,7 +39,7 @@ No active lesson: the algorithm carries the decision.
 | ankle-maisonneuve-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12809104.1/cureus-0017-00000099427-i05.jpg | Radiographs: Maisonneuve fracture with a proximal fibular break (Figure 5) | Radiographs: Cureus 2025;17(12):e99427, CC BY 4.0, via PMC | 084ca07f0b5da64afb187e179e2fe3a47c63669d8831457048a732516d5cefbe | 750x1493 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC12809104/ | 2026-12-25 |
 | ankle-tibiofibular-clear-space-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC13198512.1/256_2026_5188_Fig5_HTML.jpg | Mortise radiographs: normal and widened tibiofibular clear space (Figure 5) | Radiographs: Skeletal Radiol 2026;55(7):1487-511, CC BY 4.0, via PMC | acdddc71c979d51b09cc4c6ced214fc2a4325af030b4a7f1cb96763493dd3f54 | 648x556 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13198512/ | 2026-12-26 |
 | ankle-lateral-malleolus-weightbearing-xray | https://pmc-oa-opendata.s3.amazonaws.com/PMC12529812.1/ActaO-96-44878-g002.jpg | Radiographs: lateral malleolar fracture without and with weight-bearing (Figure 2) | Radiographs: Acta Orthop 2025;96:780-7, CC BY 4.0, via PMC | 3a3094ffa9b5c742d482a8aa054d51dc4cf909333b99ae8c264ef4445e7b7778 | 685x366 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC12529812/ | 2026-12-26 |
-| ankle-triplane-ct-screws | https://pmc-oa-opendata.s3.amazonaws.com/PMC8790107.1/cureus-0013-00000020723-i01.jpg | CT and radiographs: triplane fracture of the distal tibia, before and after screws (Figure 1) | CT and radiographs: Cureus 2021;13(12):e20723, CC BY 4.0, via PMC | 7ad9fc52eb8a7fc546ad656d17258de750f95c8c5c7a5e2059196c82de92db83 | 750x786 | cc-by-4.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC8790107/ | 2026-12-26 |
+| ankle-triplane-ct-screws | https://pmc-oa-opendata.s3.amazonaws.com/PMC8790107.1/cureus-0013-00000020723-i01.jpg | CT and radiographs: triplane fracture of the distal tibia, before and after screws (Figure 1) | CT and radiographs: Cureus 2021;13(12):e20723, CC BY 3.0, via PMC | 7ad9fc52eb8a7fc546ad656d17258de750f95c8c5c7a5e2059196c82de92db83 | 750x786 | cc-by-3.0 | https://pmc.ncbi.nlm.nih.gov/articles/PMC8790107/ | 2026-12-26 |
 
 ### Review
 
@@ -63,3 +63,17 @@ Reviewed 26 Dec 2026 by a different agent. Every block, question, distractor and
 - No dose, limit, angle or answer key changed. Ids kept. Card `c-ank-atfl` now points to `b-ank-tests`, where the two tests are taught.
 - Standard teaching, no paper opened: talar tilt hand position; two-cortex-pair holding screw described as threaded in both bones; growth arrest lines.
 - `b-ank-tripimg`: the article's caption swaps the names of CT panels A and B. A shows malleoli on both sides (front), B shows the heel (side). The note goes by the picture.
+
+### Review, second pass
+
+26 Dec 2026, by a different agent. Read whole as a first-month resident; compared with origin/main: no id lost, no answer key, dose or limit changed.
+
+- Corrected: talocrural angle. The draft defined it from the joint-surface line, but 83 plus or minus 4 belongs to the line at right angles to that surface (PMC13198512; from the surface itself it is 8 to 15 degrees, and falls when the fibula is short).
+- Corrected: overlap now "probably torn", as about 5% of normal ankles have none (PMC13198512).
+- Corrected: triplane picture is CC BY 3.0, not 4.0 (article licence line). Looked at: A shows the talus between both malleoli (front view), B the heel on the left (side view), so the published caption does swap A and B. Our caption is right. The fibular wire in C is now named.
+- Reduction, now stated by direction. Outward shift: PMC13663405; its text calls the force on the inner shin "medially directed", which cannot be right for a hand on the medial side, so the note says outwards. Backward dislocation (foot down slightly, distract the heel, counterpressure on the front of the shin, then foot up), clunk and heel shape, repeat pulses: Merck Manual Professional, How to reduce an ankle dislocation. Open injury: FACTS.md.
+- Added: no standing test after a dislocation or reduction (PMC12529812). Syndesmotic screw 1 to 2 cm above the joint line, ankle neutral, thread tapped in both bones, 30 degrees forwards: AO Surgery Reference, positioning screw.
+- Confirmed in the source: clear space 6 mm, overlap 6 and 1 mm, mortise 15 to 20 degrees (PMC13198512); standing film at 4 to 10 days (PMC12529812); slab levels, padding, cool water (PMC13663405); hook test (PMC13859950); blisters (PMC11896682); closure over 18 months (PMC13253023); Matles (PMC10496360); Ruedi and Allgower (PMC11193579).
+- Pictures: all four downloaded and looked at; sha256, size, caption and alt match; no names or faces.
+- Trimmed repetition. About 3,700 words: over 3,600 because the reduction is taught by direction.
+- UNCHECKED, not a treatment limit: talar tilt hand position.

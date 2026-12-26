@@ -52,13 +52,28 @@ Points a beginner needs, added: introduction; templating explained; reason for e
 Sources opened for this pass:
 - Tourniquet: under 2 hours, then at least 30 minutes of reperfusion; warn the anaesthetist; clamp on a finger tourniquet; radial nerve most affected: PMC12307036.
 - Arm under 90 degrees of abduction, no backward drop: PMC13609988, PMC13005168. Perineal post and pudendal nerve: PMC13399751, PMC13009543.
-- Front crest: 3 cm behind the anterior superior spine keeps about 2.4 times the strength of 1.5 cm: PMC13231067. Back crest: cluneal nerves cross 4.5 to 7.3 cm from the posterior superior spine, so the note says stay within about 4 cm: PMC4299373, PMC4644311.
+- Front crest: 3 cm behind the anterior superior spine keeps about 2.4 times the strength of 1.5 cm: PMC13231067. Back crest: cluneal nerves cross 4.5 to 7.3 cm from the posterior superior spine, see the review below for the published limit: PMC4299373, PMC4644311.
 - Nail stiffness, fourth power of the radius: PMC8846389, PMC3627449. Bending stiffness, cube of thickness: general plate mechanics, PMC13745808 (not an orthopaedic paper).
 - Titanium notch sensitivity: PMC11049007. Cement as grout, stronger in compression; fibrous tissue with too much movement: PMC2892068.
 - Graft properties: PMC13117522, PMC12775640, PMC13255119. CORA: PMC12742510, PMC12109620, PMC12920167. Opening wedge keeps length: PMC12831064.
 - Pin site infection grades and oral antibiotic: PMC13481575. WHO pauses: PMC13354385.
 - Still standard teaching: nerve at risk for each approach, mixed-metal corrosion, dome osteotomy, sciatic notch and superior gluteal artery, locking hole not to be bent.
 - No reviewed dose, limit or answer key was changed.
+
+### Review, second pass
+
+Reviewer (not the builder), 26 Dec 2026.
+
+- Tourniquet: under 120 minutes is BOAST (PMC11872162). "At most 2 hours, then at least 30 minutes of reperfusion" is in the protocol of PMC12307036, which also reports fewer nerve problems with more than 30 minutes of release when the total time passed 180 minutes. It is not a BOAST rule, so the table caption now says which limits are BOAST. Added: systolic plus 50 to 100 mmHg under 16 years (PMC11872162).
+- Iliac crest, front: at least 3 cm confirmed (PMC13231067, PMC12800990, PMC13839705).
+- Iliac crest, back: "within about 4 cm" REMOVED. No source states it; the builder had inferred it. The published advice is within 8 cm of the posterior superior spine (Kurz, cited in PMC4365636). One branch is described 4.5 cm from it (PMC4299373), so the note adds "keep the cut short and close to the spine".
+- Cement syndrome grade 1: "moderate fall in saturation" now reads "below 94%" (PMC12674061, PMC12018635).
+- Corrected: strain is the change in length as a share of the original length. The wear picture shows a bipolar hemiarthroplasty (PMC13810115), and the caption now says so.
+- Also opened: arm position (PMC13609988), pudendal nerve (PMC13399751), pin site antibiotic (PMC13481575), opening wedge (PMC12831064).
+- Trimmed for repetition only. No dose, answer key or id changed.
+- Pictures: all four downloaded and looked at; sha256, size and CC BY 4.0 match; no face or name.
+- Concepts: "Ilizarov" alone taken out of the match list, because it can also mean the frame.
+- UNCHECKED, not care: mixed-metal corrosion, dome osteotomy.
 
 ## Drawings wanted
 
