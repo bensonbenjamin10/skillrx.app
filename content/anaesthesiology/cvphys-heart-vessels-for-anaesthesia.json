@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "cvphys-heart-vessels-for-anaesthesia",
+    "title": "Heart and vessels: the physiology behind every pressure drop",
+    "chapter": 20,
+    "order": 1,
+    "highYield": false,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 22
+      },
+      {
+        "segment": "practice",
+        "minutes": 19
+      },
+      {
+        "segment": "pg",
+        "minutes": 21
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Cardiac output",
+      "Preload",
+      "Afterload",
+      "Frank Starling",
+      "Pressure volume loop",
+      "Coronary perfusion",
+      "Baroreceptor reflex",
+      "Oxygen delivery",
+      "Autoregulation",
+      "Cardiac action potential",
+      "ECG basics"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "AHA and ACC: perioperative guideline (2024)",
+      "POQI: intraoperative blood pressure (2019)",
+      "Association of Anaesthetists: Quick Reference Handbook (2023)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T04:45:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cp-ddq",
+    "q-cp-corq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cp-out",
+      "level": 1,
+      "text": "Output: rate and stroke",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cp-eq",
+      "content": [
+        {
+          "text": "Cardiac output = heart rate × stroke volume",
+          "bold": true
+        },
+        {
+          "text": ", about 5 L/min at rest; indexed to size, 2.5 to 4 L/min/m². "
+        },
+        {
+          "text": "Mean pressure = output × resistance",
+          "bold": true
+        },
+        {
+          "text": ", plus the small venous pressure. Every fall in pressure comes from one of three things: a pulse too slow, too fast or irregular; a small stroke; open vessels. Under anaesthesia keep the mean at "
+        },
+        {
+          "text": "60 to 65 mmHg or more",
+          "bold": true
+        },
+        {
+          "text": ", or the systolic at 90 or more, and higher in chronic hypertension: harm to heart and kidney rises with every minute below."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-num",
+      "caption": "Resting numbers to know",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Adult value",
+        "Worked out from"
+      ],
+      "rows": [
+        {
+          "id": "r-stroke-volume",
+          "cells": [
+            "Stroke volume",
+            "60 to 100 mL",
+            "Output ÷ pulse"
+          ]
+        },
+        {
+          "id": "r-ejection-fraction",
+          "cells": [
+            "Ejection fraction",
+            "55 to 70%",
+            "Stroke volume ÷ end-diastolic volume"
+          ]
+        },
+        {
+          "id": "r-mean-pressure",
+          "cells": [
+            "Mean pressure",
+            "70 to 105 mmHg",
+            "Diastolic + one third of the pulse pressure"
+          ]
+        },
+        {
+          "id": "r-systemic-resistance",
+          "cells": [
+            "Systemic resistance",
+            "About 900 to 1,500 dyn·s/cm⁵",
+            "80 × (mean pressure − venous pressure) ÷ output"
+          ]
+        },
+        {
+          "id": "r-lung-resistance",
+          "cells": [
+            "Lung resistance",
+            "Under about 160 dyn·s/cm⁵ (2 Wood units)",
+            "80 × (mean lung pressure − wedge) ÷ output"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-three",
+      "caption": "What sets the stroke",
+      "rowHeaders": true,
+      "columns": [
+        "Factor",
+        "Means",
+        "At the bedside"
+      ],
+      "rows": [
+        {
+          "id": "r-preload",
+          "cells": [
+            "Preload",
+            "Stretch of the fibre before it contracts",
+            "Volume, venous tone, atrial kick, chest pressure"
+          ]
+        },
+        {
+          "id": "r-afterload",
+          "cells": [
+            "Afterload",
+            "Tension in the wall during ejection",
+            "Resistance, valve narrowing, wall thickness and size"
+          ]
+        },
+        {
+          "id": "r-contractility",
+          "cells": [
+            "Contractility",
+            "Force for a given stretch",
+            "Falls with volatile agents, acidosis, hypoxia, ischaemia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-star",
+      "content": [
+        {
+          "text": "Frank and Starling",
+          "bold": true
+        },
+        {
+          "text": ": more stretch gives more stroke, up to a point. The curve then goes flat. On the steep part 250 mL of fluid lifts output; on the flat part it only fills the lungs. "
+        },
+        {
+          "text": "Contractility",
+          "bold": true
+        },
+        {
+          "text": " moves the whole curve up or down. Most blood sits in the "
+        },
+        {
+          "text": "veins",
+          "bold": true
+        },
+        {
+          "text": ", about two thirds of it, so a drug or a spinal that relaxes veins cuts filling as surely as bleeding does."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-kick",
+      "content": [
+        {
+          "text": "The atrial kick gives 20 to 25% of filling in a normal heart and up to "
+        },
+        {
+          "text": "40%",
+          "bold": true
+        },
+        {
+          "text": " in a stiff one (aortic stenosis, old hypertension, diastolic failure). New atrial fibrillation in such a heart can halve the pressure."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-loop",
+      "content": [
+        {
+          "text": "The pressure-volume loop",
+          "bold": true
+        },
+        {
+          "text": " runs anticlockwise: filling, squeezing with all valves shut, ejection, relaxing. Its "
+        },
+        {
+          "text": "width is the stroke volume",
+          "bold": true
+        },
+        {
+          "text": "; its area is the work done. More preload widens it to the right. More afterload makes it tall and narrow. More contractility tilts the end-systolic line steeper and widens it to the left. A stiff heart needs a higher pressure for the same volume, so its "
+        },
+        {
+          "text": "filling line shifts up",
+          "bold": true
+        },
+        {
+          "text": ": a normal ejection fraction does not rule out heart failure."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-wall",
+      "content": [
+        {
+          "text": "Laplace",
+          "bold": true
+        },
+        {
+          "text": ": wall tension = pressure × radius ÷ (2 × thickness). A dilated ventricle works harder for the same pressure. A thick one spreads the load but needs more oxygen and time to fill."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-ddq",
+      "questionId": "q-cp-ddq"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-cor",
+      "level": 1,
+      "text": "Feeding the heart muscle",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cp-corp",
+      "content": [
+        {
+          "text": "Coronary perfusion pressure of the left ventricle is "
+        },
+        {
+          "text": "aortic diastolic pressure minus left ventricular end-diastolic pressure",
+          "bold": true
+        },
+        {
+          "text": ". The left ventricle is fed mostly in "
+        },
+        {
+          "text": "diastole",
+          "bold": true
+        },
+        {
+          "text": "; its inner layer suffers first. The right ventricle, under low pressure, is fed in "
+        },
+        {
+          "text": "both",
+          "bold": true
+        },
+        {
+          "text": " phases until its pressure rises. Flow is about 250 mL/min, 5% of the output. At rest the heart already takes out "
+        },
+        {
+          "text": "about 70%",
+          "bold": true
+        },
+        {
+          "text": " of the oxygen it gets, so extra need can only be met by extra flow."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-balance",
+      "caption": "Supply against demand",
+      "rowHeaders": true,
+      "columns": [
+        "Raises demand",
+        "Lowers supply"
+      ],
+      "rows": [
+        {
+          "id": "r-fast-pulse",
+          "cells": [
+            "Fast pulse",
+            [
+              {
+                "text": "Fast pulse",
+                "bold": true
+              },
+              {
+                "text": " (shorter diastole)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-high-pressure-big",
+          "cells": [
+            "High pressure, big heart",
+            "Low diastolic pressure"
+          ]
+        },
+        {
+          "id": "r-strong-contraction",
+          "cells": [
+            "Strong contraction",
+            "High end-diastolic pressure"
+          ]
+        },
+        {
+          "id": "r-shivering-pain",
+          "cells": [
+            "Shivering, pain",
+            "Anaemia, hypoxia, spasm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-terr",
+      "caption": "Which artery, which lead",
+      "rowHeaders": true,
+      "columns": [
+        "Artery",
+        "Feeds",
+        "ST change in",
+        "Expect"
+      ],
+      "rows": [
+        {
+          "id": "r-right-coronary",
+          "cells": [
+            "Right coronary",
+            "Right ventricle, lower wall, AV node in most people",
+            "II, III, aVF",
+            [
+              {
+                "text": "Slow pulse, heart block",
+                "bold": true
+              },
+              {
+                "text": ", a right ventricle that needs filling"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-left-anterior-descending",
+          "cells": [
+            "Left anterior descending",
+            "Front wall and most of the septum",
+            "V1 to V4",
+            "Pump failure, bundle branch block"
+          ]
+        },
+        {
+          "id": "r-circumflex",
+          "cells": [
+            "Circumflex",
+            "Side and back wall",
+            "I, aVL, V5, V6",
+            "Often silent on the ECG"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-hr",
+      "content": "Fast pulse stands in both columns. This is why rate control matters more than any other number in coronary disease."
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-corq",
+      "questionId": "q-cp-corq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-rcaq",
+      "questionId": "q-cp-rcaq"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-ref",
+      "level": 1,
+      "text": "Reflexes and autoregulation",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cp-baro",
+      "content": [
+        {
+          "text": "Baroreceptors",
+          "bold": true
+        },
+        {
+          "text": " in the carotid sinus (nerve IX) and aortic arch (nerve X) sense stretch. Pressure falls, they fire less, and the pulse and tone go up. Volatile agents and propofol blunt this, so an anaesthetised patient cannot defend himself. Chronic hypertension resets it higher."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-symp",
+      "content": [
+        {
+          "text": "The nerves of the heart.",
+          "bold": true
+        },
+        {
+          "text": " The vagus slows the sinus and AV nodes. Sympathetic fibres from "
+        },
+        {
+          "text": "T1 to T4",
+          "bold": true
+        },
+        {
+          "text": " speed the heart and strengthen it; fibres from T1 to L2 hold the vessels tight. A block to T10 opens vessels in the legs, and the arms tighten to make up. A block "
+        },
+        {
+          "text": "above T4",
+          "bold": true
+        },
+        {
+          "text": " takes away that help and the pulse as well."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cp-reflex",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-pulling-on-the",
+          "text": [
+            {
+              "text": "Pulling on the eye",
+              "bold": true
+            },
+            {
+              "text": " (V to X), stretch of the bowel or peritoneum: slow pulse, even asystole. Stop the stimulus first"
+            }
+          ]
+        },
+        {
+          "id": "i-bezold-jarisch-an",
+          "text": [
+            {
+              "text": "Bezold-Jarisch",
+              "bold": true
+            },
+            {
+              "text": ": an empty, squeezing ventricle causes slow pulse and vessel relaxation; seen after spinals and in the sitting position"
+            }
+          ]
+        },
+        {
+          "id": "i-cushing-raised-skull",
+          "text": [
+            {
+              "text": "Cushing",
+              "bold": true
+            },
+            {
+              "text": ": raised skull pressure gives high pressure and slow pulse"
+            }
+          ]
+        },
+        {
+          "id": "i-bainbridge-a-stretched",
+          "text": [
+            {
+              "text": "Bainbridge",
+              "bold": true
+            },
+            {
+              "text": ": a stretched atrium speeds the heart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cp-auto",
+      "content": [
+        {
+          "text": "Autoregulation",
+          "bold": true
+        },
+        {
+          "text": " keeps flow steady over a range of mean pressures, in textbooks 60 to 150 mmHg for the brain. That is an average: the lower limit varies widely from person to person, and in chronic hypertension it sits higher. Volatile agents above 1 MAC weaken it. Below the limit, flow simply follows pressure."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-highq",
+      "questionId": "q-cp-highq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-eyeq",
+      "questionId": "q-cp-eyeq"
+    },
+    {
+      "type": "heading",
+      "id": "h-cp-do2",
+      "level": 1,
+      "text": "Oxygen delivery and the electrical heart",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cp-del",
+      "content": [
+        {
+          "text": "Oxygen delivery = output × haemoglobin × 1.34 × saturation × 10",
+          "bold": true
+        },
+        {
+          "text": ", plus a trace dissolved: about 1,000 mL/min. The body uses 250. "
+        },
+        {
+          "text": "Mixed venous saturation",
+          "bold": true
+        },
+        {
+          "text": " is normally about 65 to 75%. A lower value means too little delivery or too much use; a high value in shock means blood is bypassing the tissues or cells cannot use the oxygen. Output is in L/min and haemoglobin in g/dL."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cp-hb",
+      "content": "Halve the haemoglobin and you halve the delivery. Raise PaO2 from 100 to 500 mmHg and you add only about 1.2 mL per 100 mL of blood. Output and haemoglobin matter far more than a high PaO2."
+    },
+    {
+      "type": "table",
+      "id": "b-cp-ap",
+      "caption": "The heart cell's action potential",
+      "rowHeaders": true,
+      "columns": [
+        "Phase",
+        "Ion",
+        "Drugs and salts that act here"
+      ],
+      "rows": [
+        {
+          "id": "r-0-ventricle",
+          "cells": [
+            "0, ventricle",
+            "Sodium in, fast",
+            "Class I drugs and bupivacaine block it; high potassium slows it"
+          ]
+        },
+        {
+          "id": "r-2-plateau",
+          "cells": [
+            "2, plateau",
+            "Calcium in",
+            "Calcium channel blockers; volatile agents"
+          ]
+        },
+        {
+          "id": "r-3-return",
+          "cells": [
+            "3, return",
+            "Potassium out",
+            "Class III: amiodarone; long QT drugs"
+          ]
+        },
+        {
+          "id": "r-4-sinus-node",
+          "cells": [
+            "4, sinus node",
+            "Slow leak in",
+            "Beta agonists speed it; vagus slows it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cp-agents",
+      "caption": "What the anaesthetic does to the equation",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "Output",
+        "Resistance",
+        "Pulse"
+      ],
+      "rows": [
+        {
+          "id": "r-sevoflurane-isoflurane-desflurane",
+          "cells": [
+            "Sevoflurane, isoflurane, desflurane",
+            "Little change",
+            [
+              {
+                "text": "Falls",
+                "bold": true
+              }
+            ],
+            "Up a little; most with a fast rise in desflurane"
+          ]
+        },
+        {
+          "id": "r-propofol",
+          "cells": [
+            "Propofol",
+            "Falls",
+            [
+              {
+                "text": "Falls",
+                "bold": true
+              }
+            ],
+            "Little change: the reflex is blunted"
+          ]
+        },
+        {
+          "id": "r-ketamine",
+          "cells": [
+            "Ketamine",
+            "Rises",
+            "Rises",
+            "Rises"
+          ]
+        },
+        {
+          "id": "r-opioids",
+          "cells": [
+            "Opioids",
+            "Little change",
+            "Little change",
+            "Falls"
+          ]
+        },
+        {
+          "id": "r-positive-pressure-ventilation",
+          "cells": [
+            "Positive pressure ventilation",
+            "Falls: less return to the right heart",
+            "Little change",
+            "Up a little, if the reflex works"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cp-trapbp",
+      "title": "A normal pressure is not a normal output",
+      "content": [
+        {
+          "text": "A young patient who has lost a litre can hold 120/80 by closing down skin, gut and kidney. Then propofol takes the tone away and the pressure halves in a minute. "
+        },
+        {
+          "text": "Read the clues first",
+          "bold": true
+        },
+        {
+          "text": ": fast pulse, narrow pulse pressure, cold hands, little urine, a swinging arterial trace, a rising lactate. Fill before you induce. In the same way, a vasopressor can bring back a good number while flow stays poor."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cp-low",
+      "title": "Low pressure: think in threes",
+      "nodes": [
+        {
+          "id": "n-r",
+          "text": "Rhythm and rate normal?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Treat it: pace, drug or shock"
+            },
+            {
+              "label": "Yes",
+              "to": "n-s"
+            }
+          ]
+        },
+        {
+          "id": "n-s",
+          "text": "Is the stroke small (cold hands, narrow pulse pressure)?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-f"
+            },
+            {
+              "label": "No, warm and bounding",
+              "outcome": "Vessels are open: vasopressor; look for sepsis, allergy, deep anaesthesia, spinal"
+            }
+          ]
+        },
+        {
+          "id": "n-f",
+          "text": "Neck veins and echo?",
+          "branches": [
+            {
+              "label": "Empty",
+              "outcome": "Fluid or blood; find the bleeding"
+            },
+            {
+              "label": "Full, weak heart",
+              "outcome": "Inotrope, less afterload"
+            },
+            {
+              "label": "Full, squeezed or blocked",
+              "outcome": "Tamponade, tension pneumothorax, embolism"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cp-svo2q",
+      "questionId": "q-cp-svo2q"
+    },
+    {
+      "type": "india",
+      "id": "b-cp-india",
+      "content": [
+        {
+          "text": "Rheumatic valve disease is still common in India, and prevalence peaks around the ages of 30 to 40. In the Himachal Pradesh registry "
+        },
+        {
+          "text": "about 7 in 10 patients were women, and more than half of the women had mitral stenosis",
+          "bold": true
+        },
+        {
+          "text": ". The anaesthetist is often the first to hear it. A murmur, a history of joint pains in childhood, or breathlessness in pregnancy deserves an echo before a spinal or a general anaesthetic: a tight mitral valve cannot empty the atrium at a pulse of 120."
+        }
+      ],
+      "sources": [
+        "Himachal Pradesh rheumatic fever and rheumatic heart disease registry (2020)",
+        "Indian Heart Journal: rheumatic heart disease in India (2019)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cp-sum",
+      "points": [
+        {
+          "id": "p-pressure-is-output",
+          "text": "Pressure is output times resistance. Output is rate times stroke."
+        },
+        {
+          "id": "p-fluid-helps-only",
+          "text": "Fluid helps only on the steep part of the curve."
+        },
+        {
+          "id": "p-the-left-ventricle",
+          "text": "The left ventricle is fed in diastole: keep diastolic pressure up and the pulse slow."
+        },
+        {
+          "id": "p-a-stiff-heart",
+          "text": "A stiff heart needs sinus rhythm."
+        },
+        {
+          "id": "p-stop-the-surgical",
+          "text": "Stop the surgical pull before you reach for atropine."
+        },
+        {
+          "id": "p-delivery-depends-on",
+          "text": "Delivery depends on output and haemoglobin, hardly on dissolved oxygen."
+        },
+        {
+          "id": "p-right-coronary-lower",
+          "text": "Right coronary: lower leads, slow pulse. A block above T4 takes the pulse with it."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cp-ddq",
+      "stem": "An 80-year-old with a thick, stiff ventricle goes from sinus rhythm at 68 to atrial fibrillation at 140 at induction. Pressure drops from 130/70 to 70/40. What does most to restore it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 L of fluid fast"
+        },
+        {
+          "key": "B",
+          "text": "Synchronised cardioversion"
+        },
+        {
+          "key": "C",
+          "text": "Adrenaline 100 micrograms"
+        },
+        {
+          "key": "D",
+          "text": "Atropine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Filling is the problem.",
+          "C": "Low pressure calls for a strong drug.",
+          "D": "It is used when the heart fails at induction."
+        },
+        "whyRight": "Stiff hearts live on slow rate and sinus rhythm. When pressure is that low, use electricity, not tablets.",
+        "memoryCues": [
+          "Stiff heart: keep it slow and in sinus."
+        ],
+        "allOptions": {
+          "A": "There is no time to fill; the fluid ends in the lungs.",
+          "B": "Correct: it gives back the atrial kick and the filling time at once.",
+          "C": "It speeds the heart and shortens filling further.",
+          "D": "The heart is already too fast."
+        },
+        "references": [
+          {
+            "source": "AHA and ACC: perioperative guideline (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "rhythm"
+      ],
+      "teaches": [
+        "b-cp-kick",
+        "b-cp-three",
+        "b-cp-eq"
+      ]
+    },
+    {
+      "id": "q-cp-corq",
+      "stem": "A man with left main disease has a pressure of 95/40, a pulse of 105 and new ST depression under anaesthesia. Which drug improves the balance best as a first step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nitroglycerine"
+        },
+        {
+          "key": "B",
+          "text": "Ephedrine"
+        },
+        {
+          "key": "C",
+          "text": "Phenylephrine"
+        },
+        {
+          "key": "D",
+          "text": "Adrenaline"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a drug for angina.",
+          "B": "It raises pressure.",
+          "D": "It raises output."
+        },
+        "whyRight": "First restore pressure, then slow the pulse with esmolol if it is still fast. Treat anaemia, pain and hypoxia.",
+        "memoryCues": [
+          "Diastolic up, pulse down."
+        ],
+        "allOptions": {
+          "A": "It lowers the diastolic pressure further.",
+          "B": "It also speeds the pulse.",
+          "C": "Correct: it raises diastolic pressure and slows the pulse by reflex.",
+          "D": "It raises demand sharply."
+        },
+        "references": [
+          {
+            "source": "AHA and ACC: perioperative guideline (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ischaemia"
+      ],
+      "teaches": [
+        "b-cp-corp",
+        "b-cp-balance"
+      ]
+    },
+    {
+      "id": "q-cp-rcaq",
+      "stem": "Under anaesthesia a man of 60 develops 2 mm of ST elevation in II, III and aVF. The pulse drops to 38 with P waves that do not match the QRS, and the pressure is 75/40. Which artery is the likely culprit, and why the slow pulse?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left anterior descending: the septum holds the bundle branches"
+        },
+        {
+          "key": "B",
+          "text": "Circumflex: it feeds the side wall"
+        },
+        {
+          "key": "C",
+          "text": "Left main: everything is ischaemic"
+        },
+        {
+          "key": "D",
+          "text": "Right coronary: it feeds the lower wall and usually the AV node"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Block does occur with front-wall infarcts.",
+          "B": "It can feed the lower wall in some people.",
+          "C": "The low pressure suggests a big area."
+        },
+        "whyRight": "Give atropine and prepare to pace. Look at the right ventricle on echo: if it is involved, fluid helps and nitrates harm. Call the cardiologist.",
+        "memoryCues": [
+          "Lower leads, low pulse: right coronary."
+        ],
+        "allOptions": {
+          "A": "The leads point to the lower wall.",
+          "B": "It is the AV node artery in only a small minority.",
+          "C": "Expect wide ST depression with elevation in aVR.",
+          "D": "Correct: inferior change with heart block points to it."
+        },
+        "references": [
+          {
+            "source": "AHA and ACC: perioperative guideline (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "coronary-anatomy"
+      ],
+      "teaches": [
+        "b-cp-terr"
+      ]
+    },
+    {
+      "id": "q-cp-highq",
+      "stem": "Six minutes after a spinal for a caesarean, the block is at T2. The pulse falls from 96 to 44 and the pressure to 68/35. She says her hands are weak. Why has the pulse dropped?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The sympathetic fibres to the heart are blocked and the ventricle is empty"
+        },
+        {
+          "key": "B",
+          "text": "The bupivacaine has poisoned the heart"
+        },
+        {
+          "key": "C",
+          "text": "The baroreceptors are reacting to high pressure"
+        },
+        {
+          "key": "D",
+          "text": "Hypoxia from a paralysed diaphragm is certain"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Local anaesthetic does slow the heart.",
+          "C": "They do slow the pulse.",
+          "D": "It must be excluded."
+        },
+        "whyRight": "Tilt the womb off the great veins, give fluid, and use ephedrine or atropine. If it goes on falling, give adrenaline early.",
+        "memoryCues": [
+          "Above T4: the heart loses its accelerator."
+        ],
+        "allOptions": {
+          "A": "Correct: the vagus is left unopposed, and low filling slows the pulse further.",
+          "B": "A spinal dose is far too small.",
+          "C": "The pressure is low.",
+          "D": "The phrenic nerve is C3 to C5, and she is still talking."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "high-block"
+      ],
+      "teaches": [
+        "b-cp-symp",
+        "b-cp-reflex"
+      ]
+    },
+    {
+      "id": "q-cp-eyeq",
+      "stem": "A 5-year-old having squint surgery goes from a pulse of 110 to 35 as the surgeon pulls on a muscle. What first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline 10 micrograms/kg"
+        },
+        {
+          "key": "B",
+          "text": "Deepen the anaesthetic"
+        },
+        {
+          "key": "C",
+          "text": "Ask the surgeon to let go, check oxygen, then give atropine 20 micrograms/kg if the pulse does not recover"
+        },
+        {
+          "key": "D",
+          "text": "Suxamethonium"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A slow pulse in a child is alarming.",
+          "B": "Light depth makes reflexes worse.",
+          "D": "It relaxes the muscle."
+        },
+        "whyRight": "For a milder slow pulse 10 micrograms/kg is enough. The reflex tires with repetition. If it keeps coming, atropine before the next pull.",
+        "memoryCues": [
+          "Let go first."
+        ],
+        "allOptions": {
+          "A": "That is the dose for cardiac arrest.",
+          "B": "It takes time and does not stop the cause.",
+          "C": "Correct: removing the pull ends the reflex in seconds.",
+          "D": "It slows the heart further."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "bradycardia"
+      ],
+      "teaches": [
+        "b-cp-reflex"
+      ]
+    },
+    {
+      "id": "q-cp-svo2q",
+      "stem": "During major surgery mixed venous saturation falls from 74% to 52%. Arterial saturation is 99%, haemoglobin 10.5 g/dL, temperature 36.6 °C. What is the most likely reason?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Haemoglobin is far too low"
+        },
+        {
+          "key": "B",
+          "text": "Sepsis"
+        },
+        {
+          "key": "C",
+          "text": "Inspired oxygen is too low"
+        },
+        {
+          "key": "D",
+          "text": "Cardiac output has fallen"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Anaemia lowers delivery.",
+          "B": "It changes venous saturation.",
+          "C": "It is the first thing to check."
+        },
+        "whyRight": "Go through the equation: output, haemoglobin, saturation, use. Whatever has not changed is not the cause.",
+        "memoryCues": [
+          "Three normal, the fourth is guilty."
+        ],
+        "allOptions": {
+          "A": "10.5 does not explain such a drop.",
+          "B": "In sepsis it is often high.",
+          "C": "Arterial saturation is 99%.",
+          "D": "Correct: delivery has dropped while haemoglobin, saturation and use are much the same."
+        },
+        "references": [
+          {
+            "source": "Morgan & Mikhail 7e: Cardiovascular Physiology & Anesthesia"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "oxygen-delivery"
+      ],
+      "teaches": [
+        "b-cp-del",
+        "b-cp-hb"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-normal-cardiac-index",
+      "front": "Normal cardiac index?",
+      "back": "2.5 to 4 L/min/m².",
+      "sourceBlockId": "b-cp-eq",
+      "kind": "manual"
+    },
+    {
+      "id": "c-three-things-that",
+      "front": "Three things that set stroke volume?",
+      "back": "Preload, afterload, contractility.",
+      "sourceBlockId": "b-cp-three",
+      "kind": "manual"
+    },
+    {
+      "id": "c-share-of-filling",
+      "front": "Share of filling from the atrial kick in a stiff heart?",
+      "back": "Up to 40%.",
+      "sourceBlockId": "b-cp-kick",
+      "kind": "manual"
+    },
+    {
+      "id": "c-coronary-perfusion-pressure",
+      "front": "Coronary perfusion pressure of the left ventricle?",
+      "back": "Aortic diastolic minus left ventricular end-diastolic pressure.",
+      "sourceBlockId": "b-cp-corp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-a",
+      "front": "Why is a fast pulse so harmful in coronary disease?",
+      "back": "It raises demand and shortens the time for supply.",
+      "sourceBlockId": "b-cp-hr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-nerves-of-the",
+      "front": "Nerves of the two baroreceptors?",
+      "back": "Carotid sinus IX, aortic arch X.",
+      "sourceBlockId": "b-cp-baro",
+      "kind": "manual"
+    },
+    {
+      "id": "c-first-step-for",
+      "front": "First step for a slow pulse during eye surgery?",
+      "back": "Stop pulling.",
+      "sourceBlockId": "b-cp-reflex",
+      "kind": "manual"
+    },
+    {
+      "id": "c-textbook-range-of",
+      "front": "Textbook range of brain autoregulation?",
+      "back": "Mean pressure 60 to 150 mmHg; higher in chronic hypertension, and it varies between people.",
+      "sourceBlockId": "b-cp-auto",
+      "kind": "manual"
+    },
+    {
+      "id": "c-normal-mixed-venous",
+      "front": "Normal mixed venous saturation?",
+      "back": "About 65 to 75%.",
+      "sourceBlockId": "b-cp-del",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-ion-carries",
+      "front": "Which ion carries phase 0 in the ventricle?",
+      "back": "Sodium.",
+      "sourceBlockId": "b-cp-ap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-is-the",
+      "front": "What is the width of the pressure-volume loop?",
+      "back": "The stroke volume.",
+      "sourceBlockId": "b-cp-loop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-st-change-in",
+      "front": "ST change in II, III and aVF: which artery?",
+      "back": "Right coronary; expect a slow pulse or heart block.",
+      "sourceBlockId": "b-cp-terr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-spinal-levels",
+      "front": "Which spinal levels speed the heart?",
+      "back": "T1 to T4.",
+      "sourceBlockId": "b-cp-symp",
+      "kind": "manual"
+    }
+  ]
+}

@@ -1,0 +1,1288 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "cardsurg-cardiopulmonary-bypass",
+    "title": "Anaesthesia for heart surgery and the bypass machine",
+    "chapter": 22,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 23
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Cardiopulmonary bypass",
+      "CPB",
+      "CABG anaesthesia",
+      "Off pump coronary surgery",
+      "Cardioplegia",
+      "Heparin and protamine",
+      "ACT",
+      "Weaning from bypass",
+      "Intra-aortic balloon pump",
+      "Cardiac tamponade after surgery"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "STS, SCA and AmSECT: anticoagulation during cardiopulmonary bypass (2018)",
+      "EACTS, EACTAIC and EBCP: cardiopulmonary bypass in adults (2024)",
+      "EACTS and EACTAIC: patient blood management in adult cardiac surgery (2024)",
+      "Resuscitation Council UK: special circumstances (2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T06:00:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-cs-actq",
+    "q-cs-weanq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-cs-circuit",
+      "level": 1,
+      "text": "What the machine does",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-cs-loop",
+      "content": [
+        {
+          "text": "Venous blood drains by gravity from the right atrium into a "
+        },
+        {
+          "text": "reservoir",
+          "bold": true
+        },
+        {
+          "text": ". A pump drives it through a heat exchanger and a "
+        },
+        {
+          "text": "membrane oxygenator",
+          "bold": true
+        },
+        {
+          "text": ", then a filter, into the ascending aorta. The heart is empty and still, and the lungs get no flow. Flow is set at about "
+        },
+        {
+          "text": "2.2 to 2.8 L/min/m²",
+          "bold": true
+        },
+        {
+          "text": " near normal temperature, enough to deliver oxygen above about 250 to 300 mL/min/m². Mean pressure is kept near 50 to 80 mmHg; higher targets have not protected brain or kidney in trials."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-cs-parts",
+      "caption": "Parts and what can go wrong",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "Danger",
+        "You see"
+      ],
+      "rows": [
+        {
+          "id": "r-venous-cannula",
+          "cells": [
+            "Venous cannula",
+            "Air lock, kink",
+            "Reservoir level falls"
+          ]
+        },
+        {
+          "id": "r-reservoir",
+          "cells": [
+            "Reservoir",
+            "Runs dry",
+            [
+              {
+                "text": "Air to the brain",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-oxygenator",
+          "cells": [
+            "Oxygenator",
+            "Clot, failure",
+            "Dark arterial blood, rising pressure before it"
+          ]
+        },
+        {
+          "id": "r-aortic-cannula",
+          "cells": [
+            "Aortic cannula",
+            "In the wall or a neck vessel",
+            "High line pressure, one-sided face or eye swelling, no arterial pulse trace"
+          ]
+        },
+        {
+          "id": "r-priming-fluid",
+          "cells": [
+            "Priming fluid",
+            "Dilutes blood",
+            "Haematocrit down to 20 to 30%, drug levels drop"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-plegia",
+      "content": [
+        {
+          "text": "Cardioplegia",
+          "bold": true
+        },
+        {
+          "text": " stops the heart in diastole with cold fluid rich in "
+        },
+        {
+          "text": "potassium",
+          "bold": true
+        },
+        {
+          "text": ", given into the aortic root or backwards through the coronary sinus. A still, cold heart uses a small share of the normal oxygen. It is repeated about every 20 to 30 minutes; del Nido solution lasts 60 to 90 minutes from one dose. Watch for electrical activity coming back."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-acid",
+      "content": [
+        {
+          "text": "Cold blood holds more carbon dioxide in solution. "
+        },
+        {
+          "text": "Alpha-stat",
+          "bold": true
+        },
+        {
+          "text": " leaves the uncorrected values normal and keeps brain autoregulation: usual in adults. "
+        },
+        {
+          "text": "pH-stat",
+          "bold": true
+        },
+        {
+          "text": " adds carbon dioxide and gives more brain flow and faster cooling: often used in small children with deep cooling."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-resq",
+      "questionId": "q-cs-resq"
+    },
+    {
+      "type": "text",
+      "id": "b-cs-dhca",
+      "content": [
+        {
+          "text": "Circulatory arrest",
+          "bold": true
+        },
+        {
+          "text": " for the aortic arch: the body is cooled to about 18 to 20 °C and the pump is stopped. Under about 30 minutes is usually tolerated; for longer, blood is sent to the brain through the neck arteries. Pack the head in ice, watch brain oxygen on both sides, and rewarm slowly."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-steps",
+      "level": 1,
+      "text": "From induction to bypass",
+      "minutes": 6
+    },
+    {
+      "type": "list",
+      "id": "b-cs-before",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-continue-beta-blocker",
+          "text": "Continue beta blocker, statin and aspirin"
+        },
+        {
+          "id": "i-arterial-line-before",
+          "text": [
+            {
+              "text": "Arterial line "
+            },
+            {
+              "text": "before",
+              "bold": true
+            },
+            {
+              "text": " induction; central line; echo probe; external pads for a repeat operation"
+            }
+          ]
+        },
+        {
+          "id": "i-induction-slow-with",
+          "text": "Induction: slow, with an opioid and a small hypnotic dose; vasopressor in hand"
+        },
+        {
+          "id": "i-tranexamic-acid-lowers",
+          "text": [
+            {
+              "text": "Tranexamic acid",
+              "bold": true
+            },
+            {
+              "text": " lowers bleeding. High doses raise the risk of fits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cs-hep",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-heparin-300-to",
+          "text": [
+            {
+              "text": "Heparin 300 to 400 units/kg",
+              "bold": true
+            },
+            {
+              "text": " through a central line, and see blood come back first"
+            }
+          ]
+        },
+        {
+          "id": "i-wait-3-minutes",
+          "text": [
+            {
+              "text": "Wait 3 minutes and check the "
+            },
+            {
+              "text": "activated clotting time",
+              "bold": true
+            },
+            {
+              "text": ": over "
+            },
+            {
+              "text": "480 seconds",
+              "bold": true
+            },
+            {
+              "text": " before bypass (some units accept 400 or more with coated circuits). Repeat it about every 30 minutes"
+            }
+          ]
+        },
+        {
+          "id": "i-systolic-pressure-90",
+          "text": "Systolic pressure 90 to 100 mmHg while the aorta is cannulated: high pressure tears it"
+        },
+        {
+          "id": "i-on-full-flow",
+          "text": "On full flow: stop the ventilator, stop drips, look at the face, keep the anaesthetic going through the oxygenator"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-cs-onpump",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-the-face-colour",
+          "text": "The face: colour, swelling, equal pupils"
+        },
+        {
+          "id": "i-mean-pressure-reservoir",
+          "text": "Mean pressure, reservoir level, venous saturation (over about 65 to 70%)"
+        },
+        {
+          "id": "i-clotting-time-potassium",
+          "text": "Clotting time, potassium, haemoglobin and glucose: keep glucose under 180 mg/dL (10 mmol/L), and never chase it into a low"
+        },
+        {
+          "id": "i-urine-and-temperature",
+          "text": "Urine, and temperature at two places"
+        },
+        {
+          "id": "i-the-heart-swelling",
+          "text": "The heart: swelling of the left ventricle means a leaking aortic valve or a blocked vent"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-cs-aware",
+      "content": "Awareness is commoner in heart surgery than in most operations: at opening of the chest, during rewarming, and when the vaporiser on the pump is empty. Use a processed EEG and check the pump's vaporiser yourself."
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-actq",
+      "questionId": "q-cs-actq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-cs-hit",
+      "content": [
+        {
+          "text": "Heparin-induced thrombocytopenia",
+          "bold": true
+        },
+        {
+          "text": ": platelets fall by half, 5 to 10 days after heparin starts, and clots form. If surgery can wait, wait until the antibodies have gone. If not, the usual substitute on bypass is "
+        },
+        {
+          "text": "bivalirudin",
+          "bold": true
+        },
+        {
+          "text": ", which has no antidote."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-off",
+      "level": 1,
+      "text": "Coming off bypass",
+      "minutes": 7
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-cs-mne",
+      "mnemonic": "WARM and READY",
+      "expansion": [
+        {
+          "text": "W",
+          "bold": true
+        },
+        {
+          "text": "arm (core 36 to 37 °C), "
+        },
+        {
+          "text": "A",
+          "bold": true
+        },
+        {
+          "text": "ir out, "
+        },
+        {
+          "text": "R",
+          "bold": true
+        },
+        {
+          "text": "hythm and rate, "
+        },
+        {
+          "text": "M",
+          "bold": true
+        },
+        {
+          "text": "etabolic: potassium, calcium, glucose, acid. Then lungs ventilated, drugs running, blood ready, echo seen. Transfuse for a haemoglobin "
+        },
+        {
+          "text": "under 7.5 g/dL",
+          "bold": true
+        },
+        {
+          "text": ": in the TRICS III trial this was as safe as 9.5."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-cs-wean",
+      "title": "Pressure is low as bypass comes off",
+      "nodes": [
+        {
+          "id": "n-e",
+          "text": "Look at the heart and the echo. Which picture?",
+          "branches": [
+            {
+              "label": "Small, empty, squeezing",
+              "outcome": "Fill from the pump"
+            },
+            {
+              "label": "Good squeeze, low resistance",
+              "outcome": "Noradrenaline, then vasopressin; think of vasoplegia"
+            },
+            {
+              "label": "Weak left heart",
+              "to": "n-l"
+            },
+            {
+              "label": "Weak right heart, big and tense",
+              "outcome": "High oxygen, low carbon dioxide, milrinone, noradrenaline, inhaled nitric oxide. Look for air in the right coronary"
+            }
+          ]
+        },
+        {
+          "id": "n-l",
+          "text": "New wall that does not move?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Air, kinked graft or spasm: go back on bypass and tell the surgeon"
+            },
+            {
+              "label": "No",
+              "outcome": "Adrenaline or dobutamine; then balloon pump or mechanical support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-prot",
+      "content": [
+        {
+          "text": "Protamine",
+          "bold": true
+        },
+        {
+          "text": " binds heparin: 1 mg for each 100 units still active. Many units give 0.6 to 0.8 mg for each 100 units of the first heparin dose; European guidance keeps the ratio "
+        },
+        {
+          "text": "under 1 to 1",
+          "bold": true
+        },
+        {
+          "text": ", as extra protamine itself causes bleeding. Give it "
+        },
+        {
+          "text": "slowly, over at least 10 minutes",
+          "bold": true
+        },
+        {
+          "text": " (the label allows no more than 50 mg in 10 minutes), and tell the surgeon and perfusionist: the pump suckers must stop."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-weanq",
+      "questionId": "q-cs-weanq"
+    },
+    {
+      "type": "table",
+      "id": "b-cs-protrx",
+      "caption": "Three reactions to protamine",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Picture",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-too-fast",
+          "cells": [
+            "Too fast",
+            "Pressure falls, vessels open",
+            "Stop, fluid, vasopressor"
+          ]
+        },
+        {
+          "id": "r-allergy",
+          "cells": [
+            "Allergy",
+            "Anaphylaxis; more after NPH insulin or earlier protamine; perhaps with fish allergy",
+            "Adrenaline"
+          ]
+        },
+        {
+          "id": "r-lung-vessels-clamp",
+          "cells": [
+            [
+              {
+                "text": "Lung vessels clamp",
+                "bold": true
+              }
+            ],
+            "Lung pressure soars, right heart fails",
+            "Stop; give heparin, go back on bypass; nitric oxide"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-protq",
+      "questionId": "q-cs-protq"
+    },
+    {
+      "type": "text",
+      "id": "b-cs-vaso",
+      "content": [
+        {
+          "text": "Vasoplegia",
+          "bold": true
+        },
+        {
+          "text": " follows 5 to 25% of bypass runs, more after ACE inhibitors: warm skin, strong heart on echo, pressure on the floor. Give noradrenaline, add "
+        },
+        {
+          "text": "vasopressin",
+          "bold": true
+        },
+        {
+          "text": " early, then "
+        },
+        {
+          "text": "methylene blue 1 to 2 mg/kg over 10 to 20 minutes",
+          "bold": true
+        },
+        {
+          "text": " if they fail. Not with SSRIs (serotonin syndrome) or G6PD deficiency."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-mech",
+      "content": [
+        {
+          "text": "When drugs are not enough.",
+          "bold": true
+        },
+        {
+          "text": " Go back on bypass early rather than late: rest lets a stunned heart recover. Look again for a cause that can be mended: a kinked graft, a leaking valve, air. Then a "
+        },
+        {
+          "text": "balloon pump",
+          "bold": true
+        },
+        {
+          "text": ", or an artery-vein ECMO circuit as a bridge for days. Rising doses of adrenaline with rising lactate are a sign to stop adding drugs and ask for the machine."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-vasoq",
+      "questionId": "q-cs-vasoq"
+    },
+    {
+      "type": "heading",
+      "id": "h-cs-after",
+      "level": 1,
+      "text": "After the operation",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-cs-bleed",
+      "content": [
+        {
+          "text": "Bleeding.",
+          "bold": true
+        },
+        {
+          "text": " Warm the patient, correct calcium, check for leftover heparin, platelet number and function, and fibrinogen. Treat by test (thromboelastography), not by routine plasma. Usual triggers to look inside again: over "
+        },
+        {
+          "text": "400 mL an hour for 2 hours, or 300 for 3 hours",
+          "bold": true
+        },
+        {
+          "text": ", or a sudden gush. Many surgeons act sooner, at 200 mL an hour that does not slow by 4 to 6 hours."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-cs-tamp",
+      "title": "The drain has gone quiet",
+      "content": [
+        {
+          "text": "Bleeding that "
+        },
+        {
+          "text": "suddenly stops",
+          "bold": true
+        },
+        {
+          "text": " with pressure falling, a fast pulse and rising venous pressure is "
+        },
+        {
+          "text": "tamponade",
+          "bold": true
+        },
+        {
+          "text": ": the drain has clotted. Echo from the chest wall can miss it. Do not wait: reopen the chest, at the bedside if needed."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-arrest",
+      "content": [
+        {
+          "text": "Arrest within days of heart surgery is different.",
+          "bold": true
+        },
+        {
+          "text": " VF: up to "
+        },
+        {
+          "text": "three shocks in a row",
+          "bold": true
+        },
+        {
+          "text": " before compressions, if they can be given within a minute. Slow or absent beat: pace at maximum output. If he is already paced, pause it to look for hidden VF. Do not give 1 mg of adrenaline, as the surge can burst the stitches: use "
+        },
+        {
+          "text": "50 to 100 micrograms",
+          "bold": true
+        },
+        {
+          "text": ". If this fails, "
+        },
+        {
+          "text": "reopen the chest within 5 minutes",
+          "bold": true
+        },
+        {
+          "text": "; this holds up to about day 10."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-kid",
+      "content": [
+        {
+          "text": "Kidney and brain.",
+          "bold": true
+        },
+        {
+          "text": " Kidney injury is common after bypass. Keep oxygen delivery up on the pump, avoid low pressure, dyes and NSAIDs, and do not give dopamine \"for the kidneys\". New weakness or no waking once sedation has gone needs a CT of the head the same day."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-fast",
+      "content": [
+        {
+          "text": "Fast track",
+          "bold": true
+        },
+        {
+          "text": ": modest opioid, warm patient, extubation within about 6 hours. Atrial fibrillation comes in about a third, mostly on day 2 or 3. Confusion and stroke follow aortic plaques, low pressure and overheating during rewarming: keep the blood going in "
+        },
+        {
+          "text": "under 37 °C",
+          "bold": true
+        },
+        {
+          "text": ", and rewarm slowly."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-tampq",
+      "questionId": "q-cs-tampq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-cs-arrestq",
+      "questionId": "q-cs-arrestq"
+    },
+    {
+      "type": "text",
+      "id": "b-cs-opcab",
+      "content": [
+        {
+          "text": "Off-pump grafting.",
+          "bold": true
+        },
+        {
+          "text": " The heart keeps beating while it is lifted and held. Pressure falls when the heart is turned up: head down, fluid, vasopressor, and tell the surgeon to let go. Keep the patient warm yourself, as there is no heat exchanger. Large trials found no better survival than with the pump, and in ROOBY the grafts did worse."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-cs-iabp",
+      "content": [
+        {
+          "text": "Balloon pump",
+          "bold": true
+        },
+        {
+          "text": ": it lies in the descending aorta, fills in "
+        },
+        {
+          "text": "diastole",
+          "bold": true
+        },
+        {
+          "text": " (coronary pressure up) and empties just before systole (load down). It is ruled out by a leaking aortic valve and by dissection."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-cs-india",
+      "content": "Be ready for off-pump grafts: in a 2025 series from a government college in Kerala 85% of coronary grafts were done off pump, at a mean age of about 58. Fresh blood products can be hard to get at night: agree on tranexamic acid, cell salvage and a point-of-care clotting test in advance rather than ordering plasma for everyone.",
+      "sources": [
+        "Coronary bypass cohort, Government Medical College, Kottayam (2025)",
+        "EACTS and EACTAIC: patient blood management in adult cardiac surgery (2024)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-cs-sum",
+      "points": [
+        {
+          "id": "p-heparin-300-to",
+          "text": "Heparin 300 to 400 units/kg, clotting time over 480 seconds."
+        },
+        {
+          "id": "p-poor-response-after",
+          "text": "Poor response after days of heparin: too little antithrombin."
+        },
+        {
+          "id": "p-warm-air-out",
+          "text": "Warm, air out, rhythm, potassium and calcium right before coming off."
+        },
+        {
+          "id": "p-right-sided-st",
+          "text": "Right-sided ST change after valve surgery: air in the right coronary."
+        },
+        {
+          "id": "p-protamine-slowly-lung",
+          "text": "Protamine slowly. Lung pressure up: back on bypass."
+        },
+        {
+          "id": "p-a-drain-that",
+          "text": "A drain that goes quiet with falling pressure is tamponade."
+        },
+        {
+          "id": "p-strong-heart-but",
+          "text": "Strong heart but no pressure: vasopressin, then methylene blue."
+        },
+        {
+          "id": "p-arrest-after-heart",
+          "text": "Arrest after heart surgery: three shocks or pace, small adrenaline, reopen within 5 minutes."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-cs-resq",
+      "stem": "On full bypass the perfusionist calls out that the reservoir level is dropping fast. The heart looks full and the venous line is jumping. What comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Open the vasopressor infusion"
+        },
+        {
+          "key": "B",
+          "text": "Slow the pump, and look for a kink, an air lock or a moved venous cannula"
+        },
+        {
+          "key": "C",
+          "text": "Give protamine and come off"
+        },
+        {
+          "key": "D",
+          "text": "Turn up the oxygen to the oxygenator"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low volume makes us think of low pressure.",
+          "C": "It would end the danger.",
+          "D": "Oxygen is always a safe reflex."
+        },
+        "whyRight": "A full heart with an empty reservoir means blocked drainage. An empty heart with an empty reservoir means lost blood or opened vessels: add volume.",
+        "memoryCues": [
+          "Reservoir falling: slow the pump, then find the block."
+        ],
+        "allOptions": {
+          "A": "Pressure does not refill the reservoir, and an empty one pumps air.",
+          "B": "Correct: blood is staying in the patient because it cannot drain.",
+          "C": "A heart that is not ready would stop, and the circuit would clot.",
+          "D": "The gas is fine; the blood is missing."
+        },
+        "references": [
+          {
+            "source": "EACTS, EACTAIC and EBCP: cardiopulmonary bypass in adults (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "bypass"
+      ],
+      "teaches": [
+        "b-cs-loop",
+        "b-cs-parts"
+      ]
+    },
+    {
+      "id": "q-cs-actq",
+      "stem": "Three minutes after heparin 400 units/kg the clotting time is 260 seconds. The same dose again brings it only to 290. The patient was on heparin for a week before surgery. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The heparin went into the tissues"
+        },
+        {
+          "key": "B",
+          "text": "Too little antithrombin: give antithrombin concentrate, or fresh frozen plasma if there is none"
+        },
+        {
+          "key": "C",
+          "text": "Heparin-induced thrombocytopenia"
+        },
+        {
+          "key": "D",
+          "text": "Protamine given by mistake"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is always worth checking.",
+          "C": "It follows heparin.",
+          "D": "It would reverse heparin."
+        },
+        "whyRight": "Never go on bypass on hope. A clotted circuit cannot be undone.",
+        "memoryCues": [
+          "Heparin needs antithrombin."
+        ],
+        "allOptions": {
+          "A": "It can happen, but two doses and a week of heparin point elsewhere.",
+          "B": "Correct: heparin works only through antithrombin, and days of heparin use it up.",
+          "C": "It causes clots and low platelets; it does not blunt the clotting time.",
+          "D": "Nothing suggests it, and the time would be near normal."
+        },
+        "references": [
+          {
+            "source": "STS, SCA and AmSECT: anticoagulation during cardiopulmonary bypass (2018)"
+          },
+          {
+            "source": "EACTS and EACTAIC: patient blood management in adult cardiac surgery (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "heparin"
+      ],
+      "teaches": [
+        "b-cs-hep"
+      ]
+    },
+    {
+      "id": "q-cs-weanq",
+      "stem": "Two minutes after bypass the front wall of the right ventricle stops moving, ST segments climb in lead II and pressure falls. The heart was opened for a valve. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Protamine reaction"
+        },
+        {
+          "key": "B",
+          "text": "Too little volume"
+        },
+        {
+          "key": "C",
+          "text": "Air in the right coronary artery"
+        },
+        {
+          "key": "D",
+          "text": "Rejection of the valve"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the classic cause of collapse.",
+          "B": "Low filling is common.",
+          "D": "Something about the valve seems at fault."
+        },
+        "whyRight": "Raise the pressure with a vasopressor or go back on bypass: high pressure pushes the bubbles through, and it clears in minutes.",
+        "memoryCues": [
+          "Valve, then ST in lead II: air."
+        ],
+        "allOptions": {
+          "A": "It has not been given yet.",
+          "B": "It does not raise ST segments.",
+          "C": "Correct: it lies highest in a patient on his back, and air floats there from an opened heart.",
+          "D": "It does not happen in minutes."
+        },
+        "references": [
+          {
+            "source": "EACTS, EACTAIC and EBCP: cardiopulmonary bypass in adults (2024)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "weaning"
+      ],
+      "teaches": [
+        "b-cs-wean",
+        "b-cs-mne"
+      ]
+    },
+    {
+      "id": "q-cs-protq",
+      "stem": "A quarter of the protamine is in. The pulmonary artery pressure jumps from 28 to 70 mmHg, the right ventricle swells and arterial pressure is 45. What is your best move?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the rest quickly to stop bleeding"
+        },
+        {
+          "key": "B",
+          "text": "Nitroglycerine"
+        },
+        {
+          "key": "C",
+          "text": "Fluid 1 L"
+        },
+        {
+          "key": "D",
+          "text": "Stop protamine, support the right heart, and ask to give heparin and go back on bypass"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Bleeding is a fear at this stage.",
+          "B": "It dilates lung vessels a little.",
+          "C": "Low pressure suggests an empty heart."
+        },
+        "whyRight": "This is why the cannulas stay in until protamine is well under way.",
+        "memoryCues": [
+          "Lung pressure up on protamine: back on the pump."
+        ],
+        "allOptions": {
+          "A": "It feeds the reaction.",
+          "B": "Systemic pressure is 45; it would stop the heart.",
+          "C": "The right heart is already overfull.",
+          "D": "Correct: it is the catastrophic lung-vessel reaction."
+        },
+        "references": [
+          {
+            "source": "Product information: protamine sulfate"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "protamine"
+      ],
+      "teaches": [
+        "b-cs-prot"
+      ]
+    },
+    {
+      "id": "q-cs-vasoq",
+      "stem": "Ten minutes off bypass the mean pressure is 45 mmHg. Echo: both ventricles squeeze well and are full, output is 7 L/min. He took ramipril until yesterday. Noradrenaline is already high. What do you add?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adrenaline"
+        },
+        {
+          "key": "B",
+          "text": "Another litre of fluid"
+        },
+        {
+          "key": "C",
+          "text": "Milrinone"
+        },
+        {
+          "key": "D",
+          "text": "Vasopressin"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is the drug for a crisis.",
+          "B": "Low pressure tempts everyone.",
+          "C": "It is a drug of heart theatres."
+        },
+        "whyRight": "Next step if it fails: methylene blue, unless he takes an SSRI or lacks G6PD.",
+        "memoryCues": [
+          "Strong heart, no pressure: squeeze the vessels."
+        ],
+        "allOptions": {
+          "A": "The heart is strong already; it adds arrhythmia and lactate.",
+          "B": "The heart is full.",
+          "C": "It opens the vessels even more.",
+          "D": "Correct: the vessels have lost their tone, and it works by a different receptor."
+        },
+        "references": [
+          {
+            "source": "EACTS, EACTAIC and EBCP: cardiopulmonary bypass in adults (2024)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "vasoplegia"
+      ],
+      "teaches": [
+        "b-cs-vaso"
+      ]
+    },
+    {
+      "id": "q-cs-tampq",
+      "stem": "Four hours after bypass grafts the drain falls from 250 mL an hour to nothing. The pulse is 125, pressure 80/65 and venous pressure up from 9 to 19. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Good news: reduce the watch"
+        },
+        {
+          "key": "B",
+          "text": "Call the surgeon to reopen the chest"
+        },
+        {
+          "key": "C",
+          "text": "Diuretic for the high venous pressure"
+        },
+        {
+          "key": "D",
+          "text": "CT of the chest"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Less bleeding is what you hoped for.",
+          "C": "It looks like overload.",
+          "D": "It would show the clot."
+        },
+        "whyRight": "Fast, narrow, full, and a quiet drain. Keep the pressure with fluid and adrenaline while the team opens.",
+        "memoryCues": [
+          "A quiet drain is a warning."
+        ],
+        "allOptions": {
+          "A": "The other numbers tell a different story.",
+          "B": "Correct: clots have blocked the drain and squeeze the heart.",
+          "C": "The heart cannot fill.",
+          "D": "He may arrest in the scanner."
+        },
+        "references": [
+          {
+            "source": "Resuscitation Council UK: special circumstances (2025)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tamponade"
+      ],
+      "teaches": [
+        "b-cs-tamp",
+        "b-cs-bleed"
+      ]
+    },
+    {
+      "id": "q-cs-arrestq",
+      "stem": "Six hours after valve surgery a ventilated man goes into VF in intensive care. The defibrillator is at the bed. What is the right order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Three shocks in a row, then compressions, and prepare to reopen the chest within 5 minutes"
+        },
+        {
+          "key": "B",
+          "text": "Compressions for 2 minutes, then one shock"
+        },
+        {
+          "key": "C",
+          "text": "Adrenaline 1 mg at once, then shock"
+        },
+        {
+          "key": "D",
+          "text": "Echo first to rule out tamponade"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the rule on every other ward.",
+          "C": "Adrenaline is the arrest drug.",
+          "D": "Tamponade is common."
+        },
+        "whyRight": "Fresh heart surgery changes three things: stacked shocks, tiny adrenaline doses and early reopening.",
+        "memoryCues": [
+          "Three shocks, small adrenaline, open by five."
+        ],
+        "allOptions": {
+          "A": "Correct: early shocks may save the stitches from compressions, and an open chest treats what drugs cannot.",
+          "B": "A shock within a minute is better here, and compressions can injure a fresh repair.",
+          "C": "The surge after the heart restarts can tear the suture lines.",
+          "D": "VF needs a shock now; the open chest will show the clot."
+        },
+        "references": [
+          {
+            "source": "Resuscitation Council UK: special circumstances (2025)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "cardiac arrest"
+      ],
+      "teaches": [
+        "b-cs-arrest"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-heparin-dose-before",
+      "front": "Heparin dose before bypass?",
+      "back": "300 to 400 units/kg.",
+      "sourceBlockId": "b-cs-hep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-clotting-time-wanted",
+      "front": "Clotting time wanted before bypass?",
+      "back": "Over 480 seconds.",
+      "sourceBlockId": "b-cs-hep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-does-cardioplegia",
+      "front": "How does cardioplegia stop the heart?",
+      "back": "High potassium, in diastole.",
+      "sourceBlockId": "b-cs-plegia",
+      "kind": "manual"
+    },
+    {
+      "id": "c-what-does-the",
+      "front": "What does the reservoir running dry cause?",
+      "back": "Air embolism to the brain.",
+      "sourceBlockId": "b-cs-loop",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-is-awareness",
+      "front": "When is awareness likely in heart surgery?",
+      "back": "Chest opening, rewarming, empty vaporiser on the pump.",
+      "sourceBlockId": "b-cs-aware",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-fast-do",
+      "front": "How fast do you give protamine?",
+      "back": "Slowly, over at least 10 minutes.",
+      "sourceBlockId": "b-cs-prot",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rescue-drug-when",
+      "front": "Rescue drug when vasopressors fail in vasoplegia?",
+      "back": "Methylene blue 1 to 2 mg/kg over 10 to 20 minutes.",
+      "sourceBlockId": "b-cs-vaso",
+      "kind": "manual"
+    },
+    {
+      "id": "c-catastrophic-protamine-reaction",
+      "front": "Catastrophic protamine reaction?",
+      "back": "Lung vessels clamp and the right heart fails.",
+      "sourceBlockId": "b-cs-protrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sign-of-a",
+      "front": "Sign of a blocked drain?",
+      "back": "Drainage stops, pressure falls, venous pressure rises.",
+      "sourceBlockId": "b-cs-tamp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-time-limit-to",
+      "front": "Time limit to reopen the chest in arrest?",
+      "back": "5 minutes.",
+      "sourceBlockId": "b-cs-arrest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-adrenaline-dose-in",
+      "front": "Adrenaline dose in arrest after heart surgery?",
+      "back": "50 to 100 micrograms, not 1 mg.",
+      "sourceBlockId": "b-cs-arrest",
+      "kind": "manual"
+    },
+    {
+      "id": "c-when-does-the",
+      "front": "When does the balloon fill?",
+      "back": "In diastole.",
+      "sourceBlockId": "b-cs-iabp",
+      "kind": "manual"
+    }
+  ]
+}
