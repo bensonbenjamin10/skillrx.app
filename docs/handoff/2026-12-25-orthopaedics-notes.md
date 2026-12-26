@@ -8,10 +8,13 @@
 - **Rule for this run:** a dose, limit or time window that nobody can confirm comes out of the note, it is not left in a side file.
 - **All 57 notes** are written, reviewed by ten separate agents, and in this repository. One more agent compared all of them with each other,
   the shared doses and the surgery and medicine notes.
-- **To load them (after the merge is deployed; a content-only merge needs a redeploy of `core`):** create the book with `upsert_book` and
-  `pagesVerified: false`; Benson presses the button on the contents import (`apley-solomon-10e.contents.json`); import the pictures in each
-  `.media.md`'s table; `load_topic_drafts` with the book's slug, 50 a time.
-- **Nothing is loaded or live.** Benson reads the notes and publishes.
+- **On staging (26 Dec 2026, 10:01 IST), on Benson's choice "Load all, chapter list by SQL":** the book (`pagesVerified: false`), all 66
+  pictures (60 imported, 6 already in the library), the 3 parts and 32 chapters, and all 57 notes as drafts. The chapters went in by SQL, not
+  through the connector card: one transaction, checked against the reviewed file, one audit row with `via` and trace id
+  `sql-contents-import-20261226`. Every picture's hash, size and source was compared with the notes that use it. Production was not touched.
+- **Pages:** every page is the placeholder 1; learners see none.
+- **Nothing is live. Next:** Benson reads the notes and publishes (`publish_topics`, up to 50 a card, so two cards). A later correction needs its
+  merge, a redeploy of `core`, then `load_topic_drafts` with the note's slug.
 
 ## Still from memory
 
