@@ -8,8 +8,11 @@ No book text or picture is in this repository. Full reports per note: project sh
 1. Done: corrections and short additions, reviewed (pull request 300).
 2. Done: real chapter titles and page numbers in `book.json`, the contents file, its hash, and each note's `source.pages` (pull request 303).
    Pages were read by script from the PDF's printed page numbers. `pagesVerified` is now true in the repository.
-3. Then on staging: deploy, Benson confirms the contents import, mark the book's pages verified, load the changed surgery notes as drafts,
-   Benson publishes. The nine surgery corrections from the earlier fact check are held for this, so each note is published once.
+3. Done on staging (26 Dec 2026, 09:55 to 10:00 IST, on Benson's yes): the 92 real chapter names and pages written by SQL with an audit row
+   (`sql-contents-import-20261226`), the book marked verified through the connector, and 87 of the 88 surgery notes loaded as drafts.
+   The 88th, `paedgen-common-surgical-problems`, was refused because an alias repeated the chapter's printed name; the alias is removed here,
+   and the note loads once a build with this change is on staging. Production was not touched.
+4. Next: Benson publishes the 88 surgery drafts, the 16 obstetrics drafts and the 3 gynaecology drafts.
 
 ## Where the note and the book differ (the note stays unless Benson says otherwise)
 | Topic | Note | Book | Suggestion |
