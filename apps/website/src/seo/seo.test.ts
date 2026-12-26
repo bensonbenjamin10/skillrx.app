@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { answerable, FAQ, faqFacts, PLANS_FAQ } from '../data/faq';
-import { firstSentence, llmsText } from './llms';
+import { llmsText } from './llms';
 import { pageMetadata, SHARE_IMAGE } from './metadata';
+import { PREVIEW } from '../data/preview.fixture';
 import { AI_CRAWLERS, robotsFor } from './robots';
 import { faqPage, organization, scriptJson, website } from './structured-data';
 
@@ -29,36 +30,30 @@ describe('structured data', () => {
     expect(json).not.toMatch(/Person|Dr\.|Rex/);
     expect(json).not.toMatch(/price/i);
   });
+  const known: Parameters<typeof answerable>[1] = { freeMinutes: 15, exams: ['NEET PG'], subjects: ['General Medicine'], checkout: false };
+  const unknown: typeof known = { freeMinutes: null, exams: [], subjects: [], checkout: false };
   it('repeats the page\'s questions and answers word for word', () => {
-    const items = answerable(FAQ, { freeMinutes: 15, exams: ['NEET PG'], subjects: ['Medicine'] });
+    const items = answerable(FAQ, known);
     const f = faqPage(items) as unknown as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
     expect(f.mainEntity.map((q) => q.name)).toEqual(items.map((q) => q.question));
     expect(f.mainEntity[0]!.acceptedAnswer.text).toBe(items[0]!.answer);
   });
-  it('leaves out a question whose answer is not settled, and the exams one when the server is down', () => {
-    const ids = (facts: Parameters<typeof answerable>[1], list = FAQ) => answerable(list, facts).map((q) => q.id);
-    expect(ids({ freeMinutes: 15, exams: ['NEET PG'], subjects: ['Medicine'] })).toEqual(['free', 'checks', 'rx', 'exams', 'renew']);
-    expect(ids({ freeMinutes: null, exams: [], subjects: [] })).toEqual(['free', 'checks', 'rx', 'renew']);
-    expect(ids({ freeMinutes: null, exams: [], subjects: [] }, PLANS_FAQ)).toEqual(['renew', 'refund', 'rx']);
+  it('leaves out a question whose answer is not known', () => {
+    const ids = (facts: typeof known, list = FAQ) => answerable(list, facts).map((q) => q.id);
+    expect(ids(known)).toEqual(['pay', 'checks', 'subjects', 'exams', 'missed', 'rx']);
+    expect(ids(unknown)).toEqual(['pay', 'checks', 'missed', 'rx']);
+    expect(ids(unknown, PLANS_FAQ)).toEqual(['renew', 'refund', 'rx']);
   });
-  it('words the exams answer from the real catalogue, in sentence case', () => {
-    const real = ['MBBS university exam', 'NEET PG', 'INI-CET', 'NEET SS', 'Exit exam', 'USMLE Step 1', 'AMC clinical'];
-    const exams = answerable(FAQ, { freeMinutes: 15, exams: real, subjects: ['Medicine'] }).find((q) => q.id === 'exams')!.answer;
-    expect(exams).toBe(
-      'Pick your exam and its date, and SkillRx lays your reading out to that day. You can pick MBBS university exam, NEET PG, INI-CET, NEET SS, exit exam, USMLE Step 1 and AMC clinical. Notes are in Medicine for now.',
-    );
+  it('says where the prices are only once a plan can be bought', () => {
+    const pay = (facts: typeof known) => answerable(FAQ, facts)[0]!.answer;
+    expect(pay(known)).toBe('A plan removes the 15-minute limit. Prices will be shown here before launch.');
+    expect(pay({ ...unknown, checkout: true })).toBe('A plan removes the daily limit. The prices are on the Plans page.');
   });
-  it('names the subject with notes only when the preview chose one that has notes', () => {
-    const preview = (specialtyId: string | null, count: number) =>
-      ({
-        options: { exams: [{ id: 'neet-pg', name: 'NEET PG' }], specialties: [{ id: 'general-medicine', name: 'General Medicine', short: 'Medicine' }] },
-        chosen: { specialtyId },
-        live: { count, line: '' },
-      }) as unknown as Parameters<typeof faqFacts>[1];
-    expect(faqFacts(15, preview('general-medicine', 5))).toEqual({ freeMinutes: 15, exams: ['NEET PG'], subjects: ['Medicine'] });
-    expect(faqFacts(15, preview('general-medicine', 0)).subjects).toEqual([]);
-    expect(faqFacts(15, preview(null, 5)).subjects).toEqual([]);
-    expect(faqFacts(null, null)).toEqual({ freeMinutes: null, exams: [], subjects: [] });
+  it('words the exams from the real catalogue, in sentence case, and the subjects from those with notes', () => {
+    const exams = ['Exit exam', 'MBBS university exam', 'NEET PG', 'USMLE Step 1'];
+    expect(answerable(FAQ, { ...known, exams }).find((q) => q.id === 'exams')!.answer).toBe('Exit exam, MBBS university exam, NEET PG and USMLE Step 1.');
+    expect(faqFacts(null, PREVIEW)).toEqual({ freeMinutes: null, exams: ['exit exam', 'NEET PG'], subjects: ['General Medicine'], checkout: false });
+    expect(faqFacts(null, null)).toEqual(unknown);
   });
   it('cannot close its script tag', () => {
     const out = scriptJson({ '@context': 'https://schema.org', '@type': 'Thing', name: '</script><script>x()</script>' });
@@ -68,19 +63,19 @@ describe('structured data', () => {
 });
 
 describe('llms.txt', () => {
-  const facts = { siteUrl: site, appUrl: 'https://app.skillrx.app/', freeMinutes: 15, liveLine: '5 Medicine notes are live now.' };
+  const facts = { siteUrl: site, appUrl: 'https://app.skillrx.app/', freeMinutes: 15, live: { count: 1240, subjects: ['General Medicine', 'General Surgery'] } };
   it('says what SkillRx is with the server\'s numbers, and lists the pages', () => {
     const t = llmsText(facts);
     expect(t.startsWith('# SkillRx\n\n> ')).toBe(true);
     expect(t).toContain('15 minutes of reading a day');
-    expect(t).toContain('- 5 Medicine notes are live now.');
-    expect(t).toContain('(https://skillrx.app/plans)');
+    expect(t).toContain('- Live now: 1240 notes, in General Medicine, General Surgery.');
+    expect(t).toContain('(https://skillrx.app/notes)');
     expect(t).toContain('(https://app.skillrx.app/sign-in)');
   });
   it('claims no number it was not given, and never writes "Rex"', () => {
-    const t = llmsText({ ...facts, freeMinutes: null, liveLine: null });
+    const t = llmsText({ ...facts, freeMinutes: null, live: null });
     expect(t).toContain('some reading every day');
-    expect(t).not.toMatch(/live now|Rex|Dr\./);
+    expect(t).not.toMatch(/live now|Rex|Dr\./i);
   });
 });
 
@@ -91,9 +86,5 @@ describe('page metadata', () => {
     expect(m.openGraph).toMatchObject({ title: 'Plans: SkillRx', url: '/plans', siteName: 'SkillRx' });
     expect(m.twitter).toMatchObject({ card: 'summary_large_image', title: 'Plans: SkillRx', description: 'd', images: [SHARE_IMAGE] });
     expect(m.openGraph).toMatchObject({ images: [SHARE_IMAGE] });
-  });
-  it('cuts the server\'s live line at the end of its first sentence only', () => {
-    expect(firstSentence('5 Medicine notes are live now. Your plan uses the full course.')).toBe('5 Medicine notes are live now.');
-    expect(firstSentence('2.5 notes a day. More.')).toBe('2.5 notes a day.');
   });
 });

@@ -44,9 +44,42 @@ export const siteColor = {
   amber: '#B45309', // the sample note's trap strip
   amberText: '#9A4508',
   amberTint: '#FFF7ED',
+  // The rebuilt site (paper and ink, the note first; drawing approved by Benson 26 Dec 2026, R1-307).
+  sand: '#F3EADB', // the page's paper: header, hero, "Inside a note", updates, cost
+  sandEdge: '#E2D8C6', // rules on it
+  sandTab: '#E2D4BA', // a note's tab that is not open
+  sandTabOver: '#EADFCA',
+  sandPress: 'rgba(15,27,45,.1)', // under a link on sand when pointed at, or the page you are on
+  sheetUnder: '#FFFDF9', // the next sheet under the hero's note
+  highlight: '#FFD84A', // the highlighter: only ever over words or a mark
+  highlightSoft: '#FFF3C4', // an outcome, the new column of a table
+  highlightEdge: '#C79A00', // a list's marks
+  highlightPick: '#FFE98F', // words being selected in a note
+  sun: '#FFE08A', // the highlighter's yellow as words on ink
+  prose: '#2B3850', // body copy on sand
+  quiet: '#59647A', // captions on sand
+  optionEdge: '#CBD2DC',
+  rowEdge: '#DFE3E9',
+  wrong: '#C8372D',
+  inkField: '#1B2A40', // a field on ink
+  inkFieldEdge: '#5A6A82',
+  inkEdge: '#34445C',
+  filmBlack: '#07090D', // behind an X-ray
+  filmCaption: '#AAB4C4',
+  chartOld: '#8A95A6',
+  captionShade: 'rgba(4,16,30,.91)', // under a film's words
+  captionClear: 'rgba(4,16,30,0)',
+  barTrack: 'rgba(255,255,255,.3)',
+  inkClear: 'rgba(255,255,255,0)',
 } as const;
 
-/** Breakpoints of the boards (phone 390, tablet upright 834, tablet sideways 1194, web 1440); `nav`: the header's links fit from here. */
+/** The "How many minutes a day" pages, painted on a canvas: a note read in time, and one left over. */
+export const sitePages = { paper: '#FBF8F3', mark: '#FFD84A', line: 'rgba(15,27,45,.26)', left: '#76859B' } as const;
+
+/** The pen pad's inks, by the names its buttons say. */
+export const sitePens = { Ink: '#0F1B2D', Red: '#C2410C', Blue: '#1D4ED8' } as const;
+
+/** Breakpoints of the boards (phone 390, tablet upright 834, tablet sideways 1194, web 1440); `tablet`: the header's links fit from here. */
 export const siteBreakpoint = { portrait: 600, nav: 720, tablet: 1024, wide: 1280 } as const;
 
 /** Shadows of the boards: a card over the page (the plan, Rx's answer) and a quiet card (a plan offer). */
@@ -56,8 +89,11 @@ export const siteShadow = {
   quiet: '0 1px 2px rgba(16,24,40,.05), 0 4px 12px -4px rgba(16,24,40,.06)',
   banner: '0 24px 48px -12px rgba(15,27,45,.28), 0 4px 12px -4px rgba(15,27,45,.12)', // the cookie banner
   panel: '0 30px 60px -20px rgba(15,27,45,.35)', // the Cookie choices panel
+  sheet: '0 -2px 50px rgba(90,65,20,.16)', // the hero's note on its desk
+  sheetUnder: '0 0 30px rgba(90,65,20,.13)',
+  device: '0 24px 60px -18px rgba(70,45,10,.45)', // the app's screens
   knob: '0 1px 3px rgba(16,24,40,.25)', // a switch's knob
 } as const;
 
-/** The widest content column (1440 board: 120 px each side) and the side gutters below it. */
-export const siteLayout = { content: 1200, gutterPhone: 20, gutterPortrait: 48, gutterTablet: 57 } as const;
+/** The widest content column and the side gutters below it. */
+export const siteLayout = { content: 1280, gutterPhone: 18, gutterPortrait: 32, gutterTablet: 40 } as const;

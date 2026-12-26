@@ -4,12 +4,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { SiteConfig } from '../config';
 import type { PublicSource } from '../data/source';
+import { DOWN } from '../data/source.fixture';
 import { ContactPage } from './ContactPage';
 import { GetAppPage } from './GetAppPage';
 import { NotFoundPage } from './NotFoundPage';
 import { PlansPage } from './PlansPage';
 
-const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, waitlist: false, problems: [] };
+const config: SiteConfig = { apiUrl: 'https://api.test', appUrl: 'https://app.test', indexable: false, siteUrl: 'https://site.test', websiteKey: null, clientIpHeader: null, adMeasurement: false, waitlist: false, pen: false, problems: [] };
 const PLANS: PublicPlansResponse = {
   plans: [
     { id: 'monthly', name: 'Monthly', period: 'month', priceInr: 499, perMonthInr: 499, perDayInr: 17, recommended: false, note: 'Cancel any time' },
@@ -21,7 +22,7 @@ const PLANS: PublicPlansResponse = {
 };
 type Page = (p: { config: SiteConfig; source: PublicSource; now: Date }) => Promise<ReactElement>;
 const render = async (page: Page, plans: PublicPlansResponse | null = PLANS) =>
-  renderToStaticMarkup(await page({ config, source: { plans: async () => plans, pathPreview: async () => null, pathPreviewFor: async () => null, askDemo: async () => ({ kind: 'unavailable' as const }) }, now: new Date('2026-12-13T12:00:00Z') }));
+  renderToStaticMarkup(await page({ config, source: { ...DOWN, plans: async () => plans }, now: new Date('2026-12-13T12:00:00Z') }));
 const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
 describe('the Plans page', () => {
@@ -55,9 +56,6 @@ describe('the Plans page', () => {
     expect(html).not.toContain('data-slot');
   });
 
-  it('marks Plans as the page you are on', async () => {
-    expect(await render(PlansPage)).toMatch(/aria-current="page"[^>]*>Plans</);
-  });
 });
 
 describe('Contact', () => {

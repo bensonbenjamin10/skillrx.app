@@ -23,12 +23,14 @@ Owns the doctor's goal, the daily reminder time, the plan, Today, and switching 
 | `GET /v1/today` | bearer | `{ today }`: null until the profile is finished (the app sends the doctor to the goal step). Shape in `packages/contracts/src/path.ts` (`Today`). |
 | `GET /v1/library` · `GET /v1/library/:subject` | bearer | `{ library }` (R1-36): the live notes of one subject's textbook, grouped by the book's parts in book order, with the doctor's state in each. Without a subject it is the subject the doctor's goal learns on (`own: true`); with one, that subject's (an unknown one is `NOT_FOUND`). Null until the profile is finished. Shape in `packages/contracts/src/library.ts` (`Library`). |
 | `GET /v1/path/plan` | bearer | `{ plan }` (R1-37): the doctor's whole plan by week, the map that Today is one day of: topics read of the path's, the pace, the day the rest finishes at the daily time, Rx's one line on it, the weeks (`past`, `here`, `ahead`) with their notes, the first mock, and the path by the book's part. Null until the profile is finished, and while the goal cannot be planned. Shape in `packages/contracts/src/path-plan.ts` (`PathPlan`). |
+| `GET /v1/path/finishes` | bearer | `{ finishes }` (R1-301): her dates for the Plans page. The saved plan laid again from today at the free minutes and at each longer daily time (15, 30, 45, 60), with the exam, the title and one sentence for each time, and the time suggested. `kind`: `enough` (free reading ends before the exam: the page says so), `short` (it does not, and she planned more than free reading gives), `slow` (it does not). A day she set longer than free reading is cut to it on the free road only. Null with a plan open, setup unfinished, nothing left to read, no free reading, or the exam come. Reads only. `domain/plan-finishes.ts`. |
 | `GET /v1/path/weeks` | bearer | `{ weeks }` (Your weeks, ADR-0018): `{ yourWeeks, settings, version, options }`, null until the profile is finished. `settings`: the set days from tomorrow on as runs, and what is first. `yourWeeks`: the same as the Path and Me show it (every word the server's), null when nothing is set. `options`: the days that can be set, the minute choices with `allowed` and the line under them, the parts and topics still unread in the path's order. Contract: `packages/contracts/src/path-weeks.ts`. |
 | `PUT /v1/path/weeks` | bearer | `{ settings, version }` → `{ yourWeeks, settings, version, previous, skipped }`. Applies the doctor's change (see "Your weeks"). `409 PLAN_CHANGED`, `409 WEEKS_STALE`, `402 NEEDS_SUBSCRIPTION`, `400 VALIDATION_FAILED`. |
 | `POST /v1/path/weeks/clear` | bearer | `{ version }` → as `PUT`. Clears the set days from tomorrow on; what is first stays, and so does a day cut to the daily time ("A cut day"). |
 | `POST /v1/path/weeks/preview` | bearer | `{ settings, step?, days?, occasion? }` → `{ preview }` (R1-92). What the plan would be with a change to "Your weeks", before the doctor applies it; writes nothing ("The preview of a change"). `400 VALIDATION_FAILED` and `409 WEEKS_STALE` as `PUT`; never `402`: a day above free reading answers 200 with `reason: needsSubscription`. Contract: `packages/contracts/src/path-weeks-preview.ts`. |
 | `POST /v1/path/weeks/say` | bearer | `{ text, draft?, turns? }` → `{ said }` (R1-100). Rx reads what the doctor typed into a proposal for "Your weeks" and answers its preview, the one thing it asks, or why it cannot; writes nothing to the plan ("What she types, read by Rx"). Always 200 for a doctor with a finished setup: a busy minute, the day's 20 and a model that does not answer are answers (`said.kind`). `400 VALIDATION_FAILED`: the body, or no finished setup. Contract: `packages/contracts/src/path-weeks-say.ts`. |
 | `GET /v1/public/path-preview` · `GET /v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes` | none | The plan a visitor shapes on the public website (R1-60): options, the choice with its defaults filled in, the plan card's sentences, the numbers behind them. `-` in a place means "not given". `Cache-Control: public, max-age=300`. A choice onboarding would refuse is `400 VALIDATION_FAILED` (`no-store`); a place that is no id is `404`. Writes nothing. Contract: `packages/contracts/src/public-site.ts`. See "The public preview". |
+| `GET /v1/public/notes` | none | Every live note by name, by subject and part, for the public website (R1-306, ADR-0047). `Cache-Control: public, max-age=300`. Contract: `packages/contracts/src/public-notes.ts`. See "The public notes list". |
 
 ## Invariants
 
@@ -773,6 +775,13 @@ Computed by the server (`domain/preview.ts`) whenever there is a date and a dail
 
 The planned pass keeps the approved Goal board's example (a first-year resident on 10 Dec 2026, exit exam May 2028:
 15 min → 1 round, 30 → 2, 45 → 3; first mock 3 Jan).
+
+## The public notes list (R1-306, `domain/public-notes.ts`, pure)
+
+Subjects in onboarding's order (one with no live note is left out), each subject's books in their order, each book's parts
+in theirs. A part two books both have is one part; `title` null holds notes in no named part. A note carries its title, its
+minutes at a resident's depth (`noteMinutes`) and its other names. No book, chapter, page or reviewer is in the answer. The
+list is read at most once a minute (`PUBLIC_NOTES_HOLD_MS`); a failed read is not held.
 
 ## The public preview (R1-60, `domain/public-preview.ts`, pure; spine steps 1 and 5: the website's plan card and, since ADR-0034, the plan a new doctor sees in the app before sign-up)
 

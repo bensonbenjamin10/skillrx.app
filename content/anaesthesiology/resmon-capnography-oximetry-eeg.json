@@ -1,0 +1,1252 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "morgan-mikhail-7e",
+    "slug": "resmon-capnography-oximetry-eeg",
+    "title": "Capnography, oximetry, brain and other monitors",
+    "chapter": 6,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 21
+      },
+      {
+        "segment": "practice",
+        "minutes": 18
+      },
+      {
+        "segment": "pg",
+        "minutes": 20
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 13
+      }
+    ],
+    "aliases": [
+      "Capnography",
+      "ETCO2",
+      "End tidal CO2",
+      "Pulse oximeter",
+      "SpO2",
+      "BIS",
+      "Bispectral index",
+      "Depth of anaesthesia",
+      "Evoked potentials",
+      "NIRS",
+      "Methaemoglobin",
+      "Capnogram"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "ASA: standards for basic anaesthetic monitoring",
+      "PUMA: unrecognised oesophageal intubation (2022)",
+      "Association of Anaesthetists: standards of monitoring (2021)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T04:05:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-rm-dropq",
+    "q-rm-methq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rm-co2",
+      "level": 1,
+      "text": "Capnography: the trace that saves lives",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-rm-phases",
+      "content": [
+        {
+          "text": "Infrared light measures carbon dioxide in each breath. Read the trace in four parts: "
+        },
+        {
+          "text": "flat zero",
+          "bold": true
+        },
+        {
+          "text": " (dead space, then inspiration), "
+        },
+        {
+          "text": "steep rise",
+          "bold": true
+        },
+        {
+          "text": " (dead space mixed with alveolar gas), "
+        },
+        {
+          "text": "plateau",
+          "bold": true
+        },
+        {
+          "text": " (alveolar gas), "
+        },
+        {
+          "text": "sharp fall",
+          "bold": true
+        },
+        {
+          "text": " (breathing in). The end of the plateau is end-tidal carbon dioxide, normally 35 to 45 mmHg. A "
+        },
+        {
+          "text": "sidestream",
+          "bold": true
+        },
+        {
+          "text": " monitor sucks gas through a thin tube: light, usable on a mask, but it lags and can block with water. A "
+        },
+        {
+          "text": "mainstream",
+          "bold": true
+        },
+        {
+          "text": " sensor sits on the tube: fast, but heavy and warm."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm-gap",
+      "content": [
+        {
+          "text": "End-tidal is lower than arterial by about "
+        },
+        {
+          "text": "2 to 5 mmHg",
+          "bold": true
+        },
+        {
+          "text": ", because some alveoli get air but no blood. The gap widens with low output, embolism, lung disease and old age. A widening gap is a finding in itself: send a blood gas."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rm-sustain",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-it-rises-as",
+          "text": [
+            {
+              "text": "It "
+            },
+            {
+              "text": "rises",
+              "bold": true
+            },
+            {
+              "text": " as the patient breathes out and "
+            },
+            {
+              "text": "falls",
+              "bold": true
+            },
+            {
+              "text": " as he breathes in"
+            }
+          ]
+        },
+        {
+          "id": "i-the-height-is",
+          "text": [
+            {
+              "text": "The height is steady or growing over at least "
+            },
+            {
+              "text": "7 breaths",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "i-the-peak-is",
+          "text": "The peak is more than 7.5 mmHg (1 kPa) above the baseline"
+        },
+        {
+          "id": "i-the-reading-fits",
+          "text": "The reading fits the patient: low in arrest is acceptable, low in a healthy patient is not"
+        },
+        {
+          "id": "i-if-any-one",
+          "text": "If any one is missing, the tube is in the oesophagus until excluded. Hearing breath sounds or seeing mist does not excuse a missing trace"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rm-shapes",
+      "caption": "Shapes to know at sight",
+      "rowHeaders": true,
+      "columns": [
+        "Trace",
+        "Means"
+      ],
+      "rows": [
+        {
+          "id": "r-flat-from-the",
+          "cells": [
+            "Flat from the start",
+            [
+              {
+                "text": "Oesophagus",
+                "bold": true
+              },
+              {
+                "text": " until proved otherwise; or a disconnection, blocked tube, no flow at all"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-slope-like-a",
+          "cells": [
+            "Slope like a shark fin",
+            "Bronchospasm, kinked tube"
+          ]
+        },
+        {
+          "id": "r-baseline-above-zero",
+          "cells": [
+            "Baseline above zero",
+            "Rebreathing: used-up absorbent, leaking valve, low flow"
+          ]
+        },
+        {
+          "id": "r-notch-in-the",
+          "cells": [
+            "Notch in the plateau",
+            "Patient breathing: relaxant wearing off"
+          ]
+        },
+        {
+          "id": "r-ripples-at-the",
+          "cells": [
+            "Ripples at the end",
+            "Heartbeat moving gas: harmless"
+          ]
+        },
+        {
+          "id": "r-slow-steady-rise",
+          "cells": [
+            "Slow steady rise",
+            [
+              {
+                "text": "Under-ventilation, absorbed gas at laparoscopy, fever; think of "
+              },
+              {
+                "text": "malignant hyperthermia",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rm-cpr",
+      "content": [
+        {
+          "text": "In cardiac arrest a trace is present, though low, if compressions and the tube are good. "
+        },
+        {
+          "text": "No trace means the tube is in the wrong place until you have excluded it.",
+          "bold": true
+        },
+        {
+          "text": " Below 10 mmHg, press better. A sudden jump suggests the heart has restarted."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-dropq",
+      "questionId": "q-rm-dropq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-flatq",
+      "questionId": "q-rm-flatq"
+    },
+    {
+      "type": "text",
+      "id": "b-rm-gases",
+      "content": [
+        {
+          "text": "The same monitor reads "
+        },
+        {
+          "text": "inspired oxygen",
+          "bold": true
+        },
+        {
+          "text": " and each volatile agent. Three alarms do most of the work: inspired oxygen low, end-tidal agent low (awareness), and apnoea. "
+        },
+        {
+          "text": "End-tidal oxygen of 90%",
+          "bold": true
+        },
+        {
+          "text": " or near it tells you preoxygenation is complete."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rm-everywhere",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-every-general-anaesthetic",
+          "text": "Every general anaesthetic, with tube or supraglottic airway"
+        },
+        {
+          "id": "i-moderate-and-deep",
+          "text": "Moderate and deep sedation"
+        },
+        {
+          "id": "i-recovery-and-transfer",
+          "text": "Recovery and transfer of anyone with a tube in place"
+        },
+        {
+          "id": "i-intensive-care-for",
+          "text": "Intensive care, for as long as the patient is ventilated"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-rm-spo2",
+      "level": 1,
+      "text": "Pulse oximetry: how it is fooled",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rm-how",
+      "content": "Two lights, red at 660 nm and infrared at 940 nm, shine through a pulsing bed. Oxygenated blood takes up more infrared; blood without oxygen takes up more red. The machine reads the ratio of the pulsing parts and looks it up in a table made from healthy volunteers. Under about 70 to 80% it is guessing."
+    },
+    {
+      "type": "table",
+      "id": "b-rm-fool",
+      "caption": "What the number hides",
+      "rowHeaders": true,
+      "columns": [
+        "Problem",
+        "Reading",
+        "Truth"
+      ],
+      "rows": [
+        {
+          "id": "r-carbon-monoxide",
+          "cells": [
+            "Carbon monoxide",
+            [
+              {
+                "text": "Normal or high",
+                "bold": true
+              }
+            ],
+            "Dangerously low"
+          ]
+        },
+        {
+          "id": "r-methaemoglobin",
+          "cells": [
+            "Methaemoglobin",
+            [
+              {
+                "text": "Drifts to about "
+              },
+              {
+                "text": "85%",
+                "bold": true
+              }
+            ],
+            "Whatever it is"
+          ]
+        },
+        {
+          "id": "r-methylene-blue-indigo",
+          "cells": [
+            "Methylene blue, indigo carmine",
+            "Falls for a few minutes",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-dark-skin",
+          "cells": [
+            "Dark skin",
+            [
+              {
+                "text": "Tends to read a point or two "
+              },
+              {
+                "text": "too high",
+                "bold": true
+              },
+              {
+                "text": ", at times more"
+              }
+            ],
+            "Lower than shown"
+          ]
+        },
+        {
+          "id": "r-cold-shock-movement",
+          "cells": [
+            "Cold, shock, movement",
+            "Lost or wrong",
+            "Unknown"
+          ]
+        },
+        {
+          "id": "r-anaemia-foetal-haemoglobin",
+          "cells": [
+            "Anaemia, foetal haemoglobin",
+            "Right",
+            "Saturation is fine; content may not be"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rm-cotrap",
+      "title": "\"Saturation is 99%, so he does not need oxygen\"",
+      "content": [
+        {
+          "text": "A man pulled from a house fire can read 99% and be dying: the oximeter with two lights counts "
+        },
+        {
+          "text": "carboxyhaemoglobin as if it were oxygenated",
+          "bold": true
+        },
+        {
+          "text": ". Give 100% oxygen at once, and ask for "
+        },
+        {
+          "text": "co-oximetry",
+          "bold": true
+        },
+        {
+          "text": " on a blood gas. The PaO2 is normal too, so it does not help."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rm-lag",
+      "content": [
+        {
+          "text": "Saturation is "
+        },
+        {
+          "text": "late",
+          "bold": true
+        },
+        {
+          "text": ". After oxygen by mask the alveoli hold a store, and the number stays high for minutes after breathing has stopped. A finger probe reacts later than an ear probe, above all when the hand is cold. It measures oxygenation, not ventilation."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rm-wave",
+      "content": [
+        {
+          "text": "Look at the wave before the number.",
+          "bold": true
+        },
+        {
+          "text": " A tall, regular wave that matches the pulse means the reading can be believed. A small or ragged wave means cold, shock, movement or nail varnish: warm the hand, change the finger, try the ear. If the pulse rate on the oximeter differs from the ECG, do not trust the saturation. A wave that swings with each ventilator breath hints at an empty circulation."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-methq",
+      "questionId": "q-rm-methq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-coq",
+      "questionId": "q-rm-coq"
+    },
+    {
+      "type": "heading",
+      "id": "h-rm-brain",
+      "level": 1,
+      "text": "The brain and nerves",
+      "minutes": 6
+    },
+    {
+      "type": "text",
+      "id": "b-rm-bis",
+      "content": [
+        {
+          "text": "Processed EEG",
+          "bold": true
+        },
+        {
+          "text": " turns the frontal EEG into a number. For the bispectral index "
+        },
+        {
+          "text": "40 to 60",
+          "bold": true
+        },
+        {
+          "text": " is the usual range for general anaesthesia. It is of most use with "
+        },
+        {
+          "text": "propofol infusion and a relaxant",
+          "bold": true
+        },
+        {
+          "text": ". The Association of Anaesthetists (2021) asks for it whenever those two are combined. With a volatile agent, an end-tidal alarm at 0.7 MAC protects as well."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rm-bisno",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ketamine-or-nitrous",
+          "text": "Ketamine or nitrous oxide is used: too high for the depth"
+        },
+        {
+          "id": "i-muscle-activity-diathermy",
+          "text": "Muscle activity, diathermy or a warm-air blower disturbs it: too high"
+        },
+        {
+          "id": "i-the-brain-is",
+          "text": "The brain is cold, short of blood or low in sugar: too low"
+        },
+        {
+          "id": "i-the-patient-is",
+          "text": "The patient is very old, or has dementia: starts lower"
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rm-burst",
+      "content": [
+        {
+          "text": "Look at the raw EEG as well. Flat stretches between bursts ("
+        },
+        {
+          "text": "burst suppression",
+          "bold": true
+        },
+        {
+          "text": ") mean the brain has more than it needs, often in the old at ordinary doses. It goes with confusion after surgery, yet guiding the dose to avoid it did "
+        },
+        {
+          "text": "not",
+          "bold": true
+        },
+        {
+          "text": " reduce delirium in two large trials (ENGAGES 2019 and ENGAGES-Canada 2024)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rm-ep",
+      "caption": "Evoked potentials in spine and brain surgery",
+      "rowHeaders": true,
+      "columns": [
+        "Signal",
+        "Tests",
+        "Anaesthetic"
+      ],
+      "rows": [
+        {
+          "id": "r-sensory-ssep",
+          "cells": [
+            "Sensory (SSEP)",
+            "Back of the cord",
+            "Under about 0.5 to 1 MAC, or propofol; relaxant allowed"
+          ]
+        },
+        {
+          "id": "r-motor-mep",
+          "cells": [
+            "Motor (MEP)",
+            "Front of the cord",
+            [
+              {
+                "text": "No relaxant",
+                "bold": true
+              },
+              {
+                "text": " after intubation; propofol and remifentanil best"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-brainstem-baep",
+          "cells": [
+            "Brainstem (BAEP)",
+            "Hearing path",
+            "Hardly changed by anaesthetics"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rm-epchg",
+      "content": [
+        {
+          "text": "When to call out",
+          "bold": true
+        },
+        {
+          "text": ": a sensory signal that loses half its height or arrives 10% later, or a motor signal that is clearly lost. Before you blame the surgeon, run through your own side: a bolus just given, volatile turned up, pressure, temperature, haemoglobin, carbon dioxide, arm or neck position. Keep the anaesthetic steady at the risky moments, so that a change means something."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-bisq",
+      "questionId": "q-rm-bisq"
+    },
+    {
+      "type": "text",
+      "id": "b-rm-nirs",
+      "content": [
+        {
+          "text": "Near-infrared spectroscopy",
+          "bold": true
+        },
+        {
+          "text": " reads oxygen in a small part of the front of the brain, mostly venous blood. The trend is what counts: a fall of more than "
+        },
+        {
+          "text": "20% from the starting value",
+          "bold": true
+        },
+        {
+          "text": " should make you check head position, pressure, carbon dioxide, oxygen and haemoglobin."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rm-mepq",
+      "questionId": "q-rm-mepq"
+    },
+    {
+      "type": "heading",
+      "id": "h-rm-rest",
+      "level": 1,
+      "text": "Temperature, muscle and urine",
+      "minutes": 3
+    },
+    {
+      "type": "text",
+      "id": "b-rm-temp",
+      "content": [
+        {
+          "text": "Measure "
+        },
+        {
+          "text": "core",
+          "bold": true
+        },
+        {
+          "text": " temperature before induction and every 30 minutes until the end: lower oesophagus, nasopharynx or bladder. Skin does not count. The muscle relaxant monitor goes on the "
+        },
+        {
+          "text": "ulnar nerve with the thumb free",
+          "bold": true
+        },
+        {
+          "text": "; use a monitor that gives a number, and aim for a ratio of at least 0.9 before the tube comes out. The face recovers earlier than the thumb and misleads. For true core readings the oesophageal probe sits in the "
+        },
+        {
+          "text": "lower third",
+          "bold": true
+        },
+        {
+          "text": ", behind the heart; higher up the airway gas cools it. Urine of 0.5 mL/kg/h is a crude guide under anaesthesia: low output alone is not a reason to pour in fluid."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rm-alarm",
+      "title": "Saturation is dropping: where do you look?",
+      "nodes": [
+        {
+          "id": "n-a",
+          "text": "Give 100% oxygen. Is there a carbon dioxide trace?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Tube out, blocked or disconnected, or no circulation. Look at the tube, feel the pulse"
+            },
+            {
+              "label": "Yes",
+              "to": "n-b"
+            }
+          ]
+        },
+        {
+          "id": "n-b",
+          "text": "Is inspired oxygen what you set?",
+          "branches": [
+            {
+              "label": "No",
+              "outcome": "Supply or circuit fault: self-inflating bag and cylinder"
+            },
+            {
+              "label": "Yes",
+              "to": "n-c"
+            }
+          ]
+        },
+        {
+          "id": "n-c",
+          "text": "Airway pressure high?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Tube too deep, spasm, plug, pneumothorax"
+            },
+            {
+              "label": "No",
+              "outcome": "Collapsed lung, embolism, low output, or a poor signal: check the wave and take a blood gas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rm-india",
+      "content": [
+        {
+          "text": "The Indian Society of Anaesthesiologists (2007) makes "
+        },
+        {
+          "text": "pulse oximetry",
+          "bold": true
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "expired carbon dioxide",
+          "bold": true
+        },
+        {
+          "text": " monitoring mandatory, and strongly recommends that the wave is displayed. Its members have been slower to take up capnography than oximetry. If your theatre has an oximeter and no capnograph, ask for the "
+        },
+        {
+          "text": "capnograph",
+          "bold": true
+        },
+        {
+          "text": " next: it finds an oesophageal tube within a few breaths, while the oximeter needs minutes. An oximeter may read a little high in darker skin, so take a blood gas when a reading of 92 to 94% does not fit the patient."
+        }
+      ],
+      "sources": [
+        "Indian Society of Anaesthesiologists: monitoring standards (2007)",
+        "PUMA (2022)"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-rm-sum",
+      "points": [
+        {
+          "id": "p-no-sustained-carbon",
+          "text": "No sustained carbon dioxide trace: the tube is in the wrong place until proved otherwise."
+        },
+        {
+          "id": "p-sudden-fall-loss",
+          "text": "Sudden fall: loss of blood flow to the lung. Slow rise: more production or less ventilation."
+        },
+        {
+          "id": "p-oximetry-is-late",
+          "text": "Oximetry is late, and blind to carbon monoxide."
+        },
+        {
+          "id": "p-stuck-at-85",
+          "text": "Stuck at 85% with chocolate blood: methaemoglobin."
+        },
+        {
+          "id": "p-bispectral-index-40",
+          "text": "Bispectral index 40 to 60, most useful with propofol and a relaxant."
+        },
+        {
+          "id": "p-motor-potentials-no",
+          "text": "Motor potentials: no relaxant, little volatile."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rm-dropq",
+      "stem": "In a sitting craniotomy end-tidal carbon dioxide drops from 36 to 18 mmHg within a minute. The ventilator, tube and airway pressure are unchanged. Blood pressure is falling. What is the best explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Over-ventilation"
+        },
+        {
+          "key": "B",
+          "text": "Air embolism"
+        },
+        {
+          "key": "C",
+          "text": "Bronchospasm"
+        },
+        {
+          "key": "D",
+          "text": "The absorbent is used up"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It lowers carbon dioxide.",
+          "C": "It changes the trace.",
+          "D": "It is a common fault."
+        },
+        "whyRight": "Flood the field with saline, lower the head, 100% oxygen, stop nitrous oxide, aspirate from the central line if there is one, support the pressure.",
+        "memoryCues": [
+          "Sudden drop in carbon dioxide: flow has failed."
+        ],
+        "allOptions": {
+          "A": "Settings are unchanged, and it would not fall so fast or drop the pressure.",
+          "B": "Correct: lung segments are ventilated without blood flow, so less carbon dioxide reaches the lung.",
+          "C": "It gives a sloping plateau and high airway pressure.",
+          "D": "It raises carbon dioxide."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: Quick Reference Handbook (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "capnography"
+      ],
+      "teaches": [
+        "b-rm-shapes",
+        "b-rm-gap"
+      ]
+    },
+    {
+      "id": "q-rm-flatq",
+      "stem": "After a difficult intubation you hear air entry on both sides and the tube is misted. The capnograph shows three small humps, each lower than the last, then a flat line. Saturation is 99%. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go on, since the saturation is 99%"
+        },
+        {
+          "key": "B",
+          "text": "Change the capnograph's water trap and wait"
+        },
+        {
+          "key": "C",
+          "text": "Take the tube out and ventilate by mask"
+        },
+        {
+          "key": "D",
+          "text": "Order a chest film"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is a comforting number.",
+          "B": "Blocked sampling lines do happen.",
+          "D": "It shows where the tube lies."
+        },
+        "whyRight": "Breath sounds and mist mislead in the oesophagus. If you have a real reason to leave the tube, look at once with a videolaryngoscope, and do not delay.",
+        "memoryCues": [
+          "No sustained trace: tube out."
+        ],
+        "allOptions": {
+          "A": "After oxygen by mask it stays high for minutes with no ventilation at all.",
+          "B": "Fading humps are gas washing out of the stomach; waiting costs the time you have.",
+          "C": "Correct: carbon dioxide that fades within a few breaths comes from the stomach.",
+          "D": "It is slow, and a tube in the oesophagus can look well placed."
+        },
+        "references": [
+          {
+            "source": "PUMA: unrecognised oesophageal intubation (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "capnography"
+      ],
+      "teaches": [
+        "b-rm-sustain"
+      ]
+    },
+    {
+      "id": "q-rm-methq",
+      "stem": "After a throat spray with a lot of benzocaine a woman turns grey-blue. The oximeter reads 85% and does not move with 100% oxygen. The blood looks like chocolate and PaO2 is 380 mmHg. What is the treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intubate for pneumonia"
+        },
+        {
+          "key": "B",
+          "text": "Hydroxocobalamin"
+        },
+        {
+          "key": "C",
+          "text": "Hyperbaric oxygen first"
+        },
+        {
+          "key": "D",
+          "text": "Methylene blue 1 to 2 mg/kg IV over 5 to 10 minutes"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The saturation is low.",
+          "B": "It treats a blood poison.",
+          "C": "It is used for carbon monoxide."
+        },
+        "whyRight": [
+          {
+            "text": "Send co-oximetry to prove it. In G6PD deficiency use ascorbic acid or exchange transfusion. Methylene blue can also set off "
+          },
+          {
+            "text": "serotonin syndrome",
+            "bold": true
+          },
+          {
+            "text": " in a patient on an antidepressant."
+          }
+        ],
+        "memoryCues": [
+          "Stuck at 85%, chocolate blood."
+        ],
+        "allOptions": {
+          "A": "The lungs work well: PaO2 is 380.",
+          "B": "It is for cyanide.",
+          "C": "This is not carbon monoxide: that blood is bright and reads normal.",
+          "D": "Correct: it turns methaemoglobin back to haemoglobin, if there is no G6PD deficiency."
+        },
+        "references": [
+          {
+            "source": "Methylene blue product information"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "methaemoglobin"
+      ],
+      "teaches": [
+        "b-rm-fool",
+        "b-rm-how"
+      ]
+    },
+    {
+      "id": "q-rm-coq",
+      "stem": "A woman found beside a coal brazier in a closed room is drowsy with a headache. Oximeter 98% on air, blood pressure 118/70. Which result will settle the diagnosis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Co-oximetry of a blood sample"
+        },
+        {
+          "key": "B",
+          "text": "PaO2 on a blood gas"
+        },
+        {
+          "key": "C",
+          "text": "A second oximeter on the ear"
+        },
+        {
+          "key": "D",
+          "text": "Saturation printed on a simple blood gas report"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the usual test for oxygen trouble.",
+          "C": "It rules out a poor signal.",
+          "D": "It looks like a measurement."
+        },
+        "whyRight": "Do not wait for the result: start 100% oxygen now. It cuts the half-life from about 5 hours on air to about 1 to 1.5 hours.",
+        "memoryCues": [
+          "Smoke or coal, normal number: co-oximetry."
+        ],
+        "allOptions": {
+          "A": "Correct: it uses many wavelengths and measures carboxyhaemoglobin itself.",
+          "B": "It measures dissolved oxygen, which stays normal.",
+          "C": "It has the same two lights and makes the same mistake.",
+          "D": "Many machines calculate it from PaO2, so it comes out normal too."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: standards of monitoring (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "carbon-monoxide"
+      ],
+      "teaches": [
+        "b-rm-cotrap"
+      ]
+    },
+    {
+      "id": "q-rm-bisq",
+      "stem": "A patient on a steady propofol infusion has an index of 45. You give ketamine 0.5 mg/kg. Five minutes later the index is 64; pulse, pressure and pupils have not changed. What is the best reading?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She is waking: give a large bolus of propofol"
+        },
+        {
+          "key": "B",
+          "text": "Ketamine raises the index although she is no lighter"
+        },
+        {
+          "key": "C",
+          "text": "The sensor has failed and should come off"
+        },
+        {
+          "key": "D",
+          "text": "She must be paralysed more deeply"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "64 is above the range.",
+          "C": "An odd number suggests a bad sensor.",
+          "D": "A relaxant does lower the number by removing muscle noise."
+        },
+        "whyRight": "Check first that the infusion and the vein are working. If they are, judge by the dose given, the raw EEG and the patient for the next half hour.",
+        "memoryCues": [
+          "Ketamine: number up, patient asleep."
+        ],
+        "allOptions": {
+          "A": "The rise came from the drug; a bolus may drop her pressure for nothing.",
+          "B": "Correct: it excites the EEG, so the number and the depth part company.",
+          "C": "The cause is known, and the raw trace and signal quality are still useful.",
+          "D": "It hides the signs of waking and treats nothing."
+        },
+        "references": [
+          {
+            "source": "Association of Anaesthetists: standards of monitoring (2021)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "depth"
+      ],
+      "teaches": [
+        "b-rm-bis",
+        "b-rm-bisno"
+      ]
+    },
+    {
+      "id": "q-rm-mepq",
+      "stem": "During scoliosis correction the motor signals vanish in both legs. Sensory signals are unchanged. A colleague has just turned on 1.2 MAC of sevoflurane. Pressure is 85/45. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ignore it, since sensory signals are normal"
+        },
+        {
+          "key": "B",
+          "text": "Give a relaxant to stop movement during the check"
+        },
+        {
+          "key": "C",
+          "text": "Tell the surgeon, turn the sevoflurane off, raise the mean pressure and check temperature and haemoglobin"
+        },
+        {
+          "key": "D",
+          "text": "Wake the patient at once"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "They look at the same cord.",
+          "B": "It seems orderly.",
+          "D": "A wake-up test is the classic check."
+        },
+        "whyRight": "Change in both legs just after a drug change suggests the drug, but the cord gets the benefit of the doubt.",
+        "memoryCues": [
+          "Front of cord, motor signal: pressure up, volatile off."
+        ],
+        "allOptions": {
+          "A": "They test the back of the cord; the front can be dying.",
+          "B": "It removes the motor signal altogether.",
+          "C": "Correct: drug and low pressure are quick to correct while the surgeon releases the traction.",
+          "D": "It comes later if the signals do not return."
+        },
+        "references": [
+          {
+            "source": "American Society of Neurophysiological Monitoring: motor evoked potentials (2013)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "spine"
+      ],
+      "teaches": [
+        "b-rm-ep"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-normal-end-tidal",
+      "front": "Normal end-tidal carbon dioxide?",
+      "back": "35 to 45 mmHg.",
+      "sourceBlockId": "b-rm-phases",
+      "kind": "manual"
+    },
+    {
+      "id": "c-normal-gap-from",
+      "front": "Normal gap from arterial to end-tidal?",
+      "back": "About 2 to 5 mmHg.",
+      "sourceBlockId": "b-rm-gap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-shark-fin-trace",
+      "front": "Shark-fin trace?",
+      "back": "Bronchospasm or a kinked tube.",
+      "sourceBlockId": "b-rm-shapes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-many-breaths",
+      "front": "How many breaths make a carbon dioxide trace \"sustained\"?",
+      "back": "At least 7, steady or growing, over 7.5 mmHg above baseline.",
+      "sourceBlockId": "b-rm-sustain",
+      "kind": "manual"
+    },
+    {
+      "id": "c-no-trace-at",
+      "front": "No trace at all during CPR?",
+      "back": "The tube is in the wrong place until excluded.",
+      "sourceBlockId": "b-rm-cpr",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oximeter-reading-in",
+      "front": "Oximeter reading in carbon monoxide poisoning?",
+      "back": "Normal or high.",
+      "sourceBlockId": "b-rm-fool",
+      "kind": "manual"
+    },
+    {
+      "id": "c-oximeter-reading-in-2",
+      "front": "Oximeter reading in methaemoglobinaemia?",
+      "back": "About 85%.",
+      "sourceBlockId": "b-rm-fool",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-test-finds",
+      "front": "Which test finds carbon monoxide?",
+      "back": "Co-oximetry.",
+      "sourceBlockId": "b-rm-cotrap",
+      "kind": "manual"
+    },
+    {
+      "id": "c-why-is-saturation",
+      "front": "Why is saturation a late sign?",
+      "back": "The lungs hold a store of oxygen, and the probe lags.",
+      "sourceBlockId": "b-rm-lag",
+      "kind": "manual"
+    },
+    {
+      "id": "c-usual-bispectral-index",
+      "front": "Usual bispectral index during anaesthesia?",
+      "back": "40 to 60.",
+      "sourceBlockId": "b-rm-bis",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-hypnotic-raises",
+      "front": "Which hypnotic raises the index falsely?",
+      "back": "Ketamine.",
+      "sourceBlockId": "b-rm-bisno",
+      "kind": "manual"
+    },
+    {
+      "id": "c-which-evoked-potential",
+      "front": "Which evoked potential forbids relaxants?",
+      "back": "Motor.",
+      "sourceBlockId": "b-rm-ep",
+      "kind": "manual"
+    },
+    {
+      "id": "c-how-often-do",
+      "front": "How often do you measure core temperature?",
+      "back": "Before induction and every 30 minutes.",
+      "sourceBlockId": "b-rm-temp",
+      "kind": "manual"
+    }
+  ]
+}

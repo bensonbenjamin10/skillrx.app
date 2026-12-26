@@ -12,8 +12,9 @@ import type { Articles, Over, NewDraft, Outcome, SignOff } from './articles';
 type Row = typeof articles.$inferSelect;
 type Tx = Parameters<Parameters<DbHandle['db']['transaction']>[0]>[0];
 
-const correctionsOf = (r: Row): Correction[] => (r.corrections as Array<Omit<Correction, 'at'> & { at: string }>).map((c) => ({ ...c, at: new Date(c.at) }));
-const liveOf = (r: Row): LiveVersion | null =>
+const correctionsOf = (r: Pick<Row, 'corrections'>): Correction[] => (r.corrections as Array<Omit<Correction, 'at'> & { at: string }>).map((c) => ({ ...c, at: new Date(c.at) }));
+type LiveRow = Pick<Row, 'live' | 'liveHash' | 'liveVersion' | 'publishedAt' | 'checkedAt' | 'checkedBy' | 'corrections'>;
+const liveOf = (r: LiveRow): LiveVersion | null =>
   r.live ? { document: r.live as UpdateDocument, hash: r.liveHash!, version: r.liveVersion, publishedAt: r.publishedAt!, checkedAt: r.checkedAt!, checkedBy: r.checkedBy!, corrections: correctionsOf(r) } : null;
 const toUpdate = (r: Row): StoredUpdate => ({
   id: r.id,
@@ -39,6 +40,12 @@ export class DrizzleArticles implements Articles {
       .where(and(readable, savedIds.length ? or(inWindow, inArray(articles.id, [...savedIds])) : inWindow))
       .orderBy(desc(articles.publishedAt), desc(articles.id))
       .limit(max);
+    return rows.map((r) => ({ id: r.id, live: liveOf(r)! }));
+  }
+
+  async latest(max: number): Promise<ReadableUpdate[]> {
+    const { id, live, liveHash, liveVersion, publishedAt, checkedAt, checkedBy, corrections } = articles;
+    const rows = await this.handle.db.select({ id, live, liveHash, liveVersion, publishedAt, checkedAt, checkedBy, corrections }).from(articles).where(readable).orderBy(desc(articles.publishedAt), desc(articles.id)).limit(max);
     return rows.map((r) => ({ id: r.id, live: liveOf(r)! }));
   }
 

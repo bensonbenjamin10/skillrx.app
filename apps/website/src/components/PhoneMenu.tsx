@@ -14,7 +14,7 @@ interface Props {
 }
 
 /**
- * The phone menu (board PhoneMenu, approved by Benson 13 Dec 2026, 22:41 IST): under the header's nav width a menu
+ * The phone menu (board PhoneMenu, approved by Benson 13 Dec 2026, 22:41 IST): below a tablet on its side a menu
  * button opens the site's pages as a full panel, with Sign in at its foot. The panel follows the button in the page, so
  * Tab walks into it; Esc or the button closes it and focus returns to the button. The page behind is inert and does not scroll; a link to
  * a section of the same page closes the menu and moves focus to that section.
@@ -26,7 +26,7 @@ export function PhoneMenu({ links, signIn, foot }: Props) {
 
   useEffect(() => {
     if (!open) return;
-    const wide = window.matchMedia(`(min-width: ${siteBreakpoint.nav}px)`);
+    const wide = window.matchMedia(`(min-width: ${siteBreakpoint.tablet}px)`);
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       setOpen(false);

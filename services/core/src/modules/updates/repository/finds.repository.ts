@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { EngineDay } from '@skillrx/contracts';
 import type { DbHandle } from '@skillrx/db';
 import { articles, engineDays, finds } from '@skillrx/db/schema/updates';
-import { and, desc, eq, gte, inArray, lt, ne, notExists, or, sql } from 'drizzle-orm';
+import { and, desc, eq, gte, lt, ne, notExists, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { DB } from '../../../platform/database.module';
 import type { FoundItem, StoredFind } from '../domain/model';
@@ -11,6 +11,8 @@ import type { Finds } from './finds';
 
 /** How often one document is chosen before it is left: an original that never opens, a model that never finishes. */
 const TRIES_MAX = 3;
+/** Still `chosen`: the run writing it was cut off, by a deploy and not by the document, so it gets more goes. */
+const CUT_OFF_MAX = 8;
 
 type Row = typeof finds.$inferSelect;
 const toFind = (r: Row): StoredFind => ({
@@ -49,7 +51,7 @@ export class DrizzleFinds implements Finds {
     const rows = await this.handle.db
       .select()
       .from(finds)
-      .where(and(eq(finds.specialtyId, specialtyId), or(eq(finds.state, 'new'), and(inArray(finds.state, ['chosen', 'failed']), lt(finds.tries, TRIES_MAX))), gte(finds.publishedOn, since), notExists(taken), notExists(drafted)))
+      .where(and(eq(finds.specialtyId, specialtyId), or(eq(finds.state, 'new'), and(eq(finds.state, 'failed'), lt(finds.tries, TRIES_MAX)), and(eq(finds.state, 'chosen'), lt(finds.tries, CUT_OFF_MAX))), gte(finds.publishedOn, since), notExists(taken), notExists(drafted)))
       .orderBy(desc(finds.publishedOn), desc(finds.foundAt))
       .limit(max);
     return rows.map(toFind);

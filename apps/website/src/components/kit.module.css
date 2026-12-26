@@ -1,0 +1,48 @@
+/* The rebuilt site's shared pieces (R1-307): headings, the three buttons, a section's head, a row of choices. */
+.h1, .h2, .h3 { font-family: var(--font-head), sans-serif; letter-spacing: -.022em; line-height: 1.06; color: inherit; text-wrap: balance; }
+.h1 { font-weight: 700; font-size: clamp(39px, 5.4vw, 76px); }
+.h2 { font-weight: 700; font-size: clamp(33px, 4.2vw, 58px); }
+.h3 { font-weight: 600; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; }
+.small { font-size: 14px; line-height: 1.5; color: var(--quiet); }
+.band { padding-block: clamp(64px, 8vw, 120px); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 60px; align-items: end; margin-bottom: clamp(30px, 4vw, 56px); }
+.head p { font-size: 18px; line-height: 1.5; color: var(--prose); text-wrap: pretty; }
+@media (min-width: 1024px) { .head { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .head p { font-size: 19px; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 9px 20px; border-radius: 12px;
+  border: 2px solid var(--teal); background: var(--teal); color: var(--surface); font-size: 16px; line-height: 1.25; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease;
+}
+.btn:hover { background: var(--teal-text); border-color: var(--teal-text); color: var(--surface); }
+.btn:disabled { opacity: .4; cursor: default; }
+.line { composes: btn; background: transparent; color: var(--ink); border-color: var(--ink); }
+.line:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.pale { composes: btn; background: var(--surface); color: var(--ink); border-color: var(--surface); }
+.pale:hover { background: var(--sand-tab-over); border-color: var(--sand-tab-over); color: var(--ink); }
+.big { min-height: 58px; padding-inline: 28px; font-size: 18px; border-radius: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* A question's options, in the hero's note and in an update's quick check. */
+.options { display: grid; gap: 8px; margin-top: 14px; }
+.optionsTwo { composes: options; }
+@media (min-width: 600px) { .optionsTwo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.option, .right, .wrong {
+  display: flex; gap: 14px; align-items: center; text-align: left; min-height: 52px; padding: 10px 16px; border-radius: 13px;
+  border: 1.5px solid var(--option-edge); background: var(--surface); color: var(--ink); font-size: 16px; line-height: 1.35; font-weight: 500;
+  cursor: pointer;
+}
+.option:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-tint); }
+.option:disabled { cursor: default; color: var(--quiet); border-color: var(--row-edge); }
+.right { border-color: var(--teal); background: var(--teal-tint); font-weight: 600; cursor: default; }
+.wrong { border-color: var(--wrong); cursor: default; }
+.key { flex: none; width: 1em; font-family: var(--font-head), sans-serif; font-weight: 600; color: var(--quiet); }
+.tag { flex: none; margin-left: auto; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.right .tag { color: var(--teal-text); }
+.wrong .tag { color: var(--wrong); }
+
+/* The round pause button on a film. */
+.pause {
+  position: absolute; right: 16px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--surface);
+  color: var(--ink); display: grid; place-items: center; cursor: pointer;
+}

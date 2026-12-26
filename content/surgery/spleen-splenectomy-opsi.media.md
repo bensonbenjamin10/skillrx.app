@@ -30,6 +30,8 @@
 
 - Fact check 25 Dec 2026: confirmed vancomycin with a fluoroquinolone in anaphylaxis: moxifloxacin; the page states it for cephalosporin allergy, not for penicillin anaphylaxis by name (https://emergencycarebc.ca/clinical_resource/clinical-summary/fever-in-patients-with-impaired-spleen-function/), platelet target 50 before splenectomy (Japan ITP guide PMC7223085; NICE NG24 1.7.4 https://www.nice.org.uk/guidance/ng24/chapter/Platelet-transfusion), vaccinate 6 months after rituximab (Indian expert opinion PMC13709873; PMC8911119); corrected phenoxymethylpenicillin 500 mg: "250 mg twice a day (some policies 500 mg)" -> "250 mg twice a day (500 mg once a day if twice a day is hard to keep to)" (NHS Tayside https://www.nhstaysideadtc.scot.nhs.uk/Antibiotic%20site/pdf%20docs/Splenectomy%20guidance%20final.pdf; 500 mg a day also in PMC4407880).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 70, pp 1219-1231): confirmed accessory spleens 10 to 30%, aspirin above a count of 1,000, platelets held until the vessels are controlled, vaccines 2 weeks before or before discharge; corrected spleen size at which it is felt (double -> two to three times); added open technique, sickle cell, myelofibrosis, childhood ITP, malarial rupture, tuberculosis; book differs on Hib and pneumococcal boosters, length of penicillin in children, spherocytosis (splenectomy for all), abscess, waiting time in ITP (kept the note's guidelines). Book gives no penicillin or amoxicillin dose, no figure for platelets of 50, and nothing on serogroup B vaccine in India.
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

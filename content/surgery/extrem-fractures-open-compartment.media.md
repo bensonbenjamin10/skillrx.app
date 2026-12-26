@@ -34,7 +34,9 @@ Review, 25 Dec 2026 (second agent):
 - UNCHECKED: petechiae in under half, union times, femoral blood loss up to 1.5 litres, exchange to a nail within 2 weeks (standard teaching).
 
 - Fact check 25 Dec 2026: confirmed femoral shaft blood loss up to 1.5 litres (Merck Manual, femoral shaft fractures); exchange from fixator to nail within 2 weeks (PMC12116692, PMC6723720).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 32, pp 416-445): confirmed Gustilo and Seddon types, delta pressure 30 mmHg, antibiotic early, scaphoid film at 10 to 14 days, union about 12 weeks for a humeral or femoral shaft, pink pulseless hand; corrected none; added limb out to length before the shunt, vessel injury in 3 in 10 knee dislocations, perilunate, lateral condyle, slipped epiphysis, heel and Lisfranc rows; book differs on antibiotic stop, non-union time, casualty irrigation and raising the limb. Petechiae under half, femoral blood loss and exchange nailing within 2 weeks are not in the chapter. Review: vessel injury in knee dislocation now 1 in 5 to 3 in 10, to agree with the knee note.
 
 ## Pictures to import
 
 None.
+- Orthopaedics cross-check 26 Dec 2026: ischaemic time and 1 hour target from BOAST arterial injuries (June 2026); nerve tests at 3 to 4 weeks, then 12 weeks (AO Foundation, 2023).

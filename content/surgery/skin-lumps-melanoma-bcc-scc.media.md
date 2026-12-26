@@ -41,6 +41,8 @@ UNCHECKED: blue dye anaphylaxis, amputation level for nail melanoma, PHACE work-
 
 - Fact check 25 Dec 2026: confirmed blue dye anaphylaxis (PMC13611372, PMC10264870); nail melanoma amputation at the first unaffected joint, with no survival gain from a more proximal level (PMC8497149, PMC12597040, PMC10047828).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 45, pp 639-663): confirmed ulcer edges, neurofibromatosis signs, cyst treatment, AJCC 8 melanoma T stages, Merkel cell carcinoma as an aggressive tumour of the old treated by excision and radiotherapy; corrected nothing; added pyoderma gangrenosum, seborrhoeic keratosis, glomus tumour, recurrence after incomplete BCC excision, keratoacanthoma, nail matrix biopsy; book differs on SCC margin (4 mm under 2 cm, 1 cm above), BCC margin (2 to 15 mm), melanoma over 1 mm (2 cm), Merkel margin (25 to 30 mm) and completion node dissection (still advised), all older than the guidelines the note follows. Still open: PHACE work-up (not in the book).
+
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |

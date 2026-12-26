@@ -31,6 +31,7 @@ Review, 25 Dec 2026 (separate agent):
 8. UNCHECKED: empyema stage times; suction after 48 hours; thymoma follow-up of 10 years.
 
 - Fact check 25 Dec 2026: confirmed suction after 48 hours (NHS Scotland chest drain guide; BTS 2023 sees no proof of benefit); corrected empyema stage times to about 5 to 14 days and from about 2 to 4 weeks (PMC12755960, PMC12468689, Medscape 298485; sources vary).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 60, pp 974-996): confirmed 19 segments and the predicted value sum, shuttle 400 m, triangle of safety, blunt entry above the rib, no routine suction, no clamping of a bubbling drain, three empyema stages (no day ranges given), indications for pneumothorax surgery, fistula nursed operated side down, surgery for localised TB and bronchiectasis; corrected nothing; added 30-day rule after infarction, posterolateral thoracotomy, no suction on a post-pneumonectomy drain, recurrence of pneumothorax, VATS talc for malignant effusion, sequestration; book differs on VO2 max (15), predicted FEV1 (40%), size limit for smaller resections, N2 disease, timing of surgical referral. Still open: thymoma follow-up of 10 years (not in the book).
 
 ## Pictures to import
 

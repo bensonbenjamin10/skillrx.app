@@ -1,0 +1,22 @@
+.find { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 17px; }
+.field { width: 100%; min-height: 64px; border: 2.5px solid var(--ink); border-radius: 14px; padding: 0 20px; background: var(--surface); color: var(--ink); font: inherit; font-size: 20px; font-weight: 500; appearance: none; }
+.field::placeholder { color: var(--quiet); }
+.subjects { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter-phone) * -1); padding: 4px var(--gutter-phone); }
+@media (min-width: 600px) { .subjects { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+.subjects button { flex: none; min-height: 46px; padding: 0 15px; border: 2px solid var(--ink); border-radius: 12px; background: none; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; }
+.subjects button:hover { background: var(--sand-press); }
+.subjects [aria-pressed='true'], .subjects [aria-pressed='true']:hover { background: var(--ink); color: var(--surface); }
+.count { margin-top: 14px; font-size: 17px; line-height: 1.5; font-weight: 500; }
+.list { padding-block: 44px clamp(24px, 4vw, 60px); min-height: 60vh; }
+.part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 56px; padding: 28px 0; border-top: 2px solid var(--ink); }
+@media (min-width: 1024px) { .part { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } }
+.part h2 { align-self: start; font-family: var(--font-head), sans-serif; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+@media (min-width: 1024px) { .part h2 { position: sticky; top: 100px; } }
+.part small { display: block; margin-top: 6px; font-family: var(--font-ui), sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--quiet); }
+.part li { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid var(--row-edge); font-family: var(--font-note), serif; font-size: 18px; line-height: 1.4; }
+.part li:first-child { border-top: 0; padding-top: 0; }
+.part li[hidden] { display: none; }
+.part li span { flex: none; font-family: var(--font-ui), sans-serif; font-size: 14px; line-height: 1.8; color: var(--quiet); }
+.part mark { background: var(--highlight); color: inherit; }
+.all { margin-top: 12px; }
+.none { font-family: var(--font-head), sans-serif; font-size: 24px; line-height: 1.4; font-weight: 600; }

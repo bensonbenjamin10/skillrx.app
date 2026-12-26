@@ -23,11 +23,10 @@ export async function GetAppPage({ config, source, now, signedIn = false }: { co
   return (
     <SiteShell links={links} signedIn={signedIn} adMeasurement={config.adMeasurement} page="app" freeMinutes={freeMinutes} year={now.getFullYear()}>
       <PageHead
-        kicker="Get the app"
         title={<><BrandName /> on your phone, tablet and computer.</>}
         sub="It runs in your browser today. Nothing to download."
       />
-      <PageSection tone="paper" flush>
+      <PageSection tone="paper">
         <div className={styles.column}>
           <ol className={styles.steps}>
             {STEPS.map((s, i) => (

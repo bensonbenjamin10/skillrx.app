@@ -31,6 +31,8 @@ From memory, please check:
 - Picture caption corrected: the report read the bright material as acute clot, not active bleeding (PMC12715974). sha256 and CC BY confirmed. 750 x 243, but both arrows, the mass and the bright patches are readable; keep. Small on a phone unless enlarged.
 - UNCHECKED: ureter distance and side of blood supply, fetal CT dose, and stents helping recognition only (all agree with standard teaching).
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 87, pp 1575-1594; ureter also ch 82, pp 1478-1479): confirmed torsion, salpingectomy, cyst limit of 50 mm, markers under 40, ureter at the pelvic brim, danger points, repair by level; corrected nothing; added stable ectopic, weekly hCG after tube-sparing surgery, inferior epigastric artery and side ports, cyst after the menopause, painful fibroid, bowel endometriosis, late finding of ureteric injury; book differs on nothing. Not in these chapters: ureter 1.5 to 2 cm from the cervix, side of its blood supply, fetal CT dose, stents helping recognition only.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

@@ -39,9 +39,11 @@ This section gives the current state of every item marked "open at that review" 
 - UNCHECKED: aortic grades; 14 Fr drain; arterial share of pelvic bleeding; damage control triggers; stab wound pathway; small pneumothorax seen only on CT; bladder tear repair; AAST pancreas 2024 (builder's reading).
 
 - Fact check 25 Dec 2026: confirmed damage control triggers pH under 7.2, temperature under 35 °C and over 10 units of red cells (PMC5877893); stab wound pathway, fascia intact means safe to discharge, repeated examination to 24 hours (PMC4727469); 14 Fr pigtail against 28 to 32 Fr tube, similar failure (PMC11029362). Could not confirm the base deficit figure of 8 to 10, or what ATLS 11 says on aortic targets (book not open; other published targets are systolic 100 to 120 mmHg, surgicalcriticalcare.net 2021, so the note stands).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 29, pp 371-387): confirmed drain site, 1500 mL, resuscitative thoracotomy limits of 15 and 10 minutes, about 85% of pelvic bleeding venous, distal pancreatectomy for a duct injury on the left, bladder repair by site, damage control at pH below 7.2 and over 10 units; corrected nothing; added oesophageal injury, retroperitoneal zones, hepatic artery against portal vein, Tile groups, 300 mL cystogram, one antibiotic dose, lactate above 5; book differs on hourly drain loss (over 3 to 4 hours), damage control temperature (34 °C), aortic systolic (below 120 mmHg), needle pericardiocentesis (no role), tamponade volume (50 mL) and vaccine timing (2 to 3 weeks). Still open: base deficit 8 to 10, aortic grades, small pneumothorax on CT, ATLS 11 on the aorta (none in the chapter). Review: tamponade volume changed from 100 to 200 mL to as little as 50 mL (book p 374; PMC13178344).
 
 ## Pictures to import
 
 | Library id | S3 file | Title | Credit | sha256 |
 |---|---|---|---|---|
 | trauma-spleen-grade4-pseudoaneurysm-ct | https://pmc-oa-opendata.s3.amazonaws.com/PMC11305605.1/cureus-0016-00000064094-i01.jpg | AAST grade IV splenic injury with pseudoaneurysms on contrast CT (Figure 1) | CT: Cureus 2024;16(7):e64094, CC BY 4.0, via PMC | 964016ef1fa050bbf025cd3180dc49b65b1609da4b9983365876047e5318c272 |
+- Orthopaedics cross-check 26 Dec 2026: binder off ideally within 24 hours and film after it (BOAST pelvic, 2018); one gentle catheter attempt (BOAST urological trauma, 2016).

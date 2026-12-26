@@ -37,6 +37,8 @@ Reviewed by a second agent on 25 Dec 2026 (EAU 2026 pages fetched again and read
 - UNCHECKED: Wilms cure rate, changed from "over 90%" to "about 90%" as the safer wording.
 - Picture: downloaded, sha256 and CC BY match, no identifiers.
 
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 82, pp 1469-1470 and 1478-1485; Bosniak also ch 81, pp 1458-1461): confirmed Wilms survival about 90%, partial nephrectomy under 4 cm and in selected 4 to 7 cm tumours, adrenal spared, thrombus surgery, nephroureterectomy with bladder cuff, conservative care of most renal injuries; corrected the chapter title in references; added right varicocele and leg swelling with caval thrombus, renal injury in children and without haematuria, pelviureteric avulsion as a reason to explore, more causes of upper tract cancer, juxtaglomerular tumour; book differs on the 4 cm rule for angiomyolipoma, the size limit for low-risk upper tract cancer (1 cm), the enhancement threshold, biopsy of Bosniak III, adrenal invasion in staging and the older renal injury grades. AAST 2025 grades still not seen.
+
 ## Pictures to import
 
 | Library id | S3 file URL | Title | Credit | sha256 |

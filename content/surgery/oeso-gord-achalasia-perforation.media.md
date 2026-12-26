@@ -31,6 +31,7 @@ Independent review, 25 Dec 2026 (nothing the builder marked UNCHECKED remains ex
 - UNCHECKED: manometry before every wrap is taught as standard practice; SAGES found too little evidence for a graded recommendation (PMC13633291).
 
 Picture: downloaded from the S3 URL, sha256 and "CC BY" licence confirmed, looked at; alt text and caption match, no name, maker or hospital in the margins.
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 66, pp 1106-1132, 1134, 1146-1147): confirmed 15, 25 and 40 cm, acid exposure over 6%, Los Angeles grades, manometry and pH study before antireflux surgery (was UNCHECKED), hernia types, Seattle protocol, Barrett's risk, Chicago types, myotomy 6 cm and 2 to 3 cm, dilatation perforation 1.9%, no full wrap after myotomy, Boerhaave site, Zargar grades; no factual correction needed; added normal endoscopy in achalasia, risk by grade of dysplasia, emergency risk of a silent hernia, sharp objects point trailing, Zargar 4, other diverticula, pill and infective oesophagitis; book differs on Barrett's intervals (3 to 5 and 2 to 3 years), oesophagitis after POEM (up to 57% at 3 months), first choice of conduit after corrosives (stomach, then colon). Review: conduit after a corrosive stricture changed to stomach if unhurt, colon if scarred (book p 1130; PMC7223057).
 
 ## Pictures to import
 

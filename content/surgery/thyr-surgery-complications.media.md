@@ -42,3 +42,5 @@ These lines replace the UNCHECKED lines above where they differ. A PMCID is the 
 - UNCHECKED: permanent nerve palsy about 1 in 100; non-recurrent nerve frequency.
 
 - Fact check 25 Dec 2026: confirmed PTH above 10 pg/mL at 12 to 24 hours virtually excludes long-term hypoparathyroidism (PMC13834011); the note does not use it as a discharge rule. Oral elemental calcium of 1 to 3 g a day: no source seen gives this exact range; the Merck Manual gives 1 to 2 g and studies 1 to 8.4 g (PMC13830340), so it stands.
+
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 55, pp 850-866): confirmed permanent nerve palsy under 1%, no drain, loose strap closure, thyroxine from day 1, ansa cervicalis repair; corrected nothing; added lymph drainage, nerve and artery relation, cricoid limit at the upper pole, short latency of a non-recurrent nerve, Dunhill procedure, British audit figures; book differs on haematoma rate (1 in 50) and first aid (skin sutures only), non-recurrent nerve (about 2%), hypothyroidism after lobectomy (1 in 3), timing of low calcium (days 2 to 5) (note kept). Oral calcium 1 to 3 g a day: the chapter gives no dose, still open.

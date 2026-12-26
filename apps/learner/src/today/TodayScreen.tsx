@@ -162,7 +162,7 @@ export function TodayScreen() {
   const pages = !!(today.session ?? today.next);
   const resume = listening && !folded ? <ListeningCard line={listening} onResume={() => listenOn(listening.slug)} onDismiss={() => (putListeningAway(listening.key), putAway((n) => n + 1))} /> : null;
   const strip = view.offline ? OFFLINE_TODAY : stale ? STALE_PLAN : null;
-  const meterLine = <TodayMeterLine meter={meter.meter} reload={meter.reload} />;
+  const meterLine = <TodayMeterLine meter={meter.meter} reload={refreshAll} />;
   // What is new in her subject stands under the day's reading, never before it (board Main, 25 Dec).
   const row = updates.feed ? <UpdatesRow feed={updates.feed} layoutClass={lc} bleed={lc === 'phone' ? layout.gutter : 0} /> : null;
   const gap = lc === 'phone' ? styles.stackPhone : styles.stack;

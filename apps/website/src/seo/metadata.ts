@@ -23,12 +23,12 @@ export const SHARE_IMAGE = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: 'SkillRx: your residency reading, laid out to your exam date. Rx reads it with you.',
+  alt: 'SkillRx. Finish the whole textbook before your exam.',
 } as const;
 
 export const HOME_META = {
-  title: 'SkillRx: your residency reading, laid out to your exam date',
+  title: 'SkillRx: finish the whole textbook before your exam',
   description:
-    'SkillRx lays the standard textbook of your specialty across the days you have left, one short note a night. Rx reads it with you.',
+    'SkillRx turns your specialty’s textbook into short notes, spreads them over the days you have left, and asks you a question right where each point is made. Free every day.',
   path: '/',
 } as const;

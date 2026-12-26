@@ -1,0 +1,1431 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "slug": "wristinj-scaphoid-carpus",
+    "title": "Scaphoid fracture, perilunate dislocation and other carpal injuries",
+    "book": "apley-solomon-10e",
+    "chapter": 26,
+    "order": 2,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 24
+      },
+      {
+        "segment": "practice",
+        "minutes": 16
+      },
+      {
+        "segment": "pg",
+        "minutes": 22
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 15
+      }
+    ],
+    "aliases": [
+      "Scaphoid fracture",
+      "Anatomical snuffbox pain",
+      "Scaphoid non-union",
+      "Humpback deformity",
+      "Herbert screw",
+      "Perilunate dislocation",
+      "Lunate dislocation",
+      "Spilled teacup sign",
+      "Mayfield stages",
+      "Hook of hamate fracture",
+      "Triquetral chip fracture",
+      "DRUJ dislocation"
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "NICE NG38: Fractures (non-complex)",
+      "BSSH: Standards for acute scaphoid fractures",
+      "SWIFFT (Lancet 2020)",
+      "Interdisciplinary consensus on imaging of scaphoid fractures (2026)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:51:57+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-sc-film",
+    "q-sc-teacup"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-sc-find",
+      "level": 1,
+      "text": "The scaphoid: do not miss it",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sc-blood",
+      "content": [
+        {
+          "text": "The scaphoid bridges the two rows of the carpus, so it breaks when the wrist is bent far back. About 80% of it is covered with cartilage. Blood enters along the back near the "
+        },
+        {
+          "text": "far end",
+          "bold": true
+        },
+        {
+          "text": " and runs backwards. A break through the waist or the proximal pole can therefore cut off the near part. About 70% of breaks are at the waist, 20% in the proximal third and 10% in the distal third. The nearer the break to the radius, the slower it heals."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-signs",
+      "content": [
+        {
+          "text": "The typical patient is a man between 15 and 40 who fell on the hand and calls it a sprain. Test three things: press the "
+        },
+        {
+          "text": "snuffbox",
+          "bold": true
+        },
+        {
+          "text": " with the wrist tilted to the little finger, press the "
+        },
+        {
+          "text": "tubercle",
+          "bold": true
+        },
+        {
+          "text": " at the front, and "
+        },
+        {
+          "text": "push along the thumb",
+          "bold": true
+        },
+        {
+          "text": ". Each is sensitive but not specific. All three together, or pain when he pinches and turns the hand down, make a fracture much more likely. Swelling may be slight."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sc-views",
+      "rowHeaders": true,
+      "columns": [
+        "Image",
+        "What it adds"
+      ],
+      "rows": [
+        {
+          "id": "r-pa",
+          "cells": [
+            "Front view, true side view",
+            "Carpal arcs; lunate and capitate in line"
+          ]
+        },
+        {
+          "id": "r-ud",
+          "cells": [
+            "Front view with the wrist tilted to the ulna",
+            "Stretches the scaphoid to full length: the best single view"
+          ]
+        },
+        {
+          "id": "r-obl",
+          "cells": [
+            "Two oblique views",
+            "Tubercle and proximal pole"
+          ]
+        },
+        {
+          "id": "r-mri",
+          "cells": [
+            "MRI",
+            "Finds the hidden break; also ligaments and bone death"
+          ]
+        },
+        {
+          "id": "r-ct",
+          "cells": [
+            "CT along the scaphoid",
+            "Displacement, humpback, union. The film cannot settle any of these"
+          ]
+        }
+      ],
+      "caption": "Ask for a scaphoid series. A wrist series is not enough."
+    },
+    {
+      "type": "algorithm",
+      "id": "b-sc-alg",
+      "title": "Fall on the hand, tender scaphoid",
+      "nodes": [
+        {
+          "id": "n-film",
+          "text": "Scaphoid series. Is there a fracture?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "CT if there is any doubt about displacement. Then treat by site."
+            },
+            {
+              "label": "No",
+              "to": "n-mri"
+            }
+          ]
+        },
+        {
+          "id": "n-mri",
+          "text": "Can you get an MRI (or CT) within days?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-res"
+            },
+            {
+              "label": "No",
+              "outcome": "Splint the wrist. Examine and film again at 10 to 14 days. Still tender with a normal film: MRI or CT then."
+            }
+          ]
+        },
+        {
+          "id": "n-res",
+          "text": "What does it show?",
+          "branches": [
+            {
+              "label": "Scaphoid fracture",
+              "outcome": "Treat by site and displacement."
+            },
+            {
+              "label": "Another injury",
+              "outcome": "Treat it: distal radius, triquetrum and capitate are common finds."
+            },
+            {
+              "label": "Nothing",
+              "outcome": "Free the wrist and let him work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sc-normal",
+      "title": "Where people go wrong: a normal film and a crepe bandage",
+      "content": "The first films miss a fair share of scaphoid breaks. NICE advises thinking of MRI as the first test after examination, because it saves weeks of needless plaster as well as missed breaks. The 2026 imaging consensus says that repeating plain films alone is no longer enough. If you have only films, treat the tender wrist as broken until you have looked again, and write down the date he must return."
+    },
+    {
+      "type": "question",
+      "id": "b-q-sc-film",
+      "questionId": "q-sc-film"
+    },
+    {
+      "type": "heading",
+      "id": "h-sc-treat",
+      "level": 1,
+      "text": "Treating the fresh break",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-sc-herb",
+      "rowHeaders": true,
+      "columns": [
+        "Herbert type",
+        "Fracture",
+        "Usual care"
+      ],
+      "rows": [
+        {
+          "id": "r-a1",
+          "cells": [
+            "A1",
+            "Tubercle",
+            "Splint or cast 4 to 6 weeks, as pain needs (BSSH)"
+          ]
+        },
+        {
+          "id": "r-a2",
+          "cells": [
+            "A2",
+            "Crack through the waist, one side only",
+            "Cast; heals well"
+          ]
+        },
+        {
+          "id": "r-b1",
+          "cells": [
+            "B1",
+            "Oblique, distal third",
+            "Screw if displaced"
+          ]
+        },
+        {
+          "id": "r-b2",
+          "cells": [
+            "B2",
+            "Complete waist break",
+            "Cast if 2 mm or less apart; screw if more, ideally within 2 weeks"
+          ]
+        },
+        {
+          "id": "r-b3",
+          "cells": [
+            "B3",
+            "Proximal pole",
+            "Screw early"
+          ]
+        },
+        {
+          "id": "r-b4",
+          "cells": [
+            "B4",
+            "With a perilunate dislocation",
+            "Reduce, fix and repair at once"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "C",
+            "Delayed union",
+            "CT, then screw, often with graft"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "D",
+            "Non-union: fibrous (D1) or a false joint (D2)",
+            "Graft and screw"
+          ]
+        }
+      ],
+      "caption": "Herbert and Fisher. A is stable, B is unstable. B2 to B4 are the ones that change your day."
+    },
+    {
+      "type": "text",
+      "id": "b-sc-unst",
+      "content": [
+        {
+          "text": "When is it unstable?",
+          "bold": true
+        },
+        {
+          "text": " The usual list: a step or gap over 1 mm, an intrascaphoid angle over 35 degrees on the side view ("
+        },
+        {
+          "text": "humpback",
+          "bold": true
+        },
+        {
+          "text": "), the lunate tipped back, crushing, or a break at the proximal pole. The step matters: in SWIFFT, non-union was more than twice as common when the gap was over 1 mm. That trial still included breaks up to 2 mm and found a cast a fair start. So between 1 and 2 mm, tell the patient both facts and watch closely with CT."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-swifft",
+      "content": [
+        {
+          "text": "SWIFFT (2020)",
+          "bold": true
+        },
+        {
+          "text": ", 439 adults with a waist break 2 mm or less apart: at 1 year function was the same after a screw or a cast. Serious surgical complications came in 14% of the screw group and 1% of the cast group. The plan is "
+        },
+        {
+          "text": "cast first, prove union, and fix at once if it fails",
+          "bold": true
+        },
+        {
+          "text": ". Screws bring some people back to work or sport earlier, and that is a reason to offer one, not a rule."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sc-cast",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-below",
+          "text": "Below the elbow, wrist near neutral or slightly extended. An above-elbow cast is not needed as routine."
+        },
+        {
+          "id": "i-thumb",
+          "text": [
+            {
+              "text": "The thumb can stay free",
+              "bold": true
+            },
+            {
+              "text": " in a waist break with little or no displacement. In a trial, CT bridging at 10 weeks was better without the thumb included (85% against 70%)."
+            }
+          ]
+        },
+        {
+          "id": "i-time",
+          "text": "Look for union at 6 to 8 weeks. Not joined but improving: hold on and look again at 12."
+        },
+        {
+          "id": "i-union",
+          "text": [
+            {
+              "text": "Judge by "
+            },
+            {
+              "text": "CT",
+              "bold": true
+            },
+            {
+              "text": ": bone across more than half of the break. A film that looks healed may not be."
+            }
+          ]
+        },
+        {
+          "id": "i-smoke",
+          "text": "No smoking. It is one of the few risks he controls."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sc-waist",
+      "questionId": "q-sc-waist"
+    },
+    {
+      "type": "list",
+      "id": "b-sc-screw",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-perc",
+          "text": [
+            {
+              "text": "Small cut or through the skin:",
+              "bold": true
+            },
+            {
+              "text": " only for a break that is not displaced."
+            }
+          ]
+        },
+        {
+          "id": "i-volar",
+          "text": [
+            {
+              "text": "From the front:",
+              "bold": true
+            },
+            {
+              "text": " for waist breaks and any humpback. Between flexor carpi radialis and the radial artery. Tie the artery's palmar branch, and repair the radius-scaphoid-capitate ligament you cut."
+            }
+          ]
+        },
+        {
+          "id": "i-dorsal",
+          "text": [
+            {
+              "text": "From the back:",
+              "bold": true
+            },
+            {
+              "text": " for the proximal pole. Beside the dorsal tubercle. Protect extensor pollicis longus and the vessels that enter on the dorsal ridge."
+            }
+          ]
+        },
+        {
+          "id": "i-wire",
+          "text": [
+            {
+              "text": "Guide wire down the "
+            },
+            {
+              "text": "centre",
+              "bold": true
+            },
+            {
+              "text": " of the bone in both views, headless compression screw, both ends buried."
+            }
+          ]
+        },
+        {
+          "id": "i-len",
+          "text": "Choose a screw a few millimetres shorter than measured. A proud end destroys the joint."
+        },
+        {
+          "id": "i-aft",
+          "text": "Splint until comfortable, no heavy load until CT shows union."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-prox",
+      "content": [
+        {
+          "text": "Proximal pole.",
+          "bold": true
+        },
+        {
+          "text": " Treated in a cast, 34 to 45% fail to unite in reported series. Fix it early from the back, even when it is not displaced, and warn of slow healing."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-kid",
+      "content": [
+        {
+          "text": "In a child",
+          "bold": true
+        },
+        {
+          "text": " the scaphoid is still partly cartilage, so breaks are rare and classically sit at the distal pole. Nearly all heal in a cast. After about 12 the pattern becomes that of an adult, with waist breaks and non-union."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sc-prox",
+      "questionId": "q-sc-prox"
+    },
+    {
+      "type": "heading",
+      "id": "h-sc-non",
+      "level": 1,
+      "text": "When it does not join",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-sc-course",
+      "content": [
+        {
+          "text": "Non-union means no bone across the gap on CT after a proper spell in a cast, or no progress over about 3 months. It may be painless for years. The distal half flexes and the proximal half follows the lunate backwards, so the bone folds: a "
+        },
+        {
+          "text": "humpback",
+          "bold": true
+        },
+        {
+          "text": ", with the lunate tipped back (DISI). Then the joint wears in a set order, starting at the radial styloid: scaphoid non-union advanced collapse ("
+        },
+        {
+          "text": "SNAC",
+          "bold": true
+        },
+        {
+          "text": "). Offer to repair a painless non-union in a young patient while the cartilage is good."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sc-nonrx",
+      "rowHeaders": true,
+      "columns": [
+        "What you find",
+        "Operation"
+      ],
+      "rows": [
+        {
+          "id": "r-stable",
+          "cells": [
+            "Waist, good shape, no gap",
+            "Screw, with cancellous graft; open or by arthroscope"
+          ]
+        },
+        {
+          "id": "r-hump",
+          "cells": [
+            "Waist, humpback or lunate tipped back",
+            "From the front: wedge of iliac crest to restore length, then a screw (Fisk-Fernandez)"
+          ]
+        },
+        {
+          "id": "r-dead",
+          "cells": [
+            "Proximal pole, no bleeding points at surgery",
+            "Graft and screw from the back; many use a graft with its own vessels"
+          ]
+        },
+        {
+          "id": "r-small",
+          "cells": [
+            "Proximal fragment broken up",
+            "Rib or hamate graft in expert hands, or salvage"
+          ]
+        },
+        {
+          "id": "r-snac",
+          "cells": [
+            "Arthritis",
+            "Too late to unite it. Remove the scaphoid and fuse four corners, or remove the proximal row if the capitate head is sound"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-graft",
+      "content": [
+        {
+          "text": "Does the graft need its own vessels?",
+          "bold": true
+        },
+        {
+          "text": " A 2023 pooled analysis of trials found no clear difference: non-union in 15% with a pedicled graft and 17.8% without. So an ordinary graft with firm fixation is a sound first choice for a waist non-union. Contrast MRI is the best scan for the blood supply, but bleeding from the bone at surgery is the final test."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-sc-india",
+      "content": "Late arrival is a large part of Indian practice: the sprain was massaged or wrapped, and the film comes months later. The news is good if the joint is not worn. In an Indian series of 82 waist non-unions, an iliac wedge with fixation (modified Fisk-Fernandez) united 95%, at a mean of 14 weeks. Tell a manual worker about the graft site, the months of light duty, and what happens if he does nothing.",
+      "sources": [
+        "Modified Fisk-Fernandez technique in scaphoid non-union (J Clin Orthop Trauma, 2026)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sc-hump",
+      "questionId": "q-sc-hump"
+    },
+    {
+      "type": "heading",
+      "id": "h-sc-peri",
+      "level": 1,
+      "text": "Perilunate and lunate dislocation",
+      "minutes": 5
+    },
+    {
+      "type": "text",
+      "id": "b-sc-may",
+      "content": [
+        {
+          "text": "A heavy fall or a motorcycle crash bends the wrist back, tilts it to the ulna and twists the hand. The ligaments round the lunate tear in order, starting at the scaphoid. This is "
+        },
+        {
+          "text": "Mayfield's",
+          "bold": true
+        },
+        {
+          "text": " sequence. If bone breaks on the way the names say so: trans-scaphoid, trans-styloid, trans-triquetral. A tear through ligament only runs the "
+        },
+        {
+          "text": "lesser arc",
+          "bold": true
+        },
+        {
+          "text": "; one through bone runs the "
+        },
+        {
+          "text": "greater arc",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-sc-stage",
+      "rowHeaders": true,
+      "columns": [
+        "Mayfield stage",
+        "What tears",
+        "What you see"
+      ],
+      "rows": [
+        {
+          "id": "r-m1",
+          "cells": [
+            "I",
+            "Scaphoid from lunate",
+            "Scapholunate gap"
+          ]
+        },
+        {
+          "id": "r-m2",
+          "cells": [
+            "II",
+            "Lunate from capitate, through a weak spot in the front capsule",
+            "Capitate behind the lunate"
+          ]
+        },
+        {
+          "id": "r-m3",
+          "cells": [
+            "III",
+            "Lunate from triquetrum",
+            [
+              {
+                "text": "Perilunate dislocation:",
+                "bold": true
+              },
+              {
+                "text": " lunate still sits on the radius, the rest of the hand lies behind"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-m4",
+          "cells": [
+            "IV",
+            "The dorsal ligament holding the lunate",
+            [
+              {
+                "text": "Lunate dislocation:",
+                "bold": true
+              },
+              {
+                "text": " lunate thrown forwards into the carpal tunnel, capitate back on the radius"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "id": "b-sc-lat",
+      "kind": "scan",
+      "asset": {
+        "sha256": "6a42376f991389f344432bd015c62d119eeb3a24fbf7fa35383dee4aeefa2935",
+        "width": 750,
+        "height": 421
+      },
+      "alt": "Front and side X-rays of a wrist, each with a red arrow at the lunate. On the front view the carpal arcs are broken and the lunate overlaps its neighbours. On the side view the crescent-shaped lunate lies in front of the end of the radius, tipped over, and the rest of the carpus sits behind it.",
+      "caption": "Pure ligament injury, no fracture. The films are shown with the fingers pointing down. A, front view: the smooth arcs are lost and the lunate overlaps its neighbours. B, side view: the lunate (arrow) has been pushed out to the palm and tipped like a spilled cup, and the capitate no longer sits in it.",
+      "source": {
+        "origin": "open-licence",
+        "title": "Wrist radiographs: perilunate injury with palmar displacement of the lunate (Figure 4)",
+        "from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13426297/",
+        "licence": "cc-by-4.0",
+        "credit": "X-ray: Cureus 2026;18(7):e113705, CC BY 4.0, via PMC",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "type": "pearl",
+      "id": "b-sc-line",
+      "content": [
+        {
+          "text": "The side view decides.",
+          "bold": true
+        },
+        {
+          "text": " Radius, lunate, capitate and third metacarpal should line up like a cup in a saucer. Cup in place and the hand behind it: perilunate. Cup tipped out in front: lunate dislocation. On the front view the lunate turns from a square into a triangle, the "
+        },
+        {
+          "text": "piece of pie",
+          "bold": true
+        },
+        {
+          "text": ". About 1 in 4 of these injuries is missed on the first visit."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-sc-emer",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-nerve",
+          "text": [
+            {
+              "text": "Median nerve first.",
+              "bold": true
+            },
+            {
+              "text": " Up to nearly half have acute carpal tunnel signs. Record feeling and thumb power."
+            }
+          ]
+        },
+        {
+          "id": "i-red",
+          "text": [
+            {
+              "text": "Reduce it now",
+              "bold": true
+            },
+            {
+              "text": ", not on the next list. Full sedation or a block; hang the hand in finger traps until the muscles tire."
+            }
+          ]
+        },
+        {
+          "id": "i-tav",
+          "text": "Extend the wrist and hold the lunate from the front with your thumb. Then flex the wrist, so that the capitate rides over the back lip of the lunate and drops in."
+        },
+        {
+          "id": "i-chk",
+          "text": "Film, test the nerve again, splint, CT."
+        },
+        {
+          "id": "i-fail",
+          "text": "Will not reduce, or the nerve is no better: open it the same day and release the carpal tunnel."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sc-teacup",
+      "questionId": "q-sc-teacup"
+    },
+    {
+      "type": "text",
+      "id": "b-sc-op",
+      "content": [
+        {
+          "text": "All of them need surgery",
+          "bold": true
+        },
+        {
+          "text": ", even after a perfect closed reduction, because a cast cannot hold torn ligaments. Aim for within about a week. From the back, fix the scaphoid if it is broken, repair the scapholunate ligament and pin the bones. Add a cut at the front to free the median nerve and sew the tear in the capsule. The pins stay for 8 to 12 weeks. Warn of stiffness, weak grip, and arthritis on film even after good work. An injury found after some months may need the proximal row removed."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-sc-poly",
+      "title": "Where people go wrong: the swollen wrist in a polytrauma patient",
+      "content": "He is ventilated, the hand is fat, and the front view looks roughly normal. Nobody takes the side view. Weeks later he has a numb hand and a lunate in his carpal tunnel. Trace the three arcs on every wrist film and insist on a true side view. If both rows of carpal bones cannot be told apart, something is out of place."
+    },
+    {
+      "type": "heading",
+      "id": "h-sc-rest",
+      "level": 1,
+      "text": "The other bones and the lower radio-ulnar joint",
+      "minutes": 4
+    },
+    {
+      "type": "table",
+      "id": "b-sc-others",
+      "rowHeaders": true,
+      "columns": [
+        "Injury",
+        "Clue",
+        "Care"
+      ],
+      "rows": [
+        {
+          "id": "r-triq",
+          "cells": [
+            "Triquetrum, dorsal chip",
+            "Second commonest carpal break; tender at the back on the ulnar side; flake on the side view",
+            "Splint or cast 3 to 6 weeks. Sore for months, then good"
+          ]
+        },
+        {
+          "id": "r-hook",
+          "cells": [
+            "Hook of hamate",
+            "Golf, cricket or racket player; deep pain at the heel of the hand; CT, or a carpal tunnel view",
+            "Cast if fresh and not displaced; excise the hook if it stays painful"
+          ]
+        },
+        {
+          "id": "r-ham",
+          "cells": [
+            "Body of hamate, with the fourth and fifth metacarpals out at the back",
+            "A punch; best seen on an oblique view and CT",
+            "Reduce, pin or fix"
+          ]
+        },
+        {
+          "id": "r-cap",
+          "cells": [
+            "Capitate",
+            "May come with a scaphoid break, and the head can turn right round",
+            "Cast 6 to 8 weeks if not displaced; otherwise fix"
+          ]
+        },
+        {
+          "id": "r-lun",
+          "cells": [
+            "Lunate",
+            "Rare; think of Kienböck disease first",
+            "Cast if stable; fix if displaced"
+          ]
+        },
+        {
+          "id": "r-trap",
+          "cells": [
+            "Trapezium",
+            "Pain on pinch; often with a thumb base break",
+            "Cast, or fix if the joint is stepped"
+          ]
+        },
+        {
+          "id": "r-pis",
+          "cells": [
+            "Pisiform",
+            "A direct blow at the heel of the hand",
+            "Splint; excise if pain stays"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-hookrisk",
+      "content": "An untreated hook break is not harmless. It rubs the ulnar nerve in its canal, irritates the ulnar artery, and can saw through the deep flexor of the little finger. At surgery the deep branch of the ulnar nerve curls round the base of the hook, so find it first.",
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-sl",
+      "content": [
+        {
+          "text": "Scapholunate tear.",
+          "bold": true
+        },
+        {
+          "text": " The film sign is a gap over 3 mm, and a clenched-fist view shows it when the plain film does not. A complete fresh tear does best repaired within about 6 weeks. A tear with a wrist fracture is easy to forget once the radius has been plated."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-sc-druj",
+      "content": [
+        {
+          "text": "Lower radio-ulnar dislocation.",
+          "bold": true
+        },
+        {
+          "text": " The forearm locks and will not turn. A forced palm-down twist throws the ulnar head "
+        },
+        {
+          "text": "backwards",
+          "bold": true
+        },
+        {
+          "text": ": the common type. Turn the forearm palm-up to reduce it, and hold it so in an above-elbow cast for 4 to 6 weeks. The rare "
+        },
+        {
+          "text": "forward",
+          "bold": true
+        },
+        {
+          "text": " type leaves a hollow at the back; reduce it palm-down. A true side view or a CT of both wrists proves it. Pin the bones or repair the fibrocartilage if it will not stay. Always film the whole forearm and elbow: a Galeazzi fracture, or a radial head break with a torn membrane (Essex-Lopresti), hides here."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-sc-hook",
+      "questionId": "q-sc-hook"
+    },
+    {
+      "type": "summary",
+      "id": "b-sc-summary",
+      "points": [
+        {
+          "id": "p-blood",
+          "text": "Blood enters the far end of the scaphoid. The nearer the radius, the worse the healing."
+        },
+        {
+          "id": "p-film",
+          "text": "Tender snuffbox with a normal film: MRI, or splint and look again at 10 to 14 days."
+        },
+        {
+          "id": "p-cast",
+          "text": "Waist break 2 mm or less apart: cast below the elbow, thumb free, CT for union, fix if it fails."
+        },
+        {
+          "id": "p-prox",
+          "text": "Proximal pole or displaced: screw early."
+        },
+        {
+          "id": "p-hump",
+          "text": "Humpback: open from the front, wedge graft and screw. Arthritis: salvage."
+        },
+        {
+          "id": "p-line",
+          "text": "Side view: cup in the saucer. Hand behind it: perilunate. Cup spilled in front: lunate."
+        },
+        {
+          "id": "p-nerve",
+          "text": "Reduce the same day, free the median nerve, then repair and pin."
+        },
+        {
+          "id": "p-druj",
+          "text": "Ulna out at the back: palm-up to reduce and hold."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sc-film",
+      "stem": "A 24-year-old kabaddi player fell on his palm yesterday. Snuffbox, tubercle and thumb push all hurt. A four-view scaphoid series is normal. MRI is available in your hospital this week. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Crepe bandage and return only if it still hurts"
+        },
+        {
+          "key": "B",
+          "text": "Above-elbow cast for 8 weeks in case"
+        },
+        {
+          "key": "C",
+          "text": "Splint now and MRI within days"
+        },
+        {
+          "key": "D",
+          "text": "Percutaneous screw"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The films are normal and he is fit.",
+          "B": "It covers the worst outcome.",
+          "D": "It guarantees early movement."
+        },
+        "whyRight": "Three positive signs make a fracture likely even with clean films. NICE advises considering MRI as the first-line scan. Where it cannot be had, splint and repeat the examination and films at 10 to 14 days.",
+        "memoryCues": [
+          "Clean film, sore snuffbox: scan or splint, never shrug."
+        ],
+        "allOptions": {
+          "A": "This is how non-unions are made. The first film can miss the break.",
+          "B": "Most such patients have no fracture and would lose 2 months of work.",
+          "C": "Correct: it finds the hidden break and frees those without one.",
+          "D": "Nobody operates on a fracture that has not been shown."
+        },
+        "references": [
+          {
+            "source": "NICE NG38: Fractures (non-complex): assessment and management"
+          },
+          {
+            "source": "Interdisciplinary consensus statements on imaging of scaphoid fractures (2026)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "scaphoid",
+        "MRI"
+      ],
+      "teaches": [
+        "b-sc-signs",
+        "b-sc-alg"
+      ]
+    },
+    {
+      "id": "q-sc-waist",
+      "stem": "CT shows a complete break of the scaphoid waist, 0.5 mm apart, with no humpback. The patient is a clerk of 30 who wants the safest road to a good wrist at a year. What do you advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Below-elbow cast with the thumb free, and CT to prove union"
+        },
+        {
+          "key": "B",
+          "text": "Screw within the week, as casts often fail"
+        },
+        {
+          "key": "C",
+          "text": "Above-elbow cast with the thumb held, 12 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Splint for 2 weeks, then free movement"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "About 1 in 10 did not unite in the trial.",
+          "C": "More plaster sounds safer.",
+          "D": "It suits a sprain or a tubercle flake."
+        },
+        "whyRight": "In SWIFFT, function at 52 weeks was the same with a cast or a screw, in breaks up to 2 mm apart. Serious complications of surgery were 14% against 1%. The bargain has a condition: check union, and fix without delay if it fails.",
+        "memoryCues": [
+          "Two millimetres or less: cast, check, and fix the failures."
+        ],
+        "allOptions": {
+          "A": "Correct: the same function at a year with far fewer serious complications.",
+          "B": "The failures can be fixed when found. Surgery first exposes all to its risks.",
+          "C": "Neither the elbow nor the thumb needs to be held in this fracture.",
+          "D": "A complete waist break needs a cast until it joins."
+        },
+        "references": [
+          {
+            "source": "SWIFFT: Surgery versus cast immobilisation for scaphoid waist fractures (Lancet, 2020)"
+          },
+          {
+            "source": "Buijze et al: cast with and without the thumb in scaphoid waist fractures (J Hand Surg Am, 2014)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "scaphoid",
+        "SWIFFT"
+      ],
+      "teaches": [
+        "b-sc-swifft",
+        "b-sc-herb"
+      ]
+    },
+    {
+      "id": "q-sc-prox",
+      "stem": "An undisplaced fracture of the proximal pole of the scaphoid is found on CT in a 21-year-old student. What is the best plan, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cast for 6 weeks, since it is not displaced"
+        },
+        {
+          "key": "B",
+          "text": "Early screw from the back"
+        },
+        {
+          "key": "C",
+          "text": "Early screw from the front"
+        },
+        {
+          "key": "D",
+          "text": "Remove the fragment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That is right at the waist.",
+          "C": "The front approach is the usual one.",
+          "D": "It is small and may die."
+        },
+        "whyRight": "Blood enters at the far end and runs back, so the proximal pole depends on what crosses the break. Reported non-union in a cast is 34 to 45%. The dorsal approach puts the screw down the centre of the small fragment.",
+        "memoryCues": [
+          "Proximal pole: from the back, and soon."
+        ],
+        "allOptions": {
+          "A": "The site matters more than the gap: up to 45% of these fail in a cast.",
+          "B": "Correct: the small near fragment is reached best from behind and heals badly without a screw.",
+          "C": "From the front the screw grips a small proximal fragment poorly.",
+          "D": "It carries a large part of the joint surface and the scapholunate ligament."
+        },
+        "references": [
+          {
+            "source": "Herbert and Fisher: Management of the fractured scaphoid using a new bone screw (J Bone Joint Surg Br, 1984)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "scaphoid",
+        "approach"
+      ],
+      "teaches": [
+        "b-sc-blood",
+        "b-sc-herb",
+        "b-sc-screw",
+        "b-sc-prox"
+      ]
+    },
+    {
+      "id": "q-sc-hump",
+      "stem": "A mason of 29 has a waist non-union 14 months old. The CT shows an intrascaphoid angle of 50 degrees, and the lunate is tipped back. The cartilage is healthy. What operation fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Percutaneous screw from the back"
+        },
+        {
+          "key": "B",
+          "text": "Removal of the scaphoid and four-corner fusion"
+        },
+        {
+          "key": "C",
+          "text": "Three more months in a cast"
+        },
+        {
+          "key": "D",
+          "text": "Wedge graft from the iliac crest through the front, with a screw"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It is quick and disturbs no blood supply.",
+          "B": "It gives reliable relief in collapse.",
+          "C": "Some delayed unions still join."
+        },
+        "whyRight": "The gap in a humpback opens at the front, so the graft must go in from the front, as a wedge with a hard outer wall. Restoring the length of the scaphoid corrects the lunate. A graft without its own vessels is enough for most waist non-unions.",
+        "memoryCues": [
+          "The hump folds forwards: open the front and wedge it."
+        ],
+        "allOptions": {
+          "A": "It would fix the bone in its folded shape.",
+          "B": "It is a salvage for a worn wrist. His cartilage is healthy.",
+          "C": "At 14 months with a fold it will not.",
+          "D": "Correct: it restores length and angle, and the lunate comes back with it."
+        },
+        "references": [
+          {
+            "source": "Vascularised versus non-vascularised bone graft for scaphoid non-union: meta-analysis (JPRAS Open, 2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "non-union",
+        "bone graft"
+      ],
+      "teaches": [
+        "b-sc-course",
+        "b-sc-nonrx"
+      ]
+    },
+    {
+      "id": "q-sc-teacup",
+      "stem": "A rider of 26 has a swollen wrist and numb thumb, index and middle fingers after a crash. On the side view an empty cup-shaped bone lies in front of the radius, and the capitate sits on the radius. It is 11 pm. What do you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Backslab, elevation, and the hand clinic on Monday"
+        },
+        {
+          "key": "B",
+          "text": "Reduce it tonight; if the nerve does not recover, release it and open the joint"
+        },
+        {
+          "key": "C",
+          "text": "MRI for the ligaments first"
+        },
+        {
+          "key": "D",
+          "text": "Reduce it, then a cast for 6 weeks as the only treatment"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The hand is pink and theatre is closed.",
+          "C": "Ligament injury is the heart of the problem.",
+          "D": "The film can look perfect after reduction."
+        },
+        "whyRight": "The lunate has been thrown into the carpal tunnel: Mayfield stage IV. Reduction frees the nerve and the blood supply. All these injuries then need open repair, ideally within about a week.",
+        "memoryCues": [
+          "Spilled cup, numb thumb: tonight."
+        ],
+        "allOptions": {
+          "A": "The median nerve is being crushed by the lunate.",
+          "B": "Correct: take the pressure off the nerve now. Repair follows soon after.",
+          "C": "The film has made the diagnosis. A scan delays the nerve.",
+          "D": "The torn ligaments will not hold in plaster. It needs repair and pins."
+        },
+        "references": [
+          {
+            "source": "A Review of Perilunate Wrist Dislocations (2025)"
+          },
+          {
+            "source": "Mayfield et al: Carpal dislocations: pathomechanics and progressive perilunar instability (J Hand Surg Am, 1980)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "perilunate",
+        "median nerve"
+      ],
+      "teaches": [
+        "b-sc-stage",
+        "b-sc-line"
+      ]
+    },
+    {
+      "id": "q-sc-hook",
+      "stem": "A club cricketer has had pain at the heel of his batting hand for 5 months. Front and side films are normal. Bending the little finger against resistance hurts, and today he cannot bend its tip. What links these?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hook of hamate non-union, with rupture of the deep flexor of the little finger"
+        },
+        {
+          "key": "B",
+          "text": "Triangular fibrocartilage tear"
+        },
+        {
+          "key": "C",
+          "text": "Scaphoid non-union"
+        },
+        {
+          "key": "D",
+          "text": "Ulnar nerve compression in its canal"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "It is the usual cause of ulnar wrist pain.",
+          "C": "It hides on films in a young sportsman.",
+          "D": "The hook lies beside the canal."
+        },
+        "whyRight": "The handle of a bat or racket presses on the hook. Standard films miss it, so ask for CT or a carpal tunnel view. Treatment is to excise the hook and repair the tendon by graft or by joining it to its neighbour.",
+        "memoryCues": [
+          "Bat, racket or club, and pain in the heel of the hand: CT the hook."
+        ],
+        "allOptions": {
+          "A": "Correct: the rough hook saws through the tendon that runs beside it.",
+          "B": "It does not stop the fingertip bending.",
+          "C": "Pain would be on the thumb side, and the thumb flexor would be at risk.",
+          "D": "The nerve at this level does not supply the deep flexor in the forearm."
+        },
+        "references": [
+          {
+            "source": "Imaging diagnosis and management of carpal trauma and instability (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hamate",
+        "tendon rupture"
+      ],
+      "teaches": [
+        "b-sc-others",
+        "b-sc-hookrisk"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-sc-blood",
+      "front": "Why does the proximal pole of the scaphoid die?",
+      "back": "Blood enters near the far end and runs backwards, so a break cuts it off.",
+      "sourceBlockId": "b-sc-blood",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-sites",
+      "front": "Where does the scaphoid break most often?",
+      "back": "Waist about 70%, proximal third 20%, distal third 10%.",
+      "sourceBlockId": "b-sc-blood",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-signs",
+      "front": "Three signs of scaphoid fracture?",
+      "back": "Tender snuffbox, tender tubercle, pain on pushing along the thumb.",
+      "sourceBlockId": "b-sc-signs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-alg",
+      "front": "Tender scaphoid, normal film, no MRI?",
+      "back": "Splint; examine and film again at 10 to 14 days; then MRI or CT if still tender.",
+      "sourceBlockId": "b-sc-alg",
+      "kind": "manual",
+      "sourcePart": "n-mri"
+    },
+    {
+      "id": "c-sc-unst",
+      "front": "Signs of an unstable scaphoid break?",
+      "back": "Over 1 mm apart, intrascaphoid angle over 35 degrees, lunate tipped back, crushing, or proximal pole.",
+      "sourceBlockId": "b-sc-unst",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-swf",
+      "front": "SWIFFT in one line?",
+      "back": "Waist break 2 mm or less apart: cast first, and fix at once the ones that fail.",
+      "sourceBlockId": "b-sc-swifft",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-thumb",
+      "front": "Must a scaphoid cast include the thumb?",
+      "back": "No, for a waist break with little or no displacement.",
+      "sourceBlockId": "b-sc-cast",
+      "kind": "manual",
+      "sourcePart": "i-thumb"
+    },
+    {
+      "id": "c-sc-app",
+      "front": "Approach for a waist humpback, and for the proximal pole?",
+      "back": "From the front, and from the back.",
+      "sourceBlockId": "b-sc-screw",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-snac",
+      "front": "Where does SNAC arthritis begin?",
+      "back": "At the radial styloid.",
+      "sourceBlockId": "b-sc-course",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-vasc",
+      "front": "Vascularised graft for scaphoid non-union: proven better?",
+      "back": "No clear difference in pooled trials.",
+      "sourceBlockId": "b-sc-graft",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-may",
+      "front": "Mayfield I to IV?",
+      "back": "Scapholunate, lunate-capitate, lunate-triquetral (perilunate), then the lunate itself.",
+      "sourceBlockId": "b-sc-stage",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-cup",
+      "front": "Perilunate against lunate dislocation on the side view?",
+      "back": "Perilunate: lunate in place, capitate behind. Lunate: cup spilled in front, capitate on the radius.",
+      "sourceBlockId": "b-sc-line",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-pie",
+      "front": "Piece of pie sign?",
+      "back": "A lunate that looks triangular on the front view: it has tipped out.",
+      "sourceBlockId": "b-sc-line",
+      "kind": "manual"
+    },
+    {
+      "id": "c-sc-triq",
+      "front": "Second commonest carpal fracture?",
+      "back": "The dorsal chip of the triquetrum.",
+      "sourceBlockId": "b-sc-others",
+      "kind": "manual",
+      "sourcePart": "r-triq"
+    },
+    {
+      "id": "c-sc-druj",
+      "front": "Ulnar head dislocated to the back: how is it reduced and held?",
+      "back": "Turn the forearm palm-up, and hold it there in an above-elbow cast.",
+      "sourceBlockId": "b-sc-druj",
+      "kind": "manual"
+    }
+  ]
+}

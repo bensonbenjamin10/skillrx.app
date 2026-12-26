@@ -1,7 +1,8 @@
 import { readConfig } from '../../src/config';
 import { apiSource } from '../../src/data/api-source';
+import { liveNotes, readySpecialties } from '../../src/data/plan-view';
 import { freeMinutesOf } from '../../src/data/source';
-import { firstSentence, llmsText } from '../../src/seo/llms';
+import { llmsText } from '../../src/seo/llms';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,12 +11,12 @@ export async function GET() {
   const config = readConfig();
   const source = apiSource(config.apiUrl);
   const [plans, preview] = await Promise.all([source.plans(), source.pathPreview()]);
+  const count = liveNotes(preview);
   const body = llmsText({
     siteUrl: config.siteUrl,
     appUrl: config.appUrl,
     freeMinutes: freeMinutesOf(plans),
-    // The server's first sentence only ("5 Medicine notes are live now."); the rest speaks to the plan on the card.
-    liveLine: preview && preview.live.count > 0 ? firstSentence(preview.live.line) : null,
+    live: preview && count ? { count, subjects: readySpecialties(preview).map((s) => s.name) } : null,
   });
   return new Response(body, { headers: { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 }

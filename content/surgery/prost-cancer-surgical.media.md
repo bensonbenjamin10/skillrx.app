@@ -25,6 +25,7 @@ Checked by the builder on 25 Dec 2026.
 7. UNCHECKED: NCCN's current very-high-risk definition (left out of the table); bicalutamide 50 mg for 3 to 4 weeks (EAU says only "short-term"); catheter for 1 to 2 weeks; PSA 2 months after TURP.
 
 - Fact check 25 Dec 2026: confirmed bicalutamide 50 mg for 3 to 4 weeks: four weeks in all, across the first injection; the Casodex label says start at least 3 days before (https://www.cuh.nhs.uk/patient-information/starting-hormonal-treatment-for-prostate-cancer/; PMC9193224 (AUA, 4 weeks); https://www.medicines.org.uk/emc/product/5491/smpc).
+- Book check 26 Dec 2026 (Bailey & Love 28e ch 84, pp 1531-1536): confirmed peripheral zone origin, T1a and T1b at 5% of chips, T3a and T3b, grade groups, lower infection risk with transperineal biopsy, undetectable PSA after prostatectomy, surveillance for low risk; corrected nothing; added free-to-total PSA, screening evidence, no protection from TURP, a third on surveillance needing treatment, lytic deposits and marrow failure; book differs on when to do a bone scan (PSA over 10 ng/mL or any Gleason 7), T2a as one lobe, node-positive disease as palliative only, and hormone treatment alone first for metastases. Not in the book: catheter for 1 to 2 weeks, PSA 2 months after TURP, bicalutamide cover.
 
 ## Pictures to import
 None new. `b-pcs-pirads` uses the library entry already imported for prostate-bph-cancer.

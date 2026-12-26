@@ -69,3 +69,9 @@ they show on Today only to doctors who study those, so not on the admin account,
   gemini-4-neon, to see how it feels before the others move to it. R1-300: `GEMINI_CAREFUL_MODEL` on the server is used for the words, their
   mending and their check; films and drawings stay on gemini-3.8-flash. As the setting is one for all specialties, the morning runs use it too
   until it is unset. The specialties themselves come with R1-299 (another thread).
+- 26 Dec, morning: R1-299 and R1-300 are live, and gemini-4-neon answers (a write takes about two minutes, a check about one). The first run wrote for
+  the new specialties. WHO's store refused the sepsis guideline (403), which cost two of them one update each: R1-311 gives such a place to
+  the next best document. Next: Benson reads the new drafts and says how Neon feels; then decide whether it stays, and for whom.
+- 26 Dec, 5:46 am: the same morning, deploys of other merges stopped the engine three times in the middle of a run (Medicine twice, Paediatrics once, its
+  draft nearly done), each leaving the day locked for 30 minutes. R1-311 also makes a run say every minute that it is at work, and one silent for five minutes is taken over. Until it is live, a merge
+  that deploys core between 5 and 6:30 am IST costs a specialty its morning.
