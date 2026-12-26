@@ -1,7 +1,9 @@
 import type { ListenManifest } from '@skillrx/contracts';
 import { describe, expect, it } from 'vitest';
+import { quietWhenAway } from './away';
 import { createListenEngine } from './engine';
 import type { AudioEvents } from './player/port';
+import { createSayer } from './sayer';
 
 const MANIFEST: ListenManifest = {
   slug: 'fuo',
@@ -66,21 +68,49 @@ describe('Listen when the app is left (R1-325)', () => {
     r.engine.start(IDS, 'p');
     r.engine.setAway(true);
     await flush();
-    expect(r.log).toEqual(['load paused']);
+    expect(r.log).toEqual(['pause', 'load paused']);
     expect(r.engine.get().phase).toBe('paused');
     r.engine.setAway(false);
     r.engine.resume();
     expect(r.log.at(-1)).toBe('play');
   });
 
-  it('left while the player loads: stops the sound as it starts', async () => {
+  it('left while the player loads: it waits paused, also when she is back before the sound was ready', async () => {
     const r = rig();
     r.engine.start(IDS, 'p');
     await flush();
     r.engine.setAway(true);
+    expect(r.engine.get().phase).toBe('paused');
+    r.engine.setAway(false);
     r.ev().playing(true);
     expect(r.engine.get().phase).toBe('paused');
     expect(r.log.at(-1)).toBe('pause');
+    r.engine.resume();
+    r.ev().playing(true);
+    expect(r.engine.get().phase).toBe('playing');
+  });
+
+  it('back before the file was fetched: it still waits for play; a new Listen plays at once', async () => {
+    const r = rig();
+    r.engine.start(IDS, 'p');
+    r.engine.setAway(true);
+    r.engine.setAway(false);
+    await flush();
+    expect(r.log.at(-1)).toBe('load paused');
+    expect(r.engine.get().phase).toBe('paused');
+    r.engine.stop();
+    r.engine.start(IDS, 'p');
+    await flush();
+    expect(r.log.at(-1)).toBe('load');
+  });
+
+  it('started while already away: it loads paused', async () => {
+    const r = rig();
+    r.engine.setAway(true);
+    r.engine.start(IDS, 'p');
+    await flush();
+    expect(r.log.at(-1)).toBe('load paused');
+    expect(r.engine.get().phase).toBe('paused');
   });
 
   it('left at a check: an answer said while away does not start the voice; play goes on past it', async () => {
@@ -97,5 +127,38 @@ describe('Listen when the app is left (R1-325)', () => {
     r.engine.resume();
     expect(r.log.at(-1)).toBe('play');
     expect(r.engine.get().held).toBeNull();
+  });
+
+  it('hears only the background, the voice before the clips, and the state it opens in', () => {
+    const told: string[] = [];
+    let change: (s: 'active' | 'background' | 'inactive') => void = () => {};
+    const removed = { is: false };
+    const app = { currentState: 'background', addEventListener: (_: 'change', to: typeof change) => ((change = to), { remove: () => void (removed.is = true) }) };
+    const off = quietWhenAway(app, { setAway: (on) => told.push(`voice ${on}`) }, { setAway: (on) => told.push(`clips ${on}`) });
+    expect(told).toEqual(['voice true', 'clips true']);
+    told.length = 0;
+    change('inactive');
+    change('background');
+    expect(told).toEqual(['voice false', 'clips false', 'voice true', 'clips true']);
+    off();
+    expect(removed.is).toBe(true);
+  });
+
+  it('a clip cut before its file is found lets its caller go on at once, and never plays', async () => {
+    const log: string[] = [];
+    let found: (u: string) => void = () => {};
+    const sayer = createSayer(
+      () => ({ load: () => log.push('load'), prime: () => {}, play: () => {}, pause: () => {}, seek: () => {}, setRate: () => {}, release: () => {} }),
+      () => new Promise((r) => (found = r)),
+    );
+    let on = false;
+    void sayer.say({ path: '/x', span: [0, 1000] }, 1).then(() => (on = true));
+    sayer.setAway(true);
+    await flush();
+    expect(on).toBe(true);
+    sayer.setAway(false);
+    found('/x');
+    await flush();
+    expect(log).toEqual([]);
   });
 });

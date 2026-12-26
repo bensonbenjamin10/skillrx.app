@@ -38,10 +38,10 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
     }
   };
   const events = {
-    time: (sec: number) => void (done && sec * 1000 >= end && finish()),
-    ended: finish,
-    failed: finish,
-    refused: finish,
+    time: (sec: number) => void (speaking && sec * 1000 >= end && finish()),
+    ended: () => void (speaking && finish()),
+    failed: () => void (speaking && finish()),
+    refused: () => void (speaking && finish()),
     playing: () => {},
   };
 
@@ -50,21 +50,17 @@ export function createSayer(createPlayer: CreateAudioPlayer, url: (path: string)
       finish();
       if (away) return;
       const mine = ++gen;
-      let u: string;
-      try {
-        u = await url(clip.path);
-      } catch {
-        return;
-      }
-      if (mine !== gen) return;
-      await new Promise<void>((resolve) => {
-        done = resolve;
+      // `done` stands from the start, so a cut before the URL is here lets the caller go on at once, not later.
+      const over = new Promise<void>((resolve) => void (done = resolve));
+      void url(clip.path).then((u) => {
+        if (mine !== gen) return;
         talk(true);
         end = clip.span[1];
         player ??= createPlayer(events);
         player.load(u, clip.span[0] / 1000, rate, true);
         timer = setTimeout(finish, (clip.span[1] - clip.span[0]) / Math.max(0.25, rate) + SLACK_MS);
-      });
+      }, () => mine === gen && finish());
+      await over;
     },
     /** Inside the doctor's tap: makes the player, so the platform lets it play a clip later (iOS Safari; review M3). */
     prime() {

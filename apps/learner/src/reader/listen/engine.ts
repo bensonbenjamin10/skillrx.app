@@ -62,8 +62,9 @@ export function createListenEngine(deps: EngineDeps) {
   let player: AudioPlayer | null = null;
   /** A refused file is tried once more with a new pass before the doctor is told (review L3). */
   let triedFresh = false;
-  /** The app is out of sight on a phone or tablet: nothing plays until the doctor is back and presses play (R1-325). */
+  /** The app is out of sight on a phone or tablet; `left`: it was since the last play, so what still loads stays paused (R1-325). */
   let away = false;
+  let left = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
   const released = new Set<string>();
   const stateListeners = new Set<() => void>();
@@ -159,8 +160,7 @@ export function createListenEngine(deps: EngineDeps) {
       if (on) {
         switching = false;
         triedFresh = false;
-        // A file still loading when she left: its sound is stopped as it starts.
-        if (away && state.phase !== 'off') {
+        if (left && state.phase !== 'off') {
           player?.pause();
           return set({ phase: 'paused', held: state.held });
         }
@@ -176,6 +176,8 @@ export function createListenEngine(deps: EngineDeps) {
   };
 
   const ensurePlayer = () => (player ??= deps.createPlayer(events));
+  /** Inside the doctor's tap: the player may play later, unless the app is already out of sight. */
+  const ready = () => void ((left = away), ensurePlayer().prime());
   /** A later start, skip or stop has taken over from run `mine`. */
   const overtaken = (mine: number) => mine !== run || state.phase === 'off';
 
@@ -206,7 +208,7 @@ export function createListenEngine(deps: EngineDeps) {
     }
     if (overtaken(mine)) return;
     loaded = i;
-    const play = !h && !away && state.phase !== 'paused';
+    const play = !h && !left && state.phase !== 'paused';
     ensurePlayer().load(url, cursor.ms / 1000, state.rate, play);
     if (play) return;
     switching = false;
@@ -217,6 +219,7 @@ export function createListenEngine(deps: EngineDeps) {
   /** Play: after a hold, the doctor goes on (a check skipped, or the reveal heard). */
   function resume() {
     if (state.phase !== 'paused' || away) return;
+    left = false;
     if (waiting && state.held) release(waiting.t, waiting.h);
     waiting = null;
     set({ phase: 'playing', held: null });
@@ -307,7 +310,7 @@ export function createListenEngine(deps: EngineDeps) {
     clockKey: () => cursor.track * 1e6 + Math.floor(cursor.ms / 500),
     /** Listen, from the block in view (the door: the reader bar's Listen button). Call it inside the tap. */
     start(ids: readonly string[], inView: string | null, from?: { sectionId: string; sentenceId: string | null }) {
-      ensurePlayer().prime();
+      ready();
       void begin(ids, inView, from);
     },
     /**
@@ -339,17 +342,21 @@ export function createListenEngine(deps: EngineDeps) {
     },
     /** Try again after `offline`, `failed` or `notReady`: from where it stopped, or from the block in view. */
     retry(ids: readonly string[], inView: string | null) {
-      ensurePlayer().prime();
+      ready();
       triedFresh = false;
       if ((state.phase === 'failed' || state.phase === 'offline') && tracks.length > 0) return void playTrack(cursor.track, cursor.ms);
       manifest = null;
       void begin(ids, inView);
     },
     pause,
-    /** The app went out of sight (`true`: the voice pauses, and nothing starts it) or is back (it waits for play). */
+    /** The app went out of sight (`true`: the voice pauses, a file not yet started too, and nothing starts it) or is back (it waits for play). */
     setAway(on: boolean) {
       away = on;
-      if (on) pause();
+      if (!on) return;
+      left = true;
+      pause();
+      player?.pause();
+      if (state.phase === 'loading' && loaded === cursor.track) events.refused();
     },
     resume,
     /**
