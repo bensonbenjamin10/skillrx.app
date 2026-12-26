@@ -2,6 +2,9 @@ import { z } from 'zod';
 import { DailyMinutes, ExamCalendar, SegmentId, SpecialtyGroup } from './curriculum';
 import { PathPreview } from './path';
 import { route } from './route';
+import { PublicNotes } from './public-notes';
+import { PublicUpdate, PublicUpdates } from './public-updates';
+import { UpdateParams } from './updates';
 import { WaitlistJoinBody, WaitlistLeaveBody, WaitlistResponse } from './public-waitlist';
 import { RX_QUESTION_MAX, RxAnswer, RxNotInNote } from './rx-ask';
 
@@ -159,6 +162,12 @@ export const publicSiteRoutes = {
    * May be cached for five minutes.
    */
   pathPreviewFor: route({ method: 'GET', path: '/v1/public/path-preview/:segment/:specialtyId/:residencyYear/:examId/:minutes', params: PublicPreviewParams, query: PublicPreviewQuery, response: PublicPathPreview }),
+  /** Every live note's title, by subject and part (ADR-0047). May be cached for five minutes. */
+  notes: route({ method: 'GET', path: '/v1/public/notes', response: PublicNotes }),
+  /** The newest signed-off updates, over all subjects (ADR-0047). May be cached for five minutes. */
+  updates: route({ method: 'GET', path: '/v1/public/updates', response: PublicUpdates }),
+  /** One of them, whole. NOT_FOUND for a draft, a withdrawn one and no such slug alike. May be cached for five minutes. */
+  update: route({ method: 'GET', path: '/v1/public/updates/:slug', params: UpdateParams, response: PublicUpdate }),
   /**
    * A visitor's typed question about `ASK_DEMO`. Needs `WEBSITE_KEY_HEADER`. Never cached. DEMO_LIMIT (429, with
    * `left`, `cap` and `retryAfterSeconds`) once the visitor's or the shared share of the day is used; RATE_LIMITED

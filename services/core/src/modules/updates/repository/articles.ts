@@ -35,6 +35,8 @@ export interface Over {
 export interface Articles {
   /** Live for this specialty and first published since `since`, or saved by the doctor; newest first, at most `max`. */
   feed(specialtyId: string, since: Date, savedIds: readonly string[], max: number): Promise<ReadableUpdate[]>;
+  /** Live for any specialty, newest first, at most `max`: the public website's list. */
+  latest(max: number): Promise<ReadableUpdate[]>;
   readable(slug: string): Promise<ReadableUpdate | null>;
   byId(id: string): Promise<StoredUpdate | null>;
   bySlug(slug: string): Promise<StoredUpdate | null>;
