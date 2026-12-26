@@ -4,14 +4,14 @@
   the book, on Benson's request of 25 Dec 2026 to do the departments with the most seats next. The coordinator chose the book;
   Benson may change it.
 - **Done:** the contents file (59 chapters) and 58 notes; chapters by note are in each file.  Each was checked by a separate agent.
-- **Next:** every planned note is written and reviewed (chapter 1, on the specialty itself, has none by choice). What is left is loading, below.
+- **Next:** every planned note is written and reviewed (chapter 1, on the specialty itself, has none by choice). What is left is Benson's publishing.
   The sources, dose sheet and tools are in `content/chapter-maps/anaes-run/` in the project's shared files; edit the `.note` there, never only the JSON.
 - **Known clashes in other subjects, not edited here:** `content/medicine/net-gep-neuroendocrine.json` gives octreotide first in carcinoid
   crisis (ours: vasopressor first); the surgery spine note allows suxamethonium until 48 hours after injury (ours: 24); the surgery and medicine
   transfusion notes predate the 2025 AABB advice for an acute infarct.
-- **Loaded:** on 26 Dec 2026, on Benson's yes, the book and its 59 chapters went on staging (chapters by SQL, with an audit row) and 57 notes were
-  loaded as drafts. `cardiac-arrest-cpr-theatre` was refused, as one of its other names repeated the chapter's own; fixed, it loads once the server carries
-  the fix. **Nothing is live.** Benson publishes.
+- **Loaded:** on 26 Dec 2026, on Benson's yes, the book and its 59 chapters went on staging (chapters by SQL, with an audit row). All 58 notes
+  are there as drafts; 57 were replaced the same day with the corrected text of pull request 321 (old draft discarded, new one loaded).
+  **Nothing is live.** Benson publishes, from their own chats.
 - **Left out on purpose:** the atropine regimen for organophosphate poisoning (the autonomic note does not teach it).
 
 ## Confirmation pass, 26 Dec 2026
@@ -19,7 +19,7 @@
 On Benson's word ("use standard sources and confirm"), every fact left open was checked against guidelines, drug labels, open papers and teaching
 sites: 262 facts, about 205 confirmed as written, the rest corrected, softened or taken out, and those below left. A separate agent then reviewed every
 correction. The `.media.md` file of each note names its sources; the tables are in `content/chapter-maps/anaes-run/confirm/` in the shared files.
-The same pass put back the title above each list, which the compiler had dropped. **Next:** put the corrected notes on staging as drafts; Benson publishes.
+The same pass put back the title above each list, which the compiler had dropped. The corrected notes are on staging as drafts; Benson publishes.
 
 ## Facts still not confirmed against a source (kept, as no harm rests on them)
 
