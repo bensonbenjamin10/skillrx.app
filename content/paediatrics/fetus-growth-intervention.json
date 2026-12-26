@@ -59,7 +59,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-fet-bppq",
@@ -464,6 +465,45 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-fet-liquor",
+      "caption": "Too little or too much liquor: what it tells you",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Line on scan",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-oligo",
+          "cells": [
+            [
+              {
+                "text": "Too little",
+                "bold": true
+              }
+            ],
+            "Deepest pocket under 2 cm, or index 5 cm or less",
+            "Leaking waters, a failing placenta, absent or blocked kidneys, ACE inhibitor or NSAID. If early and long: small lungs, squashed face, bent limbs"
+          ]
+        },
+        {
+          "id": "r-poly",
+          "cells": [
+            [
+              {
+                "text": "Too much",
+                "bold": true
+              }
+            ],
+            "Deepest pocket 8 cm or more, or index 24 cm or more",
+            "Diabetes, a blocked gullet or duodenum, a brain or muscle disease that stops swallowing, anaemia, twin transfusion. Pass a stomach tube at birth"
+          ]
+        }
+      ]
+    },
+    {
       "type": "question",
       "id": "b-q-fet-bppq",
       "questionId": "q-fet-bppq"
@@ -789,7 +829,7 @@
           "cells": [
             "Open spina bifida",
             "Lie him prone, moist sterile cover, no latex",
-            "Lie him on the sac. Repair in the first 2 to 3 days"
+            "Lie him on the sac. Aim to repair within 48 to 72 hours"
           ]
         },
         {
@@ -804,7 +844,7 @@
           "id": "r-kid",
           "cells": [
             "Dilated kidneys",
-            "Scan after the first 3 days; sooner if both sides, one kidney or a thick bladder in a boy",
+            "First scan after 48 hours, and most units wait until day 3 to 7; sooner if both sides, one kidney or a thick bladder in a boy",
             "Trust a normal scan on day 1: he is still dry"
           ]
         }
@@ -900,7 +940,7 @@
         {
           "id": "s-s2",
           "prompt": "What do you tell them about walking and learning?",
-          "reveal": "Many children with a lesion this low walk, often with braces. Most need help with bladder and bowel. Many go to regular school. Say what you do not know."
+          "reveal": "Many children with a lesion this low walk, often with braces, and some use a wheelchair for distance. Walking can fade in the teenage years. Most need help with bladder and bowel. Many go to regular school. Say what you do not know."
         },
         {
           "id": "s-s3",

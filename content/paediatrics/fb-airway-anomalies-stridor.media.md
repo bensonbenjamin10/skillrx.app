@@ -30,6 +30,8 @@ Confirmed while building (26 Dec 2026):
 - Kerosene: no vomiting, lavage or charcoal, no routine steroid or antibiotic, observe at least 6 hours (PMC6996713, PMC13793744).
 - Battery removal within 2 hours (PMC12790899). Sudden cough in toddlers, direct questions (IAP cough STG 2022, read).
 
-UNCHECKED until the review below:
-- Leak pressure 20 to 25 cmH2O; HPV vaccine as prevention of papillomatosis; ages at which papillomatosis shows; 22q11 deletion with laryngeal web; skin mark in half of subglottic haemangiomas.
-- No whole nuts before 5 years (other bodies say 4); the two-week antibiotic course in the case; pushing a stuck object into one bronchus: standard teaching.
+Reviewer (26 Dec 2026):
+- Confirmed: leak test limit 20 to 25 cmH2O (PMC11931265, PMC10284523). Glottic web with 22q11 deletion (PMC10562259). HPV vaccine and falling papillomatosis (PMC13463632, Norway; Sweden showed no clear fall, PMC13270480). Skin haemangioma in about half with an airway haemangioma (53.8% facial or neck segmental, PMC13250966). Ampicillin-sulbactam 150 mg/kg/day of the ampicillin part in 3 doses, maximum 2 g + 1 g (PMC13748045).
+- Corrected: card on the ball-valve film ("clearer on breathing out" to "stands out most in expiration"); "death spells" to "blue, near-fatal spells".
+- Added: flexible laryngoscopy when a warning sign is present; planned delivery for laryngeal atresia; glycopyrrolate from 3 years (licensed age, recalled).
+- UNCHECKED: ages at which papillomatosis shows; no whole nuts before 5 years (other bodies say 4); the two-week antibiotic course in the case; pushing a stuck object into one bronchus; glycopyrrolate lower age; planned delivery in atresia: standard teaching.

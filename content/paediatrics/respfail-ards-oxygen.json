@@ -1,0 +1,1905 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "respfail-ards-oxygen",
+    "title": "The child who cannot breathe: distress, failure, oxygen and ARDS",
+    "chapter": 86,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 20
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 19
+      }
+    ],
+    "aliases": [
+      "Respiratory failure",
+      "Paediatric ARDS",
+      "PARDS",
+      "PALICC-2",
+      "Oxygen devices",
+      "High-flow nasal cannula",
+      "HFNC",
+      "Bubble CPAP",
+      "Oxygenation index",
+      "Collapsed lung",
+      "Air leak",
+      "Home oxygen"
+    ],
+    "alsoCovers": [
+      421,
+      422,
+      468,
+      445,
+      459,
+      461,
+      462
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "PALICC-2: paediatric acute respiratory distress syndrome (2023)",
+      "PROSpect trial of prone position and oscillation in children (Lancet 2026)",
+      "IAP Standard Treatment Guidelines 2022: oxygen therapy in office practice",
+      "IAP Standard Treatment Guidelines 2022: pneumothorax in children",
+      "WHO: oxygen therapy for children (2016)",
+      "ATS: home oxygen therapy for children (2019)",
+      "IAP Standard Treatment Guidelines 2022: scorpion envenomation"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30"
+  },
+  "warmup": [
+    "q-rsp-tire",
+    "q-rsp-oi"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-rsp-see",
+      "level": 1,
+      "text": "Is she working hard, or giving up?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-rsp-what",
+      "content": [
+        {
+          "text": "Distress",
+          "bold": true
+        },
+        {
+          "text": " is a child working to keep her gases normal. "
+        },
+        {
+          "text": "Failure",
+          "bold": true
+        },
+        {
+          "text": " is when the work no longer does it: oxygen falls, carbon dioxide rises, or both. You diagnose failure with your eyes. A blood gas confirms it and must never delay help."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-where",
+      "caption": "Where is the trouble? Listen and look",
+      "rowHeaders": true,
+      "columns": [
+        "Site",
+        "Sound and sign",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-up",
+          "cells": [
+            [
+              {
+                "text": "Upper airway",
+                "bold": true
+              }
+            ],
+            "Stridor, on breathing in; drawing in above the sternum",
+            "Croup, foreign body, epiglottitis"
+          ]
+        },
+        {
+          "id": "r-low",
+          "cells": [
+            [
+              {
+                "text": "Lower airway",
+                "bold": true
+              }
+            ],
+            "Wheeze, long breath out, full chest",
+            "Asthma, bronchiolitis, foreign body"
+          ]
+        },
+        {
+          "id": "r-lung",
+          "cells": [
+            [
+              {
+                "text": "Lung tissue",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Grunt",
+                "bold": true
+              },
+              {
+                "text": ", crackles, low saturation"
+              }
+            ],
+            "Pneumonia, lung oedema, ARDS"
+          ]
+        },
+        {
+          "id": "r-brain",
+          "cells": [
+            [
+              {
+                "text": "Drive or muscle",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Slow, shallow or uneven breaths with "
+              },
+              {
+                "text": "no distress",
+                "bold": true
+              }
+            ],
+            "Fits, sedatives, raised brain pressure, Guillain-Barre, snake bite"
+          ]
+        },
+        {
+          "id": "r-none",
+          "cells": [
+            [
+              {
+                "text": "Fast, deep, quiet, clear chest",
+                "bold": true
+              }
+            ],
+            "Not a lung problem",
+            "Ketoacidosis, sepsis, salicylate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-types",
+      "caption": "Two kinds of failure",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Type 1",
+        "Type 2"
+      ],
+      "rows": [
+        {
+          "id": "r-gas",
+          "cells": [
+            "Blood gas",
+            [
+              {
+                "text": "PaO2 below 60 mmHg",
+                "bold": true
+              },
+              {
+                "text": " in air, carbon dioxide normal or low"
+              }
+            ],
+            [
+              {
+                "text": "PaCO2 above 50 mmHg",
+                "bold": true
+              },
+              {
+                "text": " with a low pH"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "Main fault",
+            "Blood passes unopened air sacs",
+            "Too little air moves"
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "Examples",
+            "Pneumonia, ARDS, lung oedema",
+            "Muscle weakness, airway block, a tired child with asthma"
+          ]
+        },
+        {
+          "id": "r-oxy",
+          "cells": [
+            "Oxygen alone",
+            "Helps, less so in ARDS",
+            [
+              {
+                "text": "Fixes the number and "
+              },
+              {
+                "text": "hides the rise in carbon dioxide",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rsp-quiet",
+      "content": [
+        {
+          "text": "A quiet chest and a calmer child can be bad news.",
+          "bold": true
+        },
+        {
+          "text": " Watch for less effort with a dull face, head bobbing, gasps, sweating, a slowing heart, or cyanosis on oxygen. A normal PaCO2 in a child breathing 60 a minute means she is tiring, because it should be low."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rsp-infant",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": "The airway is narrow, so 1 mm of swelling matters more."
+        },
+        {
+          "id": "i-b",
+          "text": "The ribs lie flat and the chest wall is soft, so the diaphragm does nearly all the work. A full stomach hinders it."
+        },
+        {
+          "id": "i-c",
+          "text": "Little lung volume is left after breathing out, and oxygen use per kg is about twice an adult's. The saturation falls within seconds."
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Young infants breathe mainly through the nose. "
+            },
+            {
+              "text": "Suction it first.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-rsp-steps",
+      "title": "A breathless child: the first minutes",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Let him sit as he likes. Is the airway open, and is he breathing enough?",
+          "branches": [
+            {
+              "label": "No: gasping, slow breaths, limp",
+              "outcome": "Open the airway, bag and mask with 100% oxygen, call for help. Prepare to intubate"
+            },
+            {
+              "label": "Yes",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Oximeter on. Is there cyanosis, an emergency sign, or SpO2 below 90%?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n4"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Oxygen by the fastest device to hand. Look again at 5 minutes. SpO2 90% or more, and effort easing?",
+          "branches": [
+            {
+              "label": "Yes",
+              "to": "n-n3"
+            },
+            {
+              "label": "No",
+              "outcome": "Mask with reservoir bag, high flow or CPAP. Call intensive care. Treat the cause at the same time"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Where is the trouble: upper airway, lower airway, lung, or drive?",
+          "branches": [
+            {
+              "label": "Upper airway",
+              "outcome": "Keep him calm. Adrenaline by nebuliser for croup. Senior help before touching the throat"
+            },
+            {
+              "label": "Lower airway",
+              "outcome": "Bronchodilator if asthma. Suction and fluids if bronchiolitis"
+            },
+            {
+              "label": "Lung",
+              "outcome": "Antibiotic if pneumonia. Look for fluid, air or collapse"
+            },
+            {
+              "label": "Drive or muscle",
+              "outcome": "Treat the cause. Assist breathing early: oxygen will not be enough"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rsp-tire",
+      "questionId": "q-rsp-tire"
+    },
+    {
+      "type": "heading",
+      "id": "h-rsp-oxy",
+      "level": 1,
+      "text": "Oxygen: when, how much, through what",
+      "minutes": 7
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-when",
+      "caption": "Start oxygen, and the target",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Start",
+        "Aim"
+      ],
+      "rows": [
+        {
+          "id": "r-most",
+          "cells": [
+            "Most children",
+            [
+              {
+                "text": "SpO2 "
+              },
+              {
+                "text": "below 90%",
+                "bold": true
+              }
+            ],
+            "92 to 96%"
+          ]
+        },
+        {
+          "id": "r-emerg",
+          "cells": [
+            "Emergency signs: shock, coma, fits, severe distress",
+            [
+              {
+                "text": "Below "
+              },
+              {
+                "text": "94%",
+                "bold": true
+              },
+              {
+                "text": ", or at once if there is no oximeter"
+              }
+            ],
+            "94% or more until stable"
+          ]
+        },
+        {
+          "id": "r-chd",
+          "cells": [
+            "Known blue heart disease",
+            "Below his usual figure",
+            [
+              {
+                "text": "His own baseline",
+                "bold": true
+              },
+              {
+                "text": ", often 75 to 85%"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shunt",
+          "cells": [
+            "Large left-to-right shunt",
+            "Below 90%",
+            "About 92 to 95%"
+          ]
+        },
+        {
+          "id": "r-pre",
+          "cells": [
+            "Preterm baby",
+            "See newborn care",
+            "91 to 95%"
+          ]
+        },
+        {
+          "id": "r-vent",
+          "cells": [
+            "On a ventilator with ARDS",
+            "-",
+            "See the ARDS table"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-device",
+      "caption": "Devices: flow and what the child gets (IAP)",
+      "rowHeaders": true,
+      "columns": [
+        "Device",
+        "Flow, L/min",
+        "Oxygen reaching the child",
+        "Use"
+      ],
+      "rows": [
+        {
+          "id": "r-prong",
+          "cells": [
+            [
+              {
+                "text": "Nasal prongs",
+                "bold": true
+              }
+            ],
+            "0.5 to 1 newborn, 1 to 2 infant, up to 4 child",
+            "24 to 40%",
+            [
+              {
+                "text": "First choice.",
+                "bold": true
+              },
+              {
+                "text": " He can feed and be held"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mask",
+          "cells": [
+            "Simple mask",
+            [
+              {
+                "text": "5 to 10, "
+              },
+              {
+                "text": "never under 5",
+                "bold": true
+              }
+            ],
+            "40 to 60%",
+            "Mouth breather, short use"
+          ]
+        },
+        {
+          "id": "r-nrb",
+          "cells": [
+            [
+              {
+                "text": "Mask with reservoir bag",
+                "bold": true
+              }
+            ],
+            "10 to 15, bag stays full",
+            "60 to 100%",
+            "Shock, collapse"
+          ]
+        },
+        {
+          "id": "r-hood",
+          "cells": [
+            "Head box",
+            "3 to 7",
+            "21 to 100%",
+            "Young infant. Wastes oxygen"
+          ]
+        },
+        {
+          "id": "r-hfnc",
+          "cells": [
+            [
+              {
+                "text": "High flow",
+                "bold": true
+              },
+              {
+                "text": ", warm and wet"
+              }
+            ],
+            [
+              {
+                "text": "2 L/kg/min up to 10 kg",
+                "bold": true
+              },
+              {
+                "text": ", then 0.5 L/kg/min more for each kg above"
+              }
+            ],
+            "21 to 100%",
+            "Bronchiolitis or pneumonia not settled on prongs"
+          ]
+        },
+        {
+          "id": "r-cpap",
+          "cells": [
+            "CPAP, or bubble CPAP",
+            "5 to 8 cmH2O",
+            "21 to 100%",
+            "Next step, or first for a grunting infant"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rsp-hfnc",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-good",
+          "text": "Working: heart rate and breathing rate fall, and he needs less oxygen."
+        },
+        {
+          "id": "i-bad",
+          "text": [
+            {
+              "text": "Failing: no fall in either rate, oxygen above 50 to 60%, drowsiness, apnoea. "
+            },
+            {
+              "text": "Move him to intensive care and intubate.",
+              "bold": true
+            },
+            {
+              "text": " A failed trial left overnight is dangerous."
+            }
+          ]
+        },
+        {
+          "id": "i-doc",
+          "text": "Bubble CPAP lowered deaths in Bangladesh, where doctors supervised it. In high-risk children in Malawi, without that cover, deaths rose. The staff matter as much as the device."
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-rsp-ox",
+      "content": [
+        {
+          "text": "An oximeter can flatter.",
+          "bold": true
+        },
+        {
+          "text": " It misses carbon monoxide poisoning, reads a little high in darker skin, and fails in cold hands. It says nothing about carbon dioxide. If the child and the number disagree, believe the child."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-rsp-free",
+      "title": "Where people go wrong: oxygen as a harmless extra",
+      "content": [
+        {
+          "text": "Oxygen is a drug. Too much hurts the eyes of preterm babies, floods the lungs in a large shunt, and collapses air sacs. "
+        },
+        {
+          "text": "Write the device, flow and target SpO2, and wean",
+          "bold": true
+        },
+        {
+          "text": ": try air once he has been above 92% for some hours. The opposite error is as common: stopping oxygen for feeds, transport or a scan."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rsp-cyl",
+      "content": [
+        {
+          "text": "How long will the cylinder last?",
+          "bold": true
+        },
+        {
+          "text": " Hours = litres left / (flow x 60). Litres left = full volume x (gauge reading / full pressure). A 660 L cylinder half full at 2 L/min: 330 / 120 = about 2 and three quarter hours. Work it out before the ambulance leaves, and carry twice what you need."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rsp-mask",
+      "questionId": "q-rsp-mask"
+    },
+    {
+      "type": "heading",
+      "id": "h-rsp-ards",
+      "level": 1,
+      "text": "ARDS: the wet, stiff lung",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-rsp-pard",
+      "content": [
+        {
+          "text": "In ARDS an insult, most often "
+        },
+        {
+          "text": "pneumonia, sepsis, aspiration, near-drowning or shock",
+          "bold": true
+        },
+        {
+          "text": ", makes the lung vessels leak. Air sacs fill and fold shut. The blood passes them without oxygen, and the lung turns stiff. In India add "
+        },
+        {
+          "text": "dengue, malaria and scrub typhus",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-pal",
+      "caption": "Paediatric ARDS (PALICC-2, 2023)",
+      "rowHeaders": true,
+      "columns": [
+        "Item",
+        "Rule"
+      ],
+      "rows": [
+        {
+          "id": "r-time",
+          "cells": [
+            "Timing",
+            [
+              {
+                "text": "Within "
+              },
+              {
+                "text": "7 days",
+                "bold": true
+              },
+              {
+                "text": " of a known insult. Not lung disease of birth"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-film",
+          "cells": [
+            "Film",
+            [
+              {
+                "text": "New shadow, "
+              },
+              {
+                "text": "one side or both",
+                "bold": true
+              },
+              {
+                "text": ", not just collapse or fluid. No film to be had? Call it possible ARDS"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "Oedema",
+            "Not fully explained by heart failure or fluid overload"
+          ]
+        },
+        {
+          "id": "r-niv",
+          "cells": [
+            "On CPAP of 5 or more by full mask",
+            [
+              {
+                "text": "PaO2/FiO2 "
+              },
+              {
+                "text": "300 or less",
+                "bold": true
+              },
+              {
+                "text": ", or SpO2/FiO2 "
+              },
+              {
+                "text": "250 or less",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inv",
+          "cells": [
+            "On a ventilator",
+            [
+              {
+                "text": "Oxygenation index "
+              },
+              {
+                "text": "4 or more",
+                "bold": true
+              },
+              {
+                "text": ", or saturation index "
+              },
+              {
+                "text": "5 or more",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-sev",
+          "cells": [
+            "Severe, judged after 4 hours",
+            [
+              {
+                "text": "Oxygenation index "
+              },
+              {
+                "text": "16 or more",
+                "bold": true
+              },
+              {
+                "text": ", saturation index 12 or more. On a mask: 100 or less, or 150 or less"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pos",
+          "cells": [
+            "Possible ARDS",
+            "Same ratios on nasal CPAP, or high flow of 1.5 L/kg/min or 30 L/min or more"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "id": "b-rsp-oi",
+      "mnemonic": "OI and OSI",
+      "expansion": [
+        {
+          "text": "OI = mean airway pressure x FiO2 x 100 / PaO2.",
+          "bold": true
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "OSI",
+          "bold": true
+        },
+        {
+          "text": " puts SpO2 in place of PaO2: use it when SpO2 is 97% or less. FiO2 is a fraction: 0.6, not 60"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-vent",
+      "caption": "Ventilate gently (PALICC-2)",
+      "rowHeaders": true,
+      "columns": [
+        "Setting",
+        "Target"
+      ],
+      "rows": [
+        {
+          "id": "r-tv",
+          "cells": [
+            "Tidal volume",
+            [
+              {
+                "text": "6 to 8 mL/kg",
+                "bold": true
+              },
+              {
+                "text": " of ideal weight; 4 to 6 if pressures are too high"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-plat",
+          "cells": [
+            "Plateau pressure",
+            [
+              {
+                "text": "28 cmH2O or less",
+                "bold": true
+              },
+              {
+                "text": "; up to 32 if the chest wall is stiff"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-dp",
+          "cells": [
+            "Driving pressure (plateau minus PEEP)",
+            [
+              {
+                "text": "15 cmH2O or less",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-peep",
+          "cells": [
+            "PEEP",
+            "From 5 upwards by the PEEP and FiO2 table. Watch the blood pressure"
+          ]
+        },
+        {
+          "id": "r-spo2",
+          "cells": [
+            "SpO2",
+            "Mild or moderate: 92 to 97%. Severe: below 92% is acceptable once PEEP is set well. Avoid long spells under 88% or above 97%"
+          ]
+        },
+        {
+          "id": "r-ph",
+          "cells": [
+            "Carbon dioxide",
+            [
+              {
+                "text": "Let it rise while "
+              },
+              {
+                "text": "pH is 7.20 or more",
+                "bold": true
+              },
+              {
+                "text": ". Not with raised brain pressure or severe lung hypertension"
+              }
+            ]
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-adj",
+      "caption": "The rest of the care",
+      "rowHeaders": true,
+      "columns": [
+        "Measure",
+        "Advice"
+      ],
+      "rows": [
+        {
+          "id": "r-fluid",
+          "cells": [
+            "Fluid",
+            [
+              {
+                "text": "Resuscitate shock, then "
+              },
+              {
+                "text": "avoid a positive balance",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-feed",
+          "cells": [
+            "Food",
+            "Milk by tube, early"
+          ]
+        },
+        {
+          "id": "r-sed",
+          "cells": [
+            "Sedation",
+            "Lightest that works. Muscle relaxant if he fights the ventilator"
+          ]
+        },
+        {
+          "id": "r-blood",
+          "cells": [
+            "Blood",
+            "Not if haemoglobin is 7 g/dL or more and he is stable"
+          ]
+        },
+        {
+          "id": "r-prone",
+          "cells": [
+            [
+              {
+                "text": "Prone position, oscillation",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Not as a first routine step",
+                "bold": true
+              },
+              {
+                "text": ": the PROSpect trial (424 children, 2026) found no more ventilator-free days"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            "Nitric oxide, surfactant, steroids",
+            "Not routine for ARDS itself. Give a steroid if the cause needs it"
+          ]
+        },
+        {
+          "id": "r-ecmo",
+          "cells": [
+            "ECMO",
+            "Talk early if he worsens and the cause can heal"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rsp-oi",
+      "questionId": "q-rsp-oi"
+    },
+    {
+      "type": "question",
+      "id": "b-q-rsp-ventq",
+      "questionId": "q-rsp-ventq"
+    },
+    {
+      "type": "heading",
+      "id": "h-rsp-other",
+      "level": 1,
+      "text": "Water, collapse, air, and the long-term lung",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-oed",
+      "caption": "Lung oedema: find the cause",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Clue",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-heart",
+          "cells": [
+            [
+              {
+                "text": "Heart",
+                "bold": true
+              }
+            ],
+            "Large heart, gallop, big liver",
+            [
+              {
+                "text": "Sit up, oxygen or CPAP, "
+              },
+              {
+                "text": "furosemide 1 mg/kg IV, at most 40 mg",
+                "bold": true
+              },
+              {
+                "text": ", inotrope"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-fluid",
+          "cells": [
+            "Too much fluid",
+            "Day 3 of dengue or after many boluses",
+            "Stop fluid, furosemide"
+          ]
+        },
+        {
+          "id": "r-neg",
+          "cells": [
+            [
+              {
+                "text": "After a blocked airway",
+                "bold": true
+              },
+              {
+                "text": " opens"
+              }
+            ],
+            "Minutes after a tube or foreign body is removed, pink froth",
+            "CPAP; settles in 1 to 2 days"
+          ]
+        },
+        {
+          "id": "r-scorp",
+          "cells": [
+            [
+              {
+                "text": "Scorpion sting",
+                "bold": true
+              }
+            ],
+            "Cold sweaty limbs, fast pulse, high then low pressure",
+            [
+              {
+                "text": "Prazosin 30 mcg/kg",
+                "bold": true
+              },
+              {
+                "text": " by mouth, again at 3 hours if needed; antivenom"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-other",
+          "cells": [
+            "Fits, head injury, high altitude",
+            "The history",
+            "Treat the cause; oxygen and descent for altitude"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-air",
+      "caption": "Collapse or air?",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Collapse (atelectasis)",
+        "Pneumothorax"
+      ],
+      "rows": [
+        {
+          "id": "r-what",
+          "cells": [
+            "What",
+            "Air has left the lung",
+            "Air sits around the lung"
+          ]
+        },
+        {
+          "id": "r-heart",
+          "cells": [
+            "Heart moves",
+            [
+              {
+                "text": "Towards",
+                "bold": true
+              },
+              {
+                "text": " the dark, dull side"
+              }
+            ],
+            [
+              {
+                "text": "Away",
+                "bold": true
+              },
+              {
+                "text": ", if under tension"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tap",
+          "cells": [
+            "On tapping",
+            "Dull",
+            "Very resonant"
+          ]
+        },
+        {
+          "id": "r-why",
+          "cells": [
+            "Causes",
+            "Mucus in asthma, foreign body, TB node, weak cough, bed rest",
+            "Tall thin teenager, asthma, staph pneumonia, ventilator, injury"
+          ]
+        },
+        {
+          "id": "r-rx",
+          "cells": [
+            "Treatment",
+            "Treat the cause, chest physiotherapy, sit out of bed. Bronchoscopy if a foreign body is likely or it does not clear",
+            "See below"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-rsp-ptx",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-ten",
+          "text": [
+            {
+              "text": "Tension: needle before film.",
+              "bold": true
+            },
+            {
+              "text": " Large cannula, second space, mid-clavicular line, above the rib. Then a drain."
+            }
+          ]
+        },
+        {
+          "id": "i-small",
+          "text": "Rim under 2 cm at the hilum, no distress, older child, no injury: oxygen and watch."
+        },
+        {
+          "id": "i-big",
+          "text": "Rim over 2 cm, or distress: needle aspiration. Repeat film at 4 hours."
+        },
+        {
+          "id": "i-drain",
+          "text": "Drain (10 F pigtail) if aspiration fails, if it returns within 7 days, or if the lungs are diseased."
+        },
+        {
+          "id": "i-later",
+          "text": [
+            {
+              "text": "Second time on the same side: pleurodesis. No flying until cleared, no smoking, "
+            },
+            {
+              "text": "no scuba diving ever",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rsp-med",
+      "content": [
+        {
+          "text": "Pneumomediastinum",
+          "bold": true
+        },
+        {
+          "text": ": air tracks to the neck after asthma, hard cough or vomiting. There is chest pain and a "
+        },
+        {
+          "text": "crackle under the skin",
+          "bold": true
+        },
+        {
+          "text": " of the neck. Most need only rest, pain relief and treatment of the cause. Think of a torn oesophagus if there was forceful vomiting, fever or a very ill child."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-rsp-case",
+      "title": "The ventilator alarm",
+      "presentation": "A 3-year-old ventilated for staph pneumonia suddenly drops to SpO2 60%. Pulse 180, BP 60/30. The right chest does not move.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you run through?",
+          "reveal": [
+            {
+              "text": "DOPE: tube "
+            },
+            {
+              "text": "D",
+              "bold": true
+            },
+            {
+              "text": "isplaced, "
+            },
+            {
+              "text": "O",
+              "bold": true
+            },
+            {
+              "text": "bstructed, "
+            },
+            {
+              "text": "P",
+              "bold": true
+            },
+            {
+              "text": "neumothorax, "
+            },
+            {
+              "text": "E",
+              "bold": true
+            },
+            {
+              "text": "quipment. Take him off the ventilator and bag him by hand."
+            }
+          ]
+        },
+        {
+          "id": "s-s2",
+          "prompt": "Bagging is stiff. The tube is at the right mark and a suction catheter passes. The right side is resonant. What now?",
+          "reveal": "Tension pneumothorax. Needle the second right space, mid-clavicular line, at once. No film first."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Air hisses out and BP rises. Next?",
+          "reveal": "A chest drain, since the needle buys only minutes. Then a film."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rsp-airq",
+      "questionId": "q-rsp-airq"
+    },
+    {
+      "type": "table",
+      "id": "b-rsp-chr",
+      "caption": "Symptoms that stay or keep coming back",
+      "rowHeaders": true,
+      "columns": [
+        "Story",
+        "Think of",
+        "First step"
+      ],
+      "rows": [
+        {
+          "id": "r-cough",
+          "cells": [
+            "Cough beyond 3 to 4 weeks",
+            [
+              {
+                "text": "TB",
+                "bold": true
+              },
+              {
+                "text": ", asthma, wet cough of bacterial bronchitis, pertussis"
+              }
+            ],
+            "Film, TB test, spirometry from about 6 years"
+          ]
+        },
+        {
+          "id": "r-same",
+          "cells": [
+            [
+              {
+                "text": "Pneumonia in the "
+              },
+              {
+                "text": "same lobe",
+                "bold": true
+              }
+            ],
+            "Foreign body, TB node, malformation",
+            "CT or bronchoscopy"
+          ]
+        },
+        {
+          "id": "r-many",
+          "cells": [
+            "Pneumonia in different lobes",
+            "Aspiration, asthma, cystic fibrosis, cilia or immune defect, HIV",
+            "Swallow history, sweat test, immune tests"
+          ]
+        },
+        {
+          "id": "r-club",
+          "cells": [
+            [
+              {
+                "text": "Clubbing",
+                "bold": true
+              },
+              {
+                "text": ", poor growth, effort intolerance"
+              }
+            ],
+            "Bronchiectasis, interstitial disease, heart disease",
+            "CT chest, echo"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-rsp-long",
+      "content": [
+        {
+          "text": "Chronic failure",
+          "bold": true
+        },
+        {
+          "text": " comes slowly: muscle disease, scoliosis, bad lungs, a small or floppy airway. Carbon dioxide rises first "
+        },
+        {
+          "text": "in sleep",
+          "bold": true
+        },
+        {
+          "text": ": morning headache, restless nights, poor school work, weight loss. Test overnight oximetry with carbon dioxide. Weak muscles need a mask ventilator at night, cough assistance and vaccines. Oxygen alone can worsen the carbon dioxide."
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-rsp-india",
+      "content": [
+        {
+          "text": "Make oxygen dependable: an oximeter in every ward and ambulance, a concentrator or plant with a cylinder as backup, and someone named to check it daily. "
+        },
+        {
+          "text": "Home oxygen",
+          "bold": true
+        },
+        {
+          "text": " is for a stable child whose SpO2 stays at 93% or less (90% or less under 1 year) on three readings. Plan for power cuts, and allow no flame or smoking in the room."
+        }
+      ],
+      "sources": [
+        "WHO: oxygen therapy for children (2016)",
+        "ATS: home oxygen therapy for children (2019)"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-rsp-home",
+      "questionId": "q-rsp-home"
+    },
+    {
+      "type": "summary",
+      "id": "b-rsp-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Less effort with a dull child means failure. Bag first, blood gas later."
+        },
+        {
+          "id": "p-b",
+          "text": "Oxygen below 90%, or below 94% with emergency signs. Prongs first. A mask needs at least 5 L/min."
+        },
+        {
+          "id": "p-c",
+          "text": "High flow 2 L/kg/min up to 10 kg. Judge it at 1 hour."
+        },
+        {
+          "id": "p-d",
+          "text": "ARDS: oxygenation index 4 or more; severe at 16. Tidal volume 6 to 8 mL/kg, plateau 28 or less, driving pressure 15 or less."
+        },
+        {
+          "id": "p-e",
+          "text": "Routine prone position did not help children in PROSpect."
+        },
+        {
+          "id": "p-f",
+          "text": "Tension pneumothorax: needle first, film later."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-rsp-tire",
+      "stem": "A 4-year-old with severe asthma has breathed 58 a minute for 6 hours. Now the rate is 30, the wheeze is faint and she is drowsy. SpO2 is 95% on a mask. PaCO2 is 48 mmHg. How do you read this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "She is improving: slower rate and less wheeze"
+        },
+        {
+          "key": "B",
+          "text": "She is stable, as SpO2 is 95%"
+        },
+        {
+          "key": "C",
+          "text": "She is failing and needs breathing support now"
+        },
+        {
+          "key": "D",
+          "text": "She needs a sedative to rest"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Both numbers moved the right way",
+          "B": "The oximeter is what we watch",
+          "D": "She does look worn out"
+        },
+        "whyRight": "In an asthma attack the child blows off carbon dioxide, so PaCO2 starts at 30 to 35. When it climbs into the normal range and past it, the muscles are giving out.",
+        "memoryCues": [
+          "Quiet, sleepy, slower: not better."
+        ],
+        "allOptions": {
+          "A": "Drowsiness with a quiet chest means little air is moving",
+          "B": "Added oxygen keeps SpO2 up while carbon dioxide climbs",
+          "C": "PaCO2 should be low in an attack. A raised one with drowsiness is failure",
+          "D": "A sedative can stop her breathing"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: oxygen therapy in office practice"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "respiratory failure",
+        "blood gas"
+      ],
+      "teaches": [
+        "b-rsp-quiet",
+        "b-rsp-types"
+      ]
+    },
+    {
+      "id": "q-rsp-mask",
+      "stem": "A 10-month-old with pneumonia has SpO2 of 87%. A nurse puts on a simple face mask at 2 L/min \"to be gentle\". What should you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Leave it: 2 L/min is right for an infant"
+        },
+        {
+          "key": "B",
+          "text": "Change to nasal prongs at 1 to 2 L/min and aim for 92% or more"
+        },
+        {
+          "key": "C",
+          "text": "Raise the mask to 15 L/min and keep it on for a day"
+        },
+        {
+          "key": "D",
+          "text": "No oxygen until SpO2 is under 85%"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "That flow is right for prongs",
+          "C": "More oxygen seems safer",
+          "D": "Mild falls are common"
+        },
+        "whyRight": "A mask is a small box over the face. It takes at least 5 L/min to wash out carbon dioxide.",
+        "memoryCues": [
+          "Mask: 5 or more. Prongs: 1 to 2 for an infant."
+        ],
+        "allOptions": {
+          "A": "Under 5 L/min a mask traps his own breath",
+          "B": "Low flow, no rebreathing, and he can still feed",
+          "C": "A simple mask does not need 15, and no target has been set",
+          "D": "Below 90% needs oxygen: deaths rise in pneumonia below this"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: oxygen therapy in office practice"
+          },
+          {
+            "source": "WHO: oxygen therapy for children (2016)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "oxygen"
+      ],
+      "teaches": [
+        "b-rsp-device",
+        "b-rsp-free"
+      ]
+    },
+    {
+      "id": "q-rsp-oi",
+      "stem": "A 6-year-old with dengue shock was ventilated 5 hours ago. FiO2 is 0.8, mean airway pressure 14 cmH2O, PaO2 56 mmHg. The film shows shadows on both sides. Heart function is normal. What is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not ARDS, as there is no pneumonia"
+        },
+        {
+          "key": "B",
+          "text": "Mild to moderate ARDS"
+        },
+        {
+          "key": "C",
+          "text": "Lung oedema from fluid overload, so ARDS is ruled out"
+        },
+        {
+          "key": "D",
+          "text": "Severe ARDS: oxygenation index 20"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Pneumonia is the usual cause",
+          "B": "56 is not far below 60",
+          "C": "Dengue lungs do get wet"
+        },
+        "whyRight": "The same PaO2 means different things at different pressures. The index puts pressure, oxygen and result in one figure.",
+        "memoryCues": [
+          "4 is ARDS. 16 is severe."
+        ],
+        "allOptions": {
+          "A": "Any insult in the last 7 days counts, dengue shock included",
+          "B": "The index weighs how hard you work for that 56",
+          "C": "It counts as ARDS if overload does not fully explain it, and he can have both",
+          "D": "14 x 0.8 x 100 / 56 = 20, and 16 or more is severe"
+        },
+        "references": [
+          {
+            "source": "PALICC-2: paediatric acute respiratory distress syndrome (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "ARDS",
+        "PALICC-2"
+      ],
+      "teaches": [
+        "b-rsp-pal",
+        "b-rsp-oi"
+      ]
+    },
+    {
+      "id": "q-rsp-ventq",
+      "stem": "The same boy weighs 20 kg, his ideal weight. Tidal volume is 200 mL, plateau 34, PEEP 6. pH is 7.36, SpO2 93%. What do you change first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cut the tidal volume towards 120 mL and accept a higher carbon dioxide"
+        },
+        {
+          "key": "B",
+          "text": "Nothing: gases are good"
+        },
+        {
+          "key": "C",
+          "text": "Turn him prone and add nitric oxide"
+        },
+        {
+          "key": "D",
+          "text": "Raise the volume to bring SpO2 to 99%"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "The numbers on the gas are fine",
+          "C": "Rescue steps feel right in severe ARDS",
+          "D": "Higher is felt to be safer"
+        },
+        "whyRight": "Only part of an ARDS lung still opens. A normal breath over-stretches that small part. Aim for 6 mL/kg or a little more, plateau 28 or less, and pH 7.20 or more.",
+        "memoryCues": [
+          "Protect the lung, not the gas."
+        ],
+        "allOptions": {
+          "A": "It is 10 mL/kg with a driving pressure of 28. Both injure the lung",
+          "B": "A good gas bought with these pressures costs him his lungs",
+          "C": "First ventilate safely. Neither is routine",
+          "D": "Above 97% is not wanted, and more stretch does harm"
+        },
+        "references": [
+          {
+            "source": "PALICC-2: paediatric acute respiratory distress syndrome (2023)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "ventilation"
+      ],
+      "teaches": [
+        "b-rsp-vent",
+        "b-rsp-adj"
+      ]
+    },
+    {
+      "id": "q-rsp-airq",
+      "stem": "A 5-year-old with asthma is a little better on treatment, but the right lower chest is dull with faint breath sounds. The film shows a white wedge there, with the heart pulled to the right. SpO2 is 93%. What next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Needle the second right space"
+        },
+        {
+          "key": "B",
+          "text": "Chest drain for fluid"
+        },
+        {
+          "key": "C",
+          "text": "Treat the asthma, chest physiotherapy, sit him up and repeat the film"
+        },
+        {
+          "key": "D",
+          "text": "Two weeks of IV antibiotics"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Faint sounds on one side suggest trapped air",
+          "B": "Dullness fits fluid",
+          "D": "A white patch looks like pneumonia"
+        },
+        "whyRight": "Collapse loses volume, so the heart and diaphragm move towards it. Bronchoscopy is for suspected foreign body or a lung that stays shut.",
+        "memoryCues": [
+          "Pulled in: collapse. Pushed out: air or fluid."
+        ],
+        "allOptions": {
+          "A": "Air is resonant, and pushes the heart away",
+          "B": "A large effusion pushes the heart away. Here it is pulled in",
+          "C": "Mucus has blocked an airway and the lung beyond it has collapsed",
+          "D": "Volume loss without fever or toxicity is a plug, not pus"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: pneumothorax in children"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "atelectasis",
+        "pneumothorax"
+      ],
+      "teaches": [
+        "b-rsp-air",
+        "b-rsp-ptx"
+      ]
+    },
+    {
+      "id": "q-rsp-home",
+      "stem": "A 13-year-old boy with Duchenne muscular dystrophy has morning headaches and falls asleep in class. Daytime SpO2 is 96%. What is the most useful plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Home oxygen at 2 L/min at night"
+        },
+        {
+          "key": "B",
+          "text": "Overnight oximetry with carbon dioxide, then mask ventilation at night"
+        },
+        {
+          "key": "C",
+          "text": "Reassure him, since SpO2 is normal"
+        },
+        {
+          "key": "D",
+          "text": "Brain scan for the headaches"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Low oxygen in sleep is likely",
+          "C": "96% looks safe",
+          "D": "Morning headache suggests raised pressure"
+        },
+        "whyRight": "In deep sleep only the diaphragm works, and his is weak. Night ventilation relieves symptoms and lengthens life.",
+        "memoryCues": [
+          "Weak muscles need a push, not only oxygen."
+        ],
+        "allOptions": {
+          "A": "Oxygen treats the number, and carbon dioxide can climb unseen",
+          "B": "His muscles move too little air in sleep",
+          "C": "Failure shows in sleep first, years before the day",
+          "D": "In him carbon dioxide is far more likely"
+        },
+        "references": [
+          {
+            "source": "ATS: home oxygen therapy for children (2019)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "chronic failure"
+      ],
+      "teaches": [
+        "b-rsp-long",
+        "b-rsp-chr"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-rsp-1",
+      "front": "A grunt points to which part?",
+      "back": "The lung tissue: pneumonia, oedema or ARDS.",
+      "sourceBlockId": "b-rsp-where",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-2",
+      "front": "Gas cut-offs for type 1 and type 2 failure?",
+      "back": "PaO2 below 60 mmHg in air; PaCO2 above 50 mmHg with a low pH.",
+      "sourceBlockId": "b-rsp-types",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-3",
+      "front": "Normal PaCO2 in a severe asthma attack?",
+      "back": "The child is tiring.",
+      "sourceBlockId": "b-rsp-quiet",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-4",
+      "front": "SpO2 to start oxygen?",
+      "back": "Below 90%; below 94% with emergency signs.",
+      "sourceBlockId": "b-rsp-when",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-5",
+      "front": "Lowest flow for a simple mask?",
+      "back": "5 L/min, or he rebreathes carbon dioxide.",
+      "sourceBlockId": "b-rsp-device",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-6",
+      "front": "High flow for a 14 kg child?",
+      "back": "22 L/min: 20 for the first 10 kg, 0.5 for each kg above.",
+      "sourceBlockId": "b-rsp-device",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-7",
+      "front": "When do you judge high flow?",
+      "back": "At 1 hour: both rates should be falling.",
+      "sourceBlockId": "b-rsp-hfnc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-8",
+      "front": "Oxygenation index for ARDS and for severe ARDS?",
+      "back": "4 or more; 16 or more.",
+      "sourceBlockId": "b-rsp-pal",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-9",
+      "front": "Oxygenation index formula?",
+      "back": "Mean airway pressure x FiO2 x 100 / PaO2.",
+      "sourceBlockId": "b-rsp-oi",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-10",
+      "front": "Plateau and driving pressure limits?",
+      "back": "28 and 15 cmH2O.",
+      "sourceBlockId": "b-rsp-vent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-11",
+      "front": "Lowest pH you accept in ARDS?",
+      "back": "7.20.",
+      "sourceBlockId": "b-rsp-vent",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-12",
+      "front": "What did PROSpect show?",
+      "back": "Early routine prone position or oscillation gives no more ventilator-free days.",
+      "sourceBlockId": "b-rsp-adj",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-13",
+      "front": "Which way does the heart move in collapse?",
+      "back": "Towards the collapsed side.",
+      "sourceBlockId": "b-rsp-air",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-14",
+      "front": "DOPE?",
+      "back": "Displaced, obstructed, pneumothorax, equipment.",
+      "sourceBlockId": "b-rsp-case",
+      "kind": "manual"
+    },
+    {
+      "id": "c-rsp-15",
+      "front": "First sign of failure in a child with weak muscles?",
+      "back": "High carbon dioxide in sleep: morning headache and sleepiness.",
+      "sourceBlockId": "b-rsp-long",
+      "kind": "manual"
+    }
+  ]
+}

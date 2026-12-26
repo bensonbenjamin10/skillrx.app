@@ -16,7 +16,7 @@
 - Loss and bereavement (30): `b-bhv-loss`
 - Enuresis and voiding dysfunction (580): `b-bhv-def` to `b-bhv-spray`
 - Sleep medicine (31): `b-bhv-hours` to `b-bhv-osa`, `b-bhv-term`
-- Left out: tic drug doses and chelation doses (specialist; lead poisoning belongs to the poisoning note); conduct disorder treatment (Adolescent mental health note); narcolepsy and restless legs, named in no detail
+- Left out: tic drug doses and chelation doses (specialist; lead poisoning belongs to the poisoning note); conduct disorder treatment (Adolescent mental health note); treatment of narcolepsy and restless legs (named in `b-bhv-day2`)
 
 ## Verify
 
@@ -28,8 +28,11 @@ Confirmed while building:
 - Lead: WHO 2021 guideline read: act on the source from 5, iron and calcium if low, chelate from 45, close watch from 70 micrograms/dL.
 - Tele-MANAS 14416: PMC12966818 (24 hours, more than 20 languages).
 
-UNCHECKED until the review below:
-- Iron 3 mg/kg/day for spells: usual treatment dose for iron deficiency (PMC13175440); a spell trial used 6 mg/kg for 3 months (PMC10704295).
-- Injected rather than oral chelation from 70 micrograms/dL (standard teaching; WHO allows either from 45).
-- Oxybutynin limit of 15 mg/day (recalled, short-acting tablets).
-- 1 in 7 become dry each year; sleep hours under 3 years; waking a child before the usual hour of a night terror; snoring 3 nights a week (standard teaching).
+Reviewer (26 Dec 2026):
+- Confirmed: oxybutynin at most 15 mg/day, short-acting tablets, over 5 years (US label: 5 mg three times a day). It does not apply to long-acting tablets.
+- Confirmed: iron 3 mg/kg/day (PMC13175440). Spell trials used 4 mg/kg/day (PMC12557941) and 6 mg/kg/day (PMC10704295), now stated.
+- Confirmed: snoring 3 nights a week (PMC13756147); about 15% become dry each year (PMC13384243); 1 event an hour on a sleep study (PMC13856579); 200 mL fluid rule (ICCS 2020).
+- Corrected: "pica and pallor" were sent to the twice-weekly programme syrup, which only prevents iron lack. Now daily treatment iron. Deworming from 1 year.
+- Corrected: lead 70 or more. WHO 2021 makes injected chelation a must for encephalopathy, and asks for close watch from 70; the row now says so.
+- Added: `b-bhv-day2` (daytime sleepiness); a spell over 1 minute needs another cause sought (IAP).
+- UNCHECKED: injecting at 70 or more in a well child (usual practice, WHO allows either route); sleep hours under 3 years (AASM 2016, recalled); waking a child before the usual hour of a terror; `b-bhv-day2` (standard teaching).

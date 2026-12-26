@@ -21,11 +21,12 @@ Confirmed while building:
 - Thin-fat Indian baby: PMC10305862.
 - Copied so that notes agree: birth timing, Doppler, MOMS shunt 40 against 82%, twin laser, arrhythmia drugs, adrenal hyperplasia, MTP and PCPNDT from the obstetrics notes "fgr-macrosomia-doppler", "fetdis-rhesus-hydrops-therapy", "twins-chorionicity-ttts", "embryo-development-milestones" and "teratol-drugs-in-pregnancy"; glucose times and thresholds from "nmet-idm-hypoglycaemia"; hernia and gastroschisis care from "nnec-gut-surgical"; catch-up growth from "growth-assessment-short-stature".
 
-UNCHECKED until the review below:
-- Order in which biophysical items are lost; fetal sleep of 20 to 40 minutes.
-- Response to sound at 24 to 28 weeks and voice recognition after birth.
-- Closure of spina bifida within 2 to 3 days of birth; outlook for walking at L4.
-- First kidney scan after day 3, and which babies need one sooner (the IAP chapter on antenatal hydronephrosis was opened but this line was not found).
-- CMV testing before 3 weeks of age; phenytoin, tobacco and ACE inhibitor effects; folic acid 5 mg from a month before conception to 12 weeks after an affected pregnancy.
-- "About 7 in 8" babies treated without gain in adrenal hyperplasia: arithmetic for a recessive disease in girls only (1 in 8 is an affected girl).
-- AHA 2014 fetal cardiac statement and ESC pregnancy guideline are named as background and were not opened.
+Reviewer (26 Dec 2026):
+- Corrected: first kidney scan from "after the first 3 days" to after 48 hours, most units day 3 to 7; sooner for suspected outlet block or severe disease on both sides, PMC13551443. IAP 2022 only says to wait for good hydration.
+- Corrected: spina bifida repair from "first 2 to 3 days" to within 48 to 72 hours, PMC13726821; the CNS guideline page is titled closure within 48 hours (title seen, text not opened).
+- Walking at L4: wording softened (braces, wheelchair for distance, may fade in the teens). UNCHECKED, standard teaching.
+- Confirmed: folic acid 4 to 5 mg after an affected pregnancy, to 12 weeks, PMC13893368. CMV test within 21 days, PMC13692381.
+- Confirmed by arithmetic: 7 in 8 gain nothing from dexamethasone in adrenal hyperplasia.
+- Added: `b-fet-liquor`. Lines for low and high liquor (2 cm or 5 cm; 8 cm or 24 cm) are UNCHECKED, standard teaching.
+- UNCHECKED, standard teaching: order in which biophysical items are lost; fetal sleep of 20 to 40 minutes; response to sound and voice; phenytoin, tobacco and ACE inhibitor effects.
+- AHA 2014 and ESC statements are still background only, not opened.

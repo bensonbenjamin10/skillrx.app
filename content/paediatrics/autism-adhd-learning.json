@@ -66,7 +66,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-asd-qred",
@@ -489,7 +490,7 @@
                 "text": ", from 5 years"
               }
             ],
-            "0.25 mg/day under 20 kg, 0.5 mg/day from 20 kg. Double after 4 days",
+            "0.25 mg/day under 20 kg, 0.5 mg/day from 20 kg. Double after 4 days. Then wait 2 weeks before each small rise. No data under 15 kg",
             [
               {
                 "text": "0.5 to "
@@ -701,6 +702,66 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-asd-types",
+      "caption": "Name the type, then look for its partners",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "What to know"
+      ],
+      "rows": [
+        {
+          "id": "r-comb",
+          "cells": [
+            [
+              {
+                "text": "Combined",
+                "bold": true
+              }
+            ],
+            "Both groups of symptoms. The commonest type, 60 to 70%"
+          ]
+        },
+        {
+          "id": "r-inat",
+          "cells": [
+            [
+              {
+                "text": "Mainly inattentive",
+                "bold": true
+              }
+            ],
+            "25 to 30%. A quiet dreamer who loses things. Often missed, above all in girls"
+          ]
+        },
+        {
+          "id": "r-hyp",
+          "cells": [
+            [
+              {
+                "text": "Mainly hyperactive and impulsive",
+                "bold": true
+              }
+            ],
+            "8 to 10%. Seen from about 4 years"
+          ]
+        },
+        {
+          "id": "r-part",
+          "cells": [
+            [
+              {
+                "text": "Partners (IAP figures)",
+                "bold": true
+              }
+            ],
+            "Learning disorder in about 70%, oppositional defiant disorder in 50%, conduct disorder in 25%. Also anxiety, low mood, tics and autism"
+          ]
+        }
+      ]
+    },
+    {
       "type": "algorithm",
       "id": "b-asd-steps",
       "title": "A restless, inattentive child",
@@ -828,7 +889,7 @@
                 "bold": true
               }
             ],
-            "0.5 mg/kg/day for at least 3 days, then 1.2 mg/kg/day",
+            "0.5 mg/kg/day for at least 3 days, then 1.2 mg/kg/day. Over 70 kg: 40 mg, then 80 mg/day",
             [
               {
                 "text": "1.4 mg/kg/day or 100 mg/day",
@@ -1054,6 +1115,71 @@
       ]
     },
     {
+      "type": "table",
+      "id": "b-asd-heartest",
+      "caption": "Which hearing test at which age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Test",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-new",
+          "cells": [
+            [
+              {
+                "text": "Newborn to 6 months",
+                "bold": true
+              }
+            ],
+            "Otoacoustic emissions and brainstem response (BERA)",
+            "Emissions alone miss auditory neuropathy. A baby who was in intensive care needs BERA"
+          ]
+        },
+        {
+          "id": "r-vra",
+          "cells": [
+            [
+              {
+                "text": "About 6 months to 2.5 years",
+                "bold": true
+              }
+            ],
+            "Visual reinforcement audiometry: turns to a sound and sees a toy light up",
+            "Use BERA if he cannot take part"
+          ]
+        },
+        {
+          "id": "r-play",
+          "cells": [
+            [
+              {
+                "text": "About 2.5 to 5 years",
+                "bold": true
+              }
+            ],
+            "Play audiometry: drops a block at each sound",
+            "Add tympanometry for glue ear"
+          ]
+        },
+        {
+          "id": "r-pta",
+          "cells": [
+            [
+              {
+                "text": "From about 5 years",
+                "bold": true
+              }
+            ],
+            "Pure tone audiometry",
+            "Tests each ear and each pitch"
+          ]
+        }
+      ]
+    },
+    {
       "type": "question",
       "id": "b-q-asd-qsld",
       "questionId": "q-asd-qsld"
@@ -1082,14 +1208,14 @@
           "bold": true
         },
         {
-          "text": " the AIIMS-modified INCLEN tool makes the diagnosis. Under 6 years every child is certified as moderate autism and assessed again at 6. From 6 years the ISAA score sets the percentage: 70 gives 40%, 107 to 123 gives 70%, above 153 gives 100%. "
+          "text": " the AIIMS-modified INCLEN tool makes the diagnosis. Under 6 years every child is certified as moderate autism on a temporary certificate, and assessed again between 6 and 7 years. From 6 years the ISAA score sets the percentage: 70 gives 40%, 107 to 123 gives 70%, above 153 gives 100%. "
         },
         {
           "text": "Learning disability:",
           "bold": true
         },
         {
-          "text": " teachers screen at 8 years or class 3, whichever is first. A certificate needs an IQ of 85 or more and a result 3 standard deviations below the class on the NIMHANS battery. Boards such as CBSE allow extra time and a scribe. The DEIC gives free therapy under RBSK."
+          "text": " teachers screen at 8 years or class 3, whichever is first. Certificates start at 8 years and are temporary until 18. They need an IQ of 85 or more, and either a NIMHANS battery result 3 standard deviations below the class (the flow chart in the same rules says 3 classes below) or an NIEPID score under 40% for work three classes below. Boards such as CBSE allow extra time and a scribe. The DEIC gives free therapy under RBSK."
         }
       ],
       "sources": [

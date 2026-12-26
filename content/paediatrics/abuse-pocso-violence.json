@@ -64,7 +64,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-abn-bruise",
@@ -300,6 +301,14 @@
           ]
         },
         {
+          "id": "r-geni",
+          "cells": [
+            "Genital bleeding or soreness",
+            "Lichen sclerosus, urethral prolapse, straddle injury, threadworm, streptococcal vulvitis",
+            "White thin skin, a red ring at the urethra, or a clear witnessed fall. If in doubt, report"
+          ]
+        },
+        {
           "id": "r-folk",
           "cells": [
             "Linear marks",
@@ -397,7 +406,7 @@
           "branches": [
             {
               "label": "Yes",
-              "outcome": "Follow the steps for sexual abuse, and report under POCSO section 19"
+              "outcome": "Follow the steps for sexual abuse, and report under POCSO section 19. Any injury still needs the tests below for the child's age"
             },
             {
               "label": "No",
@@ -554,7 +563,7 @@
       "type": "case",
       "id": "b-abn-case",
       "title": "The scald",
-      "presentation": "A 2-year-old has scalds on both feet to the same height, with a sharp upper edge and spared soles. The aunt says he \"stepped into the bath\" last night. He is quiet and does not cry when examined.",
+      "presentation": "A 20-month-old has scalds on both feet to the same height, with a sharp upper edge and spared soles. The aunt says he \"stepped into the bath\" last night. He is quiet and does not cry when examined.",
       "steps": [
         {
           "id": "s-s1",
@@ -564,7 +573,7 @@
         {
           "id": "s-s2",
           "prompt": "What do you do first?",
-          "reveal": "Pain relief, burn care and fluids by area. Then a full examination without clothes, and a skeletal survey since he is 2 or under."
+          "reveal": "Pain relief, burn care and fluids by area. Then a full examination without clothes, and a skeletal survey since he is under 2."
         },
         {
           "id": "s-s3",
@@ -727,14 +736,14 @@
           "cells": [
             [
               {
-                "text": "Report of the examination",
+                "text": "Reports",
                 "bold": true
               },
               {
-                "text": " (BNSS section 184)"
+                "text": " (BNSS section 184, POCSO Rules)"
               }
             ],
-            "Examine without delay, send the reasoned report within 7 days"
+            "Examine without delay and send the reasoned report within 7 days. A first report on the child's condition goes to the police within 24 hours (POCSO Rules 2020, rule 6)"
           ]
         },
         {
@@ -862,7 +871,7 @@
           "id": "r-for",
           "cells": [
             "Forensic samples, with consent",
-            "Swabs by history, clothes in paper bags, all sealed, signed and handed over against a receipt",
+            "Swabs by history, clothes in paper bags, blood and urine early if drugged, all sealed, signed and handed over against a receipt",
             [
               {
                 "text": "Body swabs within "
@@ -881,21 +890,10 @@
           "id": "r-hiv",
           "cells": [
             "HIV prophylaxis",
+            "Three drugs for 28 days (NACO 2021). Over 10 years and over 30 kg: tenofovir, lamivudine and dolutegravir. Over 6 years and over 20 kg: zidovudine, lamivudine and dolutegravir. Younger or lighter: zidovudine, lamivudine and lopinavir-ritonavir. Abacavir replaces zidovudine if Hb is below 9 g/dL. The ART centre gives the dose for weight",
             [
               {
-                "text": "Three drugs for 28 days: tenofovir, lamivudine and dolutegravir from "
-              },
-              {
-                "text": "30 kg",
-                "bold": true
-              },
-              {
-                "text": ". Below that, the ART centre's child regimen by weight"
-              }
-            ],
-            [
-              {
-                "text": "Best in the first hours, not after "
+                "text": "Best within 2 hours, and by "
               },
               {
                 "text": "72 hours",
@@ -1090,7 +1088,7 @@
           "id": "r-tell",
           "cells": [
             "Tell",
-            "Police, Childline 1098, Child Welfare Committee. Sexual exploitation is a POCSO offence. Work under 14 years is banned by the child labour law, apart from limited help in the family's own business"
+            "Police, Childline 1098, Child Welfare Committee. Sexual exploitation is a POCSO offence. Work under 14 years is banned by the child labour law, apart from safe help in the family's own business after school or in holidays, and regulated work as a child artist"
           ]
         }
       ]

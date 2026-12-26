@@ -1,0 +1,1919 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "polio-afp-rabies",
+    "title": "The suddenly limp child, and the bitten child: polio, AFP and rabies",
+    "chapter": 296,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 27
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 27
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 22
+      }
+    ],
+    "aliases": [
+      "AFP",
+      "Acute flaccid paralysis",
+      "AFP surveillance",
+      "Poliomyelitis",
+      "VAPP",
+      "VDPV",
+      "HFMD",
+      "Hand foot and mouth disease",
+      "Herpangina",
+      "Dog bite in a child",
+      "Rabies PEP",
+      "Anti-rabies vaccine"
+    ],
+    "alsoCovers": [
+      297,
+      320,
+      765
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "GPEI and WHO: global guidance on AFP surveillance (2026 pre-publication)",
+      "IAP Standard Treatment Guidelines 2022: rabies prophylaxis in children",
+      "IAP-ACVIP recommended schedule 2025 (Indian Pediatrics 2026)",
+      "National Guidelines for Rabies Prophylaxis, NCDC (2019)",
+      "WHO: rabies vaccines, position paper (2018)",
+      "National Immunization Schedule, MoHFW",
+      "IDSA: skin and soft tissue infections (2014)",
+      "IAP Standard Treatment Guidelines 2022: hand, foot and mouth disease"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30"
+  },
+  "warmup": [
+    "q-plr-stool",
+    "q-plr-cat3"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-plr-limp",
+      "level": 1,
+      "text": "The suddenly limp child",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-plr-def",
+      "content": [
+        {
+          "text": "Acute flaccid paralysis (AFP)",
+          "bold": true
+        },
+        {
+          "text": " is "
+        },
+        {
+          "text": "sudden floppy weakness in a child under 15 years, from any cause",
+          "bold": true
+        },
+        {
+          "text": ", or weakness at any age in which a doctor suspects polio. It is a reporting label, not a diagnosis. You do two jobs at once: keep him breathing and find the cause, and "
+        },
+        {
+          "text": "report him the same day",
+          "bold": true
+        },
+        {
+          "text": ", even if you are sure it is Guillain-Barre syndrome."
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-plr-steps",
+      "title": "A limp child in front of you",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Is he tiring: weak cry or cough, pooling saliva, fast shallow breaths, cannot count to 20 in one breath?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Call the ICU and support breathing before he crashes. A normal SpO2 is false comfort"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Is there a sensory level, a full bladder, or a tender spine?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "**MRI of the spine now.** Compression needs a surgeon within hours"
+            },
+            {
+              "label": "No",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Potassium and an ECG. Is the potassium low?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Replace it with care, and look for the cause"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Any bite, bulbar weakness with drooping lids, or honey under 1 year?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Think of krait bite, botulism, myasthenia; and rabies if a dog bit him"
+            },
+            {
+              "label": "No",
+              "outcome": "Polio-like illness, Guillain-Barre syndrome or myelitis: use the table. **Report, and send two stools** in every branch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-ddx",
+      "caption": "Four causes side by side (exam favourite)",
+      "rowHeaders": true,
+      "columns": [
+        "Point",
+        "Polio",
+        "Guillain-Barre",
+        "Transverse myelitis",
+        "Injection nerve injury"
+      ],
+      "rows": [
+        {
+          "id": "r-fev",
+          "cells": [
+            "Fever at onset",
+            [
+              {
+                "text": "Yes",
+                "bold": true
+              }
+            ],
+            "No; an illness 1 to 4 weeks earlier",
+            "Sometimes",
+            "No"
+          ]
+        },
+        {
+          "id": "r-sym",
+          "cells": [
+            "Pattern",
+            [
+              {
+                "text": "Patchy, one side worse",
+                "bold": true
+              },
+              {
+                "text": ", thigh and shoulder"
+              }
+            ],
+            [
+              {
+                "text": "Both sides equal",
+                "bold": true
+              },
+              {
+                "text": ", climbing"
+              }
+            ],
+            "Both legs, with a level",
+            "One leg, foot drop"
+          ]
+        },
+        {
+          "id": "r-sen",
+          "cells": [
+            "Feeling",
+            [
+              {
+                "text": "Normal",
+                "bold": true
+              },
+              {
+                "text": ", muscles sore"
+              }
+            ],
+            "Tingling, pain, mild loss",
+            [
+              {
+                "text": "Lost below a level",
+                "bold": true
+              }
+            ],
+            "Lost on the foot, pain in the buttock"
+          ]
+        },
+        {
+          "id": "r-bl",
+          "cells": [
+            "Bladder",
+            "Normal or brief trouble",
+            "Usually normal",
+            [
+              {
+                "text": "Affected early",
+                "bold": true
+              }
+            ],
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-pr",
+          "cells": [
+            "Time to full weakness",
+            "3 to 5 days",
+            "Up to 4 weeks",
+            "Hours to days",
+            "At once to 4 days"
+          ]
+        },
+        {
+          "id": "r-csf",
+          "cells": [
+            "CSF",
+            [
+              {
+                "text": "Cells raised",
+                "bold": true
+              },
+              {
+                "text": ", protein mildly raised"
+              }
+            ],
+            [
+              {
+                "text": "Protein raised, few cells",
+                "bold": true
+              },
+              {
+                "text": " after week 1"
+              }
+            ],
+            "Cells may be raised",
+            "Normal"
+          ]
+        },
+        {
+          "id": "r-end",
+          "cells": [
+            "At 3 months",
+            "Wasting",
+            "Most walk",
+            "Mixed",
+            "Partial recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-plr-act",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Report today",
+              "bold": true
+            },
+            {
+              "text": " to the district immunisation officer or the surveillance medical officer."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Two stool samples, at least 24 hours apart, within 14 days",
+              "bold": true
+            },
+            {
+              "text": " of the weakness. Late is better than none: up to 60 days."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "About "
+            },
+            {
+              "text": "8 g each, the size of an adult thumb",
+              "bold": true
+            },
+            {
+              "text": ", in a clean, dry, screw-capped pot. No preservative."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Straight on to ice, and "
+            },
+            {
+              "text": "kept cold all the way",
+              "bold": true
+            },
+            {
+              "text": ": this is the reverse cold chain. The laboratory wants it within 3 days."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "No good sample? One stool each from "
+            },
+            {
+              "text": "3 close contacts",
+              "bold": true
+            },
+            {
+              "text": ", usually under 5 years."
+            }
+          ]
+        },
+        {
+          "id": "i-f",
+          "text": [
+            {
+              "text": "Examine him again at "
+            },
+            {
+              "text": "60 days",
+              "bold": true
+            },
+            {
+              "text": " for weakness that remains."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-treat",
+      "caption": "While you wait",
+      "rowHeaders": true,
+      "columns": [
+        "Cause",
+        "Treat"
+      ],
+      "rows": [
+        {
+          "id": "r-gbs",
+          "cells": [
+            "Guillain-Barre syndrome",
+            [
+              {
+                "text": "IVIG 0.4 g/kg a day for 5 days",
+                "bold": true
+              },
+              {
+                "text": " if he cannot walk or is getting worse. No steroid. Watch breathing, pulse and blood pressure"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pol",
+          "cells": [
+            "Polio, or polio-like myelitis",
+            [
+              {
+                "text": "Rest, pain relief, warm packs, splints in a good position. "
+              },
+              {
+                "text": "No injections into muscle",
+                "bold": true
+              },
+              {
+                "text": ", no massage in the acute stage. No drug works"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tm",
+          "cells": [
+            "Transverse myelitis",
+            "High-dose methylprednisolone once infection and compression are ruled out"
+          ]
+        },
+        {
+          "id": "r-all",
+          "cells": [
+            "Every limp child",
+            "Turn him, protect the skin, empty the bladder, feed safely, start physiotherapy after pain settles"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-plr-stool",
+      "questionId": "q-plr-stool"
+    },
+    {
+      "type": "question",
+      "id": "b-q-plr-cord",
+      "questionId": "q-plr-cord"
+    },
+    {
+      "type": "heading",
+      "id": "h-plr-polio",
+      "level": 1,
+      "text": "Polio and its cousins",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-plr-virus",
+      "content": [
+        {
+          "text": "Poliovirus enters by the mouth, grows in the gut and may reach the "
+        },
+        {
+          "text": "anterior horn cells",
+          "bold": true
+        },
+        {
+          "text": ". About 7 in 10 infected children have no illness, a quarter have a short fever, and "
+        },
+        {
+          "text": "fewer than 1 in 100 are paralysed",
+          "bold": true
+        },
+        {
+          "text": ". A two-humped fever, sore stiff muscles and then patchy weakness is the classic story. "
+        },
+        {
+          "text": "Bulbar",
+          "bold": true
+        },
+        {
+          "text": " polio takes swallowing and breathing. An injection, hard exercise or tonsil surgery around the time of infection raises the risk. Weakness still there at 60 days usually stays."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-vaccine",
+      "caption": "Which virus, which vaccine",
+      "rowHeaders": true,
+      "columns": [
+        "Term",
+        "Meaning"
+      ],
+      "rows": [
+        {
+          "id": "r-wild",
+          "cells": [
+            [
+              {
+                "text": "Wild virus",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Type 2 and 3 are gone. "
+              },
+              {
+                "text": "Type 1",
+                "bold": true
+              },
+              {
+                "text": " still spreads in Pakistan and Afghanistan"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vapp",
+          "cells": [
+            [
+              {
+                "text": "VAPP",
+                "bold": true
+              }
+            ],
+            "The oral vaccine virus paralyses the child, or a contact, usually within 4 to 30 days. Very rare"
+          ]
+        },
+        {
+          "id": "r-vdpv",
+          "cells": [
+            [
+              {
+                "text": "VDPV",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Vaccine virus that has changed while passing between unvaccinated children, or in a child with an "
+              },
+              {
+                "text": "antibody deficiency",
+                "bold": true
+              },
+              {
+                "text": ". Usually type 2 worldwide. The cure is more vaccination"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ipv",
+          "cells": [
+            "Why both vaccines",
+            "Oral vaccine makes the gut immune and stops spread. Injected vaccine cannot cause paralysis and covers type 2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "india",
+      "id": "b-plr-india",
+      "content": [
+        {
+          "text": "India's last wild polio case was in Howrah on "
+        },
+        {
+          "text": "13 January 2011",
+          "bold": true
+        },
+        {
+          "text": ", and the region was certified free on "
+        },
+        {
+          "text": "27 March 2014",
+          "bold": true
+        },
+        {
+          "text": ". Cover stays high with oral vaccine at birth, 6, 10 and 14 weeks and 16 to 24 months, and fractional injected vaccine 0.1 mL into the skin at 6 weeks, 14 weeks and 9 to 12 months. IAP advises full-dose injected vaccine at 6, 10 and 14 weeks, with boosters at 16 to 18 months and 4 to 6 years. Vaccine-derived viruses are still picked up from time to time, two of them in India in 2025, so AFP reporting has not ended."
+        }
+      ],
+      "sources": [
+        "National Immunization Schedule, MoHFW",
+        "IAP-ACVIP recommended schedule 2025",
+        "Global Commission for the Certification of Eradication of Poliomyelitis, 27th meeting, November 2025"
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-plr-ivd",
+      "title": "Where people go wrong: oral polio vaccine in the wrong home",
+      "content": [
+        {
+          "text": "Do not give oral polio vaccine to a child with "
+        },
+        {
+          "text": "severe immune deficiency, or to anyone in his home",
+          "bold": true
+        },
+        {
+          "text": ". He can pass the virus for years. Give injected vaccine. Diarrhoea is no reason to hold back a dose, but do not count a dose given during severe diarrhoea: repeat it."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-plr-hfmd",
+      "content": [
+        {
+          "text": "Hand, foot and mouth disease at home.",
+          "bold": true
+        },
+        {
+          "text": " Paracetamol 15 mg/kg a dose, cold soft food, plenty to drink, clean hands after every nappy. No antibiotic, no aciclovir. Keep him home until the fever has gone and the blisters are dry. "
+        },
+        {
+          "text": "Admit",
+          "bold": true
+        },
+        {
+          "text": " for fever over 3 days, "
+        },
+        {
+          "text": "startling jerks",
+          "bold": true
+        },
+        {
+          "text": ", unsteady walk, repeated vomiting, drowsiness, fast breathing or a racing pulse. EV-A71 can inflame the brainstem and flood the lungs within hours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-entero",
+      "caption": "The other enteroviruses",
+      "rowHeaders": true,
+      "columns": [
+        "Illness",
+        "Looks like",
+        "Remember"
+      ],
+      "rows": [
+        {
+          "id": "r-hfmd",
+          "cells": [
+            [
+              {
+                "text": "Hand, foot and mouth disease",
+                "bold": true
+              },
+              {
+                "text": " (coxsackie A16, A6; EV-A71)"
+              }
+            ],
+            [
+              {
+                "text": "Mouth ulcers, then small blisters on palms, soles and "
+              },
+              {
+                "text": "buttocks",
+                "bold": true
+              },
+              {
+                "text": "; under 5 years"
+              }
+            ],
+            "Settles in 7 to 10 days. Nails may shed weeks later"
+          ]
+        },
+        {
+          "id": "r-herp",
+          "cells": [
+            "Herpangina (coxsackie A)",
+            [
+              {
+                "text": "High fever, ulcers on the "
+              },
+              {
+                "text": "soft palate and back of the throat",
+                "bold": true
+              }
+            ],
+            "Gums are spared. In herpes they bleed"
+          ]
+        },
+        {
+          "id": "r-men",
+          "cells": [
+            "Viral meningitis (echo, coxsackie B)",
+            "Headache and stiff neck; CSF sugar normal",
+            "Early CSF may show neutrophils"
+          ]
+        },
+        {
+          "id": "r-hrt",
+          "cells": [
+            "Myocarditis, chest wall pain (coxsackie B)",
+            "Fast pulse, pallor, large liver after a cold",
+            "Do not give a large bolus"
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            "Newborn infection (echo 11, coxsackie B)",
+            [
+              {
+                "text": "Looks like bacterial sepsis with "
+              },
+              {
+                "text": "failing liver",
+                "bold": true
+              },
+              {
+                "text": " or heart in week 1 to 2"
+              }
+            ],
+            "Ask if the mother had fever at delivery"
+          ]
+        },
+        {
+          "id": "r-afm",
+          "cells": [
+            "Acute flaccid myelitis (EV-D68, EV-A71)",
+            "One limp arm days after a cold; grey matter bright on MRI",
+            [
+              {
+                "text": "It is AFP: report it",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-plr-hfmdq",
+      "questionId": "q-plr-hfmdq"
+    },
+    {
+      "type": "question",
+      "id": "b-q-plr-vappq",
+      "questionId": "q-plr-vappq"
+    },
+    {
+      "type": "heading",
+      "id": "h-plr-bite",
+      "level": 1,
+      "text": "The bitten child: today",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-plr-why",
+      "content": [
+        {
+          "text": "Rabies kills nearly everyone who gets it, and correct care after a bite prevents nearly every case. "
+        },
+        {
+          "text": "Children are bitten more, on the head and face, and may not tell.",
+          "bold": true
+        },
+        {
+          "text": " The nearer the bite is to the brain, the shorter the wait. So treat every dog, cat or monkey bite as rabid, and start "
+        },
+        {
+          "text": "today",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-cats",
+      "caption": "WHO category decides",
+      "rowHeaders": true,
+      "columns": [
+        "Category",
+        "What happened",
+        "Give"
+      ],
+      "rows": [
+        {
+          "id": "r-c1",
+          "cells": [
+            [
+              {
+                "text": "I",
+                "bold": true
+              }
+            ],
+            "Touched or fed the animal; licked on whole skin",
+            "Nothing, if the story is reliable"
+          ]
+        },
+        {
+          "id": "r-c2",
+          "cells": [
+            [
+              {
+                "text": "II",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Nibble on bare skin; small scratch "
+              },
+              {
+                "text": "with no blood",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Wash + "
+              },
+              {
+                "text": "vaccine",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-c3",
+          "cells": [
+            [
+              {
+                "text": "III",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Any bite or scratch through the skin",
+                "bold": true
+              },
+              {
+                "text": "; lick on broken skin; saliva in the eye or mouth; bat contact"
+              }
+            ],
+            [
+              {
+                "text": "Wash + "
+              },
+              {
+                "text": "vaccine + antibody into the wound",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-imm",
+          "cells": [
+            "Category II with weak immunity",
+            "HIV with low CD4, chemotherapy, long steroids",
+            [
+              {
+                "text": "Treat "
+              },
+              {
+                "text": "as category III",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-plr-wash",
+      "style": "number",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Soap and running water for 15 minutes",
+              "bold": true
+            },
+            {
+              "text": ", every wound. It removes much of the risk, and it is never too late."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": "Povidone-iodine or spirit. No chilli, lime, turmeric or oil. No burning."
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "Antibody",
+              "bold": true
+            },
+            {
+              "text": " into and around the wound if category III."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": [
+            {
+              "text": "Do not stitch.",
+              "bold": true
+            },
+            {
+              "text": " If a face wound gapes or bleeds, put in antibody "
+            },
+            {
+              "text": "first",
+              "bold": true
+            },
+            {
+              "text": ", wait a few hours if you can, then a few loose stitches."
+            }
+          ]
+        },
+        {
+          "id": "i-e",
+          "text": [
+            {
+              "text": "Tetanus",
+              "bold": true
+            },
+            {
+              "text": " vaccine by his card, and an antibiotic if the wound needs one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-vacc",
+      "caption": "Vaccine: thigh under 2 years, upper arm after that, **never the buttock**",
+      "rowHeaders": true,
+      "columns": [
+        "Child",
+        "Plan",
+        "Days"
+      ],
+      "rows": [
+        {
+          "id": "r-im",
+          "cells": [
+            [
+              {
+                "text": "Into "
+              },
+              {
+                "text": "muscle",
+                "bold": true
+              },
+              {
+                "text": ": 1 vial (IAP choice)"
+              }
+            ],
+            "5 doses",
+            [
+              {
+                "text": "0, 3, 7, 14, 28",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-id",
+          "cells": [
+            [
+              {
+                "text": "Into the "
+              },
+              {
+                "text": "skin",
+                "bold": true
+              },
+              {
+                "text": ": 0.1 mL at "
+              },
+              {
+                "text": "2 sites",
+                "bold": true
+              },
+              {
+                "text": " (government centres)"
+              }
+            ],
+            "4 visits",
+            [
+              {
+                "text": "0, 3, 7, 28",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-who",
+          "cells": [
+            "WHO 2018 short plan into the skin, 0.1 mL at 2 sites",
+            "3 visits",
+            "0, 3, 7. Not the Indian national plan"
+          ]
+        },
+        {
+          "id": "r-prev",
+          "cells": [
+            [
+              {
+                "text": "Full course before",
+                "bold": true
+              },
+              {
+                "text": ", on record"
+              }
+            ],
+            [
+              {
+                "text": "1 dose at each visit (muscle, or 0.1 mL at 1 site). "
+              },
+              {
+                "text": "No antibody",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "0, 3",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-re",
+          "cells": [
+            [
+              {
+                "text": "Full course finished "
+              },
+              {
+                "text": "within the last 3 months",
+                "bold": true
+              },
+              {
+                "text": " (IAP)"
+              }
+            ],
+            "Wash the wound only",
+            "-"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-rig",
+      "caption": "Antibody: once, into the wound, as early as you can and **not after day 7** of the vaccine",
+      "rowHeaders": true,
+      "columns": [
+        "Product",
+        "Dose",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-erig",
+          "cells": [
+            "Horse immunoglobulin",
+            [
+              {
+                "text": "40 IU/kg",
+                "bold": true
+              }
+            ],
+            "Be ready for anaphylaxis. WHO needs no skin test; IAP says follow the product leaflet"
+          ]
+        },
+        {
+          "id": "r-hrig",
+          "cells": [
+            "Human immunoglobulin",
+            [
+              {
+                "text": "20 IU/kg",
+                "bold": true
+              }
+            ],
+            "No skin test"
+          ]
+        },
+        {
+          "id": "r-rab",
+          "cells": [
+            "Monoclonal, Rabishield",
+            [
+              {
+                "text": "3.33 IU/kg",
+                "bold": true
+              }
+            ],
+            "No skin test"
+          ]
+        },
+        {
+          "id": "r-twin",
+          "cells": [
+            "Monoclonal pair, Twinrab",
+            [
+              {
+                "text": "40 IU/kg",
+                "bold": true
+              }
+            ],
+            "Read the strength on the vial"
+          ]
+        },
+        {
+          "id": "r-how",
+          "cells": [
+            "How",
+            [
+              {
+                "text": "All of it that fits goes into and around every wound",
+                "bold": true
+              },
+              {
+                "text": ", none into the buttock"
+              }
+            ],
+            "Many wounds? Dilute with saline to reach them all. Never go above the dose for his weight"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-plr-dog",
+      "title": "Where people go wrong: \"watch the dog for 10 days first\"",
+      "content": [
+        {
+          "text": "Start now, then watch. The 10 days apply "
+        },
+        {
+          "text": "only to a dog or cat",
+          "bold": true
+        },
+        {
+          "text": " you can see. If it stays well, the plan can be cut short. A "
+        },
+        {
+          "text": "vaccinated",
+          "bold": true
+        },
+        {
+          "text": " dog can still have rabies. A missed dose? "
+        },
+        {
+          "text": "Carry on, do not restart.",
+          "bold": true
+        },
+        {
+          "text": " Came after 3 months? Give the whole plan as if bitten today. Rats, mice and rabbits do not usually need it; "
+        },
+        {
+          "text": "monkeys do",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-plr-cat3",
+      "questionId": "q-plr-cat3"
+    },
+    {
+      "type": "pearl",
+      "id": "b-plr-prep",
+      "content": [
+        {
+          "text": "Before any bite",
+          "bold": true
+        },
+        {
+          "text": ", IAP advises offering all children pre-exposure vaccine: one dose on days "
+        },
+        {
+          "text": "0, 7 and 21 or 28",
+          "bold": true
+        },
+        {
+          "text": " (WHO: days 0 and 7 are enough). It does not replace care after a bite. It takes away the need for antibody and cuts the vaccine to two visits."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-plr-late",
+      "level": 1,
+      "text": "Rabies disease, and bites that go bad",
+      "minutes": 4
+    },
+    {
+      "type": "text",
+      "id": "b-plr-rabies",
+      "content": [
+        {
+          "text": "After "
+        },
+        {
+          "text": "1 to 3 months",
+          "bold": true
+        },
+        {
+          "text": " (days to over a year) comes fever, with "
+        },
+        {
+          "text": "tingling or pain at the healed bite",
+          "bold": true
+        },
+        {
+          "text": ". Then one of two pictures. "
+        },
+        {
+          "text": "Furious",
+          "bold": true
+        },
+        {
+          "text": ", about 4 in 5: fear, agitation with clear spells, drooling, and "
+        },
+        {
+          "text": "throat spasm on seeing water or feeling a draught",
+          "bold": true
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "Paralytic",
+          "bold": true
+        },
+        {
+          "text": ", 1 in 5: climbing weakness that looks like Guillain-Barre syndrome. Death follows in 1 to 3 weeks."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-plr-care",
+      "content": [
+        {
+          "text": "Diagnosis is by the story. Saliva and a skin biopsy from the "
+        },
+        {
+          "text": "nape of the neck",
+          "bold": true
+        },
+        {
+          "text": " for PCR can confirm it; one negative test does not rule it out. "
+        },
+        {
+          "text": "Nothing cures it.",
+          "bold": true
+        },
+        {
+          "text": " Vaccine and antibody are useless now. Give a dark, quiet room, midazolam and morphine, and let the family stay. Staff wear gloves, masks and eye cover, and anyone with saliva on broken skin or in the eye gets treatment as category III. Then find "
+        },
+        {
+          "text": "who else the dog bit",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-plr-germs",
+      "caption": "Infection after a bite",
+      "rowHeaders": true,
+      "columns": [
+        "Biter",
+        "Germs",
+        "Watch for"
+      ],
+      "rows": [
+        {
+          "id": "r-dog",
+          "cells": [
+            "Dog",
+            "Pasteurella, staphylococci, streptococci, anaerobes; Capnocytophaga",
+            [
+              {
+                "text": "Crush injury; a toddler's "
+              },
+              {
+                "text": "skull",
+                "bold": true
+              },
+              {
+                "text": " can be pierced. Sepsis in a child with no spleen"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cat",
+          "cells": [
+            [
+              {
+                "text": "Cat",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pasteurella multocida",
+                "bold": true
+              }
+            ],
+            "Deep small punctures: red and painful within 12 to 24 hours; joint and bone"
+          ]
+        },
+        {
+          "id": "r-hum",
+          "cells": [
+            "Human",
+            [
+              {
+                "text": "Streptococci, S. aureus, "
+              },
+              {
+                "text": "Eikenella",
+                "bold": true
+              },
+              {
+                "text": ", anaerobes"
+              }
+            ],
+            [
+              {
+                "text": "Knuckle wound over a joint. Check "
+              },
+              {
+                "text": "hepatitis B",
+                "bold": true
+              },
+              {
+                "text": " cover. "
+              },
+              {
+                "text": "Adult-sized marks on a child: think of abuse",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mon",
+          "cells": [
+            "Monkey",
+            "Mouth germs; herpes B virus in macaques",
+            "Rabies care first"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-plr-abx",
+      "content": [
+        {
+          "text": "Antibiotic for whom?",
+          "bold": true
+        },
+        {
+          "text": " Cat and human bites; the hand, foot, face or genitals; deep punctures; near a joint or bone; any wound you stitch; weak immunity. Give "
+        },
+        {
+          "text": "amoxicillin-clavulanate 22.5 mg/kg of amoxicillin twice a day, at most 875 mg a dose, for 3 to 5 days",
+          "bold": true
+        },
+        {
+          "text": ". Cefalexin, cloxacillin or erythromycin alone miss Pasteurella. A red, swollen hand or a stiff finger needs a surgeon and an IV drug."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-plr-prevq",
+      "questionId": "q-plr-prevq"
+    },
+    {
+      "type": "case",
+      "id": "b-plr-case",
+      "title": "Afraid of the glass",
+      "presentation": "A 7-year-old has had fever and has not slept for 2 days. He is terrified when his mother brings water, and his throat locks. Between spells he talks clearly.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What do you ask?",
+          "reveal": "A bite or scratch in the past year. A puppy bit his finger 2 months ago. It died within the week, and turmeric was put on the wound."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you tell the family?",
+          "reveal": "This is rabies. No treatment stops it. You can stop the fear and the pain, and they can stay with him."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "Who else needs you today?",
+          "reveal": "His sister played with the same puppy: grade her contact and start. Those who had his saliva on a cut or in the eye need care too. Inform the district unit."
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-plr-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Any limp child under 15: report today, two stools 24 hours apart within 14 days, look again at 60 days."
+        },
+        {
+          "id": "p-b",
+          "text": "Polio: fever, patchy weakness, normal feeling. Guillain-Barre: equal, climbing, no fever."
+        },
+        {
+          "id": "p-c",
+          "text": "Hand, foot and mouth disease with jerks, wobble or a racing pulse needs an ICU."
+        },
+        {
+          "id": "p-d",
+          "text": "Bite: wash for 15 minutes and vaccinate today. If the skin is broken, antibody into the wound."
+        },
+        {
+          "id": "p-e",
+          "text": "Vaccine days 0, 3, 7, 14, 28 into muscle, or 0, 3, 7, 28 at 2 skin sites. Full past course: 0 and 3."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-plr-stool",
+      "stem": "A 6-year-old has equal weakness of both legs that climbed over 5 days, with no reflexes and no fever. CSF protein is 1.4 g/L with 3 cells. You are sure it is Guillain-Barre syndrome. What about AFP reporting?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not needed, since polio has been excluded clinically"
+        },
+        {
+          "key": "B",
+          "text": "Report only if the weakness is still there at 60 days"
+        },
+        {
+          "key": "C",
+          "text": "Report today, and send two stools at least 24 hours apart within 14 days"
+        },
+        {
+          "key": "D",
+          "text": "Send CSF for poliovirus instead"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The diagnosis is clear",
+          "B": "The 60-day check is well known",
+          "D": "CSF is already in hand"
+        },
+        "whyRight": [
+          {
+            "text": "A good system finds at least 2 cases of "
+          },
+          {
+            "text": "non-polio",
+            "bold": true
+          },
+          {
+            "text": " AFP a year for every 100,000 children under 15, with good stools in 80% or more. Finding your Guillain-Barre case is the proof that polio would be found."
+          }
+        ],
+        "memoryCues": [
+          "Limp under 15: phone, then two stools."
+        ],
+        "allOptions": {
+          "A": "The system counts every limp child, so that a missed polio case cannot hide",
+          "B": "By then the stool is useless. That visit comes after the report",
+          "C": "Every AFP under 15 years is reported, whatever the cause",
+          "D": "The virus is seldom found there. Stool is the sample"
+        },
+        "references": [
+          {
+            "source": "GPEI and WHO: global guidance on AFP surveillance (2026 pre-publication)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "AFP surveillance"
+      ],
+      "teaches": [
+        "b-plr-def",
+        "b-plr-act"
+      ]
+    },
+    {
+      "id": "q-plr-cord",
+      "stem": "A 9-year-old has had back pain for 2 weeks. Since yesterday both legs are limp with no reflexes. He has passed no urine for 14 hours, and pinprick is lost below the navel. What comes first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start IVIG for Guillain-Barre syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Lumbar puncture"
+        },
+        {
+          "key": "C",
+          "text": "MRI of the whole spine now, with a surgeon told"
+        },
+        {
+          "key": "D",
+          "text": "Methylprednisolone for transverse myelitis, then a scan next week"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Limp legs with no reflexes fit",
+          "B": "CSF helps in most limp children",
+          "D": "Myelitis also gives a level"
+        },
+        "whyRight": "In the first days a cord lesion is limp, not stiff (spinal shock), so it passes for a nerve disease. TB of the spine, abscess and tumour can all be helped if found today. He is still an AFP case: report him.",
+        "memoryCues": [
+          "Level plus bladder: scan the cord."
+        ],
+        "allOptions": {
+          "A": "It spares the bladder and gives no sensory level",
+          "B": "Below a block it can worsen the cord, and it delays the scan",
+          "C": "Back pain, a level and a full bladder mean the cord is pressed until shown otherwise",
+          "D": "An abscess or tumour must be ruled out first, within hours"
+        },
+        "references": [
+          {
+            "source": "GPEI and WHO: global guidance on AFP surveillance (2026 pre-publication)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "cord compression",
+        "flaccid paralysis"
+      ],
+      "teaches": [
+        "b-plr-steps",
+        "b-plr-ddx"
+      ]
+    },
+    {
+      "id": "q-plr-hfmdq",
+      "stem": "A 2-year-old has had blisters on his palms and soles for 3 days, with fever. Today he vomits, jumps in his sleep again and again, and wobbles when he walks. Pulse is 178. What is the right step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure, as the illness ends in a week"
+        },
+        {
+          "key": "B",
+          "text": "Admit to a unit with an ICU"
+        },
+        {
+          "key": "C",
+          "text": "Start aciclovir by mouth"
+        },
+        {
+          "key": "D",
+          "text": "Give ondansetron and more fluids at home"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Most cases do",
+          "C": "Blisters suggest herpes",
+          "D": "Vomiting is a visible problem"
+        },
+        "whyRight": "Startling jerks in sleep are the early warning. A fast pulse and fast breathing with clear lungs come just before the collapse.",
+        "memoryCues": [
+          "Spots plus jerks: ICU."
+        ],
+        "allOptions": {
+          "A": "The jerks, unsteady walk and fast pulse are brainstem signs",
+          "B": "These are signs of EV-A71 brainstem disease, and lung oedema can follow in hours",
+          "C": "It has no effect on enteroviruses",
+          "D": "It treats one symptom, and extra fluid can harm a failing heart"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: hand, foot and mouth disease"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hand foot mouth",
+        "EV-A71"
+      ],
+      "teaches": [
+        "b-plr-hfmd"
+      ]
+    },
+    {
+      "id": "q-plr-vappq",
+      "stem": "A 7-month-old boy has a limp right leg after fever, 18 days after an oral polio vaccine dose. Feeling is normal. He has had three pneumonias and a cousin on his mother's side died in infancy. Beyond reporting and stool samples, what else must you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tell the parents that he must have no more vaccines"
+        },
+        {
+          "key": "B",
+          "text": "Give the next oral dose early to boost gut immunity"
+        },
+        {
+          "key": "C",
+          "text": "Nothing, since the vaccine virus dies out in days"
+        },
+        {
+          "key": "D",
+          "text": "Measure immunoglobulins, stop oral polio vaccine for him and the household, and follow his stool virus"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The vaccine caused harm",
+          "B": "More vaccine stops spread in a community",
+          "C": "It does in a healthy child"
+        },
+        "whyRight": "Boys with X-linked agammaglobulinaemia have a far higher risk of vaccine paralysis and can shed virus for years. That is a danger to him and to eradication.",
+        "memoryCues": [
+          "VAPP plus infections: count the antibodies."
+        ],
+        "allOptions": {
+          "A": "He still needs non-live vaccines",
+          "B": "In him it adds more live virus",
+          "C": "In antibody deficiency it can go on for years and change",
+          "D": "Paralysis after oral vaccine with this history means antibody deficiency until ruled out"
+        },
+        "references": [
+          {
+            "source": "GPEI and WHO: global guidance on AFP surveillance (2026 pre-publication)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "VAPP",
+        "immune deficiency"
+      ],
+      "teaches": [
+        "b-plr-vaccine",
+        "b-plr-ivd"
+      ]
+    },
+    {
+      "id": "q-plr-cat3",
+      "stem": "A street dog bit a 4-year-old, 15 kg, on the cheek an hour ago. The wound bleeds a little. The clinic has vaccine, and human immunoglobulin 150 IU/mL. After washing, what is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 mL of immunoglobulin into and around the wound, and vaccine today"
+        },
+        {
+          "key": "B",
+          "text": "Vaccine today; immunoglobulin only if the dog dies in 10 days"
+        },
+        {
+          "key": "C",
+          "text": "2 mL of immunoglobulin into the buttock, and vaccine into the other buttock"
+        },
+        {
+          "key": "D",
+          "text": "Stitch the cheek first for a good scar, then vaccine"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Watching the dog sounds reasonable",
+          "C": "Injections in the buttock are routine",
+          "D": "It is a face wound"
+        },
+        "whyRight": "Bleeding makes it category III, and a face bite has the shortest wait. Vaccine is slow; antibody at the wound covers the gap.",
+        "memoryCues": [
+          "Blood means antibody."
+        ],
+        "allOptions": {
+          "A": "Category III: 15 x 20 = 300 IU, which is 2 mL",
+          "B": "Protection from vaccine starts after 7 to 14 days. The virus is close to the brain",
+          "C": "The antibody must be where the virus is, and vaccine works poorly in fat",
+          "D": "Stitching carries virus deeper into nerve endings. Antibody goes in first"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: rabies prophylaxis in children"
+          },
+          {
+            "source": "WHO: rabies vaccines, position paper (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "category III",
+        "immunoglobulin"
+      ],
+      "teaches": [
+        "b-plr-cats",
+        "b-plr-rig"
+      ]
+    },
+    {
+      "id": "q-plr-prevq",
+      "stem": "A 9-year-old finished 5 doses of rabies vaccine two years ago, with a hospital card to prove it. Today a stray dog has given him a deep bleeding bite on the calf. After washing, what does he need?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immunoglobulin into the wound and 5 doses of vaccine"
+        },
+        {
+          "key": "B",
+          "text": "Vaccine on days 0 and 3, and no immunoglobulin"
+        },
+        {
+          "key": "C",
+          "text": "Nothing, since he is immune"
+        },
+        {
+          "key": "D",
+          "text": "Immunoglobulin alone"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "The wound is category III",
+          "C": "He did complete the course",
+          "D": "It acts at once"
+        },
+        "whyRight": "After a full course, two doses bring antibody back fast. Without a record, treat him as never vaccinated.",
+        "memoryCues": [
+          "Done before: day 0, day 3, no antibody."
+        ],
+        "allOptions": {
+          "A": "That is for a child never vaccinated. His memory cells answer within days",
+          "B": "A full past course needs only two boosters",
+          "C": "Only a bite within 3 months of a full course needs washing alone",
+          "D": "It blunts his own quick response and does not boost it"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: rabies prophylaxis in children"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "re-exposure",
+        "pre-exposure"
+      ],
+      "teaches": [
+        "b-plr-vacc",
+        "b-plr-dog"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-plr-1",
+      "front": "Who counts as AFP?",
+      "back": "Any child under 15 with sudden floppy weakness, from any cause.",
+      "sourceBlockId": "b-plr-def",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-2",
+      "front": "Stool samples in AFP?",
+      "back": "Two, at least 24 hours apart, within 14 days, kept cold.",
+      "sourceBlockId": "b-plr-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-3",
+      "front": "When is the follow-up examination?",
+      "back": "At 60 days.",
+      "sourceBlockId": "b-plr-act",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-4",
+      "front": "Polio or Guillain-Barre: fever at onset and one side worse?",
+      "back": "Polio.",
+      "sourceBlockId": "b-plr-ddx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-5",
+      "front": "Which wild poliovirus still spreads?",
+      "back": "Type 1, in Pakistan and Afghanistan.",
+      "sourceBlockId": "b-plr-vaccine",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-6",
+      "front": "India's last wild polio case?",
+      "back": "13 January 2011, Howrah. Region certified on 27 March 2014.",
+      "sourceBlockId": "b-plr-india",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-7",
+      "front": "Hand, foot and mouth disease: signs that mean ICU?",
+      "back": "Startling jerks, unsteady walk, repeated vomiting, fast pulse or breathing.",
+      "sourceBlockId": "b-plr-hfmd",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-8",
+      "front": "Ulcers on the soft palate, gums spared?",
+      "back": "Herpangina, from coxsackie A.",
+      "sourceBlockId": "b-plr-entero",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-9",
+      "front": "What makes a bite category III?",
+      "back": "Any break through the skin, a lick on broken skin, or saliva on a mucous membrane.",
+      "sourceBlockId": "b-plr-cats",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-10",
+      "front": "Dose of horse and human rabies immunoglobulin?",
+      "back": "40 IU/kg and 20 IU/kg, into and around the wound.",
+      "sourceBlockId": "b-plr-rig",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-11",
+      "front": "Vaccine days: muscle and skin?",
+      "back": "Muscle: 0, 3, 7, 14, 28. Skin: 0.1 mL at 2 sites on 0, 3, 7, 28.",
+      "sourceBlockId": "b-plr-vacc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-12",
+      "front": "Bitten again, full course 2 years ago?",
+      "back": "Vaccine on days 0 and 3. No immunoglobulin.",
+      "sourceBlockId": "b-plr-vacc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-13",
+      "front": "Most telling early symptom of rabies?",
+      "back": "Tingling or pain at the healed bite.",
+      "sourceBlockId": "b-plr-rabies",
+      "kind": "manual"
+    },
+    {
+      "id": "c-plr-14",
+      "front": "Antibiotic for a high-risk bite?",
+      "back": "Amoxicillin-clavulanate, 22.5 mg/kg of amoxicillin twice a day, at most 875 mg, for 3 to 5 days.",
+      "sourceBlockId": "b-plr-abx",
+      "kind": "manual"
+    }
+  ]
+}

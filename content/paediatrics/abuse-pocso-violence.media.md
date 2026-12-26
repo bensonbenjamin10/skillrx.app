@@ -27,9 +27,8 @@ Confirmed while building (26 Dec 2026):
 - Ceftriaxone 500 mg IM once, doxycycline and metronidazole for 7 days in adolescents (CDC 2021, PMC8344968).
 - Agrees with `surgery/paedtrauma-injured-child` (sections 19, 21, 75, 1098, TEN-4-FACESp, imaging) and `gynaecology/paedgyn-puberty-disorders` (consent, BNSS 184 and 397, NACO test times, ceftriaxone 25 to 50 mg/kg, maximum 250 mg).
 
-UNCHECKED until the review below:
-- BNSS sections 184 and 397 and POCSO Rules 2020 rule 6: taken from the reviewed gynaecology note, the texts did not open here.
-- "Two in three" physical abuse and "over 12,000 children" in the 2007 survey.
-- Tenofovir, lamivudine and dolutegravir from 30 kg.
-- Child labour ban under 14 and the family business exception (2016 amendment).
-- Mimics, burn patterns and violence-exposure teaching: standard teaching.
+Reviewer (26 Dec 2026):
+- Confirmed: POCSO sections 19, 21 and 27 (India Code file AA2012-32). BNSS 184, examination without delay and report within 7 days: read in the Bill as introduced (No. 122 of 2023), not the Act as printed. BNSS 397, free treatment and police informed at once (section page, Indian Kanoon). POCSO Rules 2020 rule 6, no requisition first (copy on mphc.gov.in). TEN-4-FACESp 95.6% and 87.1% (PMC8047759). Two in three physical abuse and 53.22% sexual abuse, 2007 survey (Better Care Network page). Child labour Act section 3 (text on FAOLEX).
+- Added: rule 6(5), report on the child's condition to the police within 24 hours. Genital look-alikes row (standard teaching). Blood and urine early if drugged.
+- Corrected: HIV prophylaxis "tenofovir regimen from 30 kg, below that ask the ART centre" to the three NACO 2021 regimens by age and weight (Table 2.10.7). The scald case, "2-year-old" to "20-month-old", since the survey rule is under 2 years. Injury tests now also follow when sexual abuse is suspected. Child artist exception added.
+- UNCHECKED: "over 12,000 children" (the page opened gives about 18,000 with adults). The India Code print of BNSS 184 and 397. Mimics, burn patterns, genital look-alikes and violence-exposure teaching: standard teaching.

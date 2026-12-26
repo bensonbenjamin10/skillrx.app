@@ -24,8 +24,12 @@ Confirmed while building:
 - Slipped epiphysis, knee pain and frog-leg view: PMC13297840. MASLD in a third of Indian children: "masld-fatty-liver".
 - Semaglutide stopped 2 months before pregnancy, MEN2 warning: same as "obesity-evaluation-management".
 
-UNCHECKED until the review below:
-- Indian licence of semaglutide 2.4 mg for teenagers. Trade press (May 2026) reports approval from 12 years above 60 kg; no official CDSCO text could be opened, so the note only says to read the current Indian label.
-- Prader-Willi methylation test finds almost all cases; hip turning out on flexion; ACE inhibitor and statin steps; 5 to 10% loss improves glucose and liver (adult and mixed data).
-- The two IAP limits for speed of loss differ (1.5 kg a month in 2022; up to 1 kg a week in 2023). Both are given.
+Reviewer (26 Dec 2026):
+- WHO guideline for adolescents (ISBN 9789240123878), executive summary read on iris.who.int: medicine only within a supervised programme; surgery at above +4 SD, or above +3 SD with complications, after at least 6 months, with puberty and final height assessed. Surgery line corrected from "only under strict conditions". The rule for 0 to 9 years is read from the PAHO/WHO page only.
+- Confirmed in IAP 2023 text: loss of 0.5 kg a month at 2 to 5 years (added) and 1 kg a week in older children; 5% in 12 weeks; medicine and surgery rules; sleep hours. IAP 2022: not over 1.5 kg a month.
+- Added: basal insulin 0.25 to 0.5 units/kg a day, ISPAD 2024, PMC11854986.
+- Added: `b-obm-gene`. Setmelanotide from 2 years for POMC, PCSK1, LEPR and Bardet-Biedl: PMC13777360, PMC13736181. Metreleptin and Prader-Willi care: UNCHECKED, standard teaching.
+- Corrected: statin line from "LDL 130 or more: ask about a statin" to 190, 160 with other risks, 130 in diabetes. UNCHECKED, standard teaching.
+- UNCHECKED: Indian licence of semaglutide 2.4 mg from 12 years above 60 kg (trade press, May 2026, only).
+- UNCHECKED, standard teaching: Prader-Willi methylation yield, hip turning out on flexion, ACE inhibitor step, 5 to 10% loss improves glucose and liver.
 - The IAP 2023 text prints the IDF signs for HDL and diastolic pressure the wrong way round; corrected here from PMC12942617.

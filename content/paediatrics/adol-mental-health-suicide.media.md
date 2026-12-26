@@ -16,7 +16,7 @@
 - Anxiety, OCD, PTSD (38): `b-amh-worry`
 - Eating disorders (41): `b-amh-eat` to `b-amh-refeed`
 - Disruptive and conduct disorders (42): `b-amh-cond`
-- Childhood psychoses (47) and delirium (48): `b-amh-org` to `b-amh-agit`
+- Childhood psychoses (47) and delirium (48): `b-amh-org` to `b-amh-agit`, with `b-amh-bip`; drug emergencies `b-amh-toxic`
 - Left out: ADHD medicines (Autism, ADHD and learning note); drug treatment of bipolar disorder and schizophrenia in teenagers (specialist care); substance use (adolescent health chapters)
 
 ## Verify
@@ -32,8 +32,12 @@ Confirmed while building:
 - Mental Healthcare Act: minors, section 87, Board told within 72 hours (PMC6482676). POCSO section 19 duty to report (PMC6829770).
 - Tele-MANAS 14416, day and night, more than 20 languages: PMC12966818, PMC12088592; programme on PIB release 2199421 (1 April 2026).
 
-UNCHECKED until the review below:
-- Section 115 of the Mental Healthcare Act: worded as in the SkillRx medicine note, not opened here.
-- Boxed warning size (about 2 more in 100), 2 to 6 weeks to benefit, CAPD score of 9 for delirium in every age (PMC13198437 confirms the cut-off only).
-- OCD taking over an hour a day, PTSD over 1 month, bulimia once a week for 3 months, oppositional defiant disorder for 6 months (DSM-5, recalled).
+Reviewer (26 Dec 2026):
+- Confirmed: section 115 wording and the duty of care (PMC11784692, PMC8793699); the 2023 code dropped the offence (PMC11572553). "Unless proved otherwise" added.
+- Confirmed: CAPD 9 or more, 0 to 21 years (PubMed 24145848); specificity only 51% in developmental delay, warning added.
+- Confirmed: boxed warning 4% against 2% (PMC13757871). Escitalopram at most 20 mg and fluoxetine 20 mg stand: IAP lists 10 mg and 10 to 20 mg.
+- Confirmed and corrected: haloperidol 0.025 to 0.085 mg/kg, at most 5 mg, is an oral dose (PMC10096198); route added, and half the dose if injected (PMC6404720).
+- Corrected: SSRI after recovery "6 months" to "at least 6 months (IAP: 6 to 12)".
+- Added: `b-amh-bip` (mania, schizophrenia), `b-amh-toxic` (dystonia, neuroleptic malignant syndrome, serotonin syndrome). No method of self-harm is described anywhere in the note.
+- UNCHECKED: DSM-5 times for OCD, PTSD, bulimia, oppositional defiant disorder, mania and schizophrenia; 2 to 6 weeks to benefit; `b-amh-toxic` (standard teaching).
 - IAP uses low, moderate and high risk to set the urgency of referral, while NICE advises against such labels for deciding care. The algorithm keeps the IAP times without the labels, and sends any doubt to same-day review.

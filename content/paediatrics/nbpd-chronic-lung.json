@@ -55,7 +55,8 @@
   },
   "drafting": {
     "model": "claude-opus-5-6",
-    "draftedAt": "2026-12-26T00:30:00+05:30"
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
   },
   "warmup": [
     "q-bpd-grade",
@@ -329,7 +330,7 @@
           "bold": true
         },
         {
-          "text": ": two large trials (PLUSS 2024, BiB 2025) settled it. Diuretics do not prevent it either."
+          "text": ": two large trials (PLUSS 2024, BiB 2025) settled it. Diuretics do not prevent it either. Hydrocortisone started at 7 to 14 days in ventilated babies did not lower the combined risk of death or BPD (STOP-BPD)."
         }
       ]
     },
@@ -344,7 +345,7 @@
           "branches": [
             {
               "label": "Under 7 days",
-              "outcome": "No dexamethasone: more cerebral palsy and gut perforation. Some units give low-dose hydrocortisone from day 1 under 28 weeks (see the table)"
+              "outcome": "No dexamethasone: more cerebral palsy and gut perforation. Some units give low-dose hydrocortisone from day 1 under 28 weeks (see the table): it helped in one trial, but pooled trials show no clear fall in BPD"
             },
             {
               "label": "7 days or more",
@@ -508,6 +509,30 @@
     },
     {
       "type": "text",
+      "id": "b-bpd-vent",
+      "segments": [
+        "resident",
+        "pg"
+      ],
+      "content": [
+        {
+          "text": "Still ventilated at 36 weeks.",
+          "bold": true
+        },
+        {
+          "text": " The rules change. In the first weeks you give small, gentle breaths. In grade 3 disease some lung units fill and empty slowly, so fast small breaths trap air. Many BPD centres use "
+        },
+        {
+          "text": "larger breaths (10 to 12 mL/kg), a long breath in (0.6 seconds or more) and a slow rate",
+          "bold": true
+        },
+        {
+          "text": " with time to breathe out. This rests on experience, not trials. If the tube cannot come out near term, discuss a tracheostomy: it frees his mouth for feeding and his hands for play."
+        }
+      ]
+    },
+    {
+      "type": "text",
       "id": "b-bpd-ph",
       "content": [
         {
@@ -543,14 +568,14 @@
           "id": "i-b",
           "text": [
             {
-              "text": "His oxygen need is low and steady. ATS advises home oxygen when saturation is "
+              "text": "His oxygen need is low and steady. ATS counts a baby under 1 year as low when saturation is "
             },
             {
-              "text": "93% or less for 5% of the recording",
+              "text": "90% or less for 5% of the recording",
               "bold": true
             },
             {
-              "text": ", or on 3 separate checks. ERS keeps the target at "
+              "text": ", or on 3 separate checks (93% or less from 1 year). Once he is on oxygen, ERS sets the target at "
             },
             {
               "text": "90 to 95%",
@@ -970,8 +995,8 @@
     },
     {
       "id": "c-bpd-10",
-      "front": "When is home oxygen needed (ATS)?",
-      "back": "Saturation 93% or less for 5% of a recording, or on 3 separate checks.",
+      "front": "What saturation counts as too low at home under 1 year (ATS)?",
+      "back": "90% or less for 5% of a recording, or on 3 separate checks. From 1 year the line is 93%.",
       "sourceBlockId": "b-bpd-home",
       "kind": "manual"
     },

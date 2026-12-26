@@ -28,8 +28,8 @@ Confirmed while building (26 Dec 2026):
 - Bronchiectasis in children: ratio 0.8 (PMC9125040), azithromycin 10 mg/kg three times a week, no dornase, minimum tests (PMC8753694), 6 months of macrolide for more than 1 admission or 3 or more flares (PMC8287136), 14 days for a flare (PMC12517041).
 - PCD: nitric oxide 77 nL/min, from 5 years, CF excluded, ATS and ERS difference (PMC13047416). BESTCILIA 55% fewer flares (PMC13550063).
 
-UNCHECKED until the review below:
-- Maximum doses: ceftazidime 2 g, tobramycin 660 mg, ciprofloxacin 750 mg, co-amoxiclav 875 mg of amoxicillin, azithromycin 500 mg.
-- Azithromycin 250 or 500 mg by 40 kg in CF (the weight band was found only in an adult bronchiectasis guideline); ciprofloxacin 20 mg/kg twice a day.
-- Modulators from 2 years (US licence), taken from the medicine note.
-- Insufficiency in about 85%, over 90% loss before fat in stool, 72-hour fat 7%, and the rare syndromes: standard teaching.
+Reviewer (26 Dec 2026):
+- Confirmed: azithromycin in CF 250 mg under 40 kg, 500 mg from 40 kg, 3 days a week (Saiman, JAMA 2003, PMID 14519709); same bands in PCD (BESTCILIA protocol, PMC4957315). A later CF trial split at 36 kg (PMID 20442386). Tobramycin 10 mg/kg once a day, maximum 660 mg, and ciprofloxacin 20 mg/kg twice a day, maximum 750 mg (TORPEDO-CF, PMC7606906, which allowed 15 mg/kg under 5 years). Modulators from 2 years, US, April 2023 (PMC12780327).
+- Corrected: ceftazidime 50 mg/kg 8-hourly, "maximum 2 g" to "maximum 2 g, though some CF centres go to 3 g" (TORPEDO-CF used 3 g).
+- Added: rule out other mycobacteria before azithromycin in CF; doses for PCD; Burkholderia row (standard teaching).
+- UNCHECKED: co-amoxiclav 875 mg and azithromycin 500 mg (10 mg/kg) as maximum doses; insufficiency in about 85%; over 90% loss before fat in stool; 72-hour fat 7%; the rare syndromes; Burkholderia: standard teaching.
