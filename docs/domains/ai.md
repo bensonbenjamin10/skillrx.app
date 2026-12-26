@@ -25,9 +25,9 @@ boards are checked.
   `GEMINI_CAREFUL_UNAVAILABLE` is logged; only a reply withheld for safety is not asked again; `AI_CALL` names the model that answered.
 
 - Claude adapter `adapters/anthropic/anthropic.adapter.ts` (Anthropic's SDK, ADR-0049): the backup behind Gemini
-  (`adapters/ai.with-backup.ts`) for the daily updates' own calls only (`updates.*`), on when `ANTHROPIC_API_KEY` is set. Gemini is always asked
-  first; when it gives no reply to use, `AI_BACKUP_ASKED` is logged and Claude is asked with the call's time again. A doctor's question never
-  goes to it: the privacy page names only Google. The reply is streamed and held to the schema; a schema the vendor will not compile goes in the
+  (`adapters/ai.with-backup.ts`) for every written call, on when `ANTHROPIC_API_KEY` is set. Gemini is always asked first; when it gives no reply
+  to use, `AI_BACKUP_ASKED` is logged and Claude is asked: a daily update's call with its whole time again, any other with what is left of it
+  (under 2 s: not asked). The privacy page and the terms name both vendors; a third needs them changed first. The reply is streamed and held to the schema; a schema the vendor will not compile goes in the
   instruction instead (`ANTHROPIC_SCHEMA_REFUSED`). No embeddings.
 
 - `AiPort.embed({purpose, texts, task: document | query})` → `{ok, vectors, model}` (ADR-0014): the Gemini adapter posts

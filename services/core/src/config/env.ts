@@ -52,8 +52,8 @@ const Env = z.object({
    */
   GEMINI_CAREFUL_MODEL: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'GEMINI_CAREFUL_MODEL is a model code, like gemini-4-neon').optional()),
   /**
-   * Claude (Anthropic), the backup for the daily updates' own calls (choosing, writing, checking, drawing) when Gemini gives
-   * no reply to use (ADR-0049). A doctor's questions never go to it. Unset: no backup. The model code: https://platform.claude.com/docs/en/about-claude/models
+   * Claude (Anthropic), the backup for every written call when Gemini gives no reply to use (ADR-0049); search's vectors stay
+   * with Gemini. Unset: no backup. The model code: https://platform.claude.com/docs/en/about-claude/models
    */
   ANTHROPIC_API_KEY: z.preprocess((v) => (typeof v === 'string' ? v.trim() || undefined : v), z.string().optional()),
   ANTHROPIC_MODEL: z.string().regex(/^claude-[a-z0-9-]+$/, 'ANTHROPIC_MODEL is a model code, like claude-opus-5-6').default('claude-opus-5-6'),

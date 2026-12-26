@@ -8,7 +8,7 @@ import { GeminiAdapter } from './gemini/gemini.adapter';
 const geminiFor = (env: Env): AiPort | null => (env.GEMINI_API_KEY ? new GeminiAdapter({ apiKey: env.GEMINI_API_KEY, model: env.GEMINI_MODEL, carefulModel: env.GEMINI_CAREFUL_MODEL, embedModel: env.GEMINI_EMBED_MODEL }) : null);
 
 /**
- * Gemini when GEMINI_API_KEY is set, with Claude behind it for the daily updates when ANTHROPIC_API_KEY is. Neither: none,
+ * Gemini when GEMINI_API_KEY is set, with Claude behind it when ANTHROPIC_API_KEY is. Neither: none,
  * and every AI call answers AI_NOT_CONFIGURED (boot never fails for it).
  */
 export const aiFor = (env: Env): AiPort | null => {
