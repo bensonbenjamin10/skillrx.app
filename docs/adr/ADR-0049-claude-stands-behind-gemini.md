@@ -20,6 +20,8 @@ account should not stop the work.
    reviewing doctor's own words when a draft is sent back or reworded; nothing a learner typed. Our privacy page tells doctors that
    Google receives their questions and names nobody else, so Ask Rx, recall and reminders stay with Gemini until that page says
    otherwise, which is Benson's to decide.
+   (Decided 26 Dec 2026, 1:09 pm: "Yes, and update the privacy page". The page and terms version 2026-12-26 name Anthropic first; the
+   code follows in R1-322, only once they are live.)
 3. **Claude Opus 5.6** (`ANTHROPIC_MODEL`), through Anthropic's SDK in `adapters/anthropic`, at medium effort. `ANTHROPIC_API_KEY` switches
    it on; unset, everything is as before.
 4. **No embeddings.** Claude has none, and vectors of two vendors cannot be compared: search keeps to Gemini.

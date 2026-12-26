@@ -11,7 +11,7 @@ export const PhoneE164 = z.string().regex(/^\+[1-9]\d{7,14}$/, 'phone must be in
  * The terms a doctor accepts when signing in. The server holds the current version and serves it at GET /v1/terms,
  * so a bump never strands an installed app: an older one gets TERMS_OUTDATED, fetches the new terms and retries.
  */
-export const TERMS_VERSION = '2026-12-10';
+export const TERMS_VERSION = '2026-12-26';
 
 export const Terms = z.object({
   version: z.string(),
