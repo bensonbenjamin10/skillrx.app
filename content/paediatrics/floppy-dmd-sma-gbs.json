@@ -1,0 +1,1679 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "floppy-dmd-sma-gbs",
+    "title": "The weak child: floppy baby, SMA, Duchenne, myasthenia and Guillain-Barre",
+    "chapter": 649,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 32
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 32
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 25
+      }
+    ],
+    "aliases": [
+      "DMD",
+      "Becker muscular dystrophy",
+      "Gower sign",
+      "Floppy infant",
+      "Hypotonia",
+      "SMA",
+      "Werdnig-Hoffmann disease",
+      "GBS",
+      "Juvenile myasthenia gravis",
+      "Facial palsy",
+      "Charcot-Marie-Tooth disease",
+      "Periodic paralysis"
+    ],
+    "alsoCovers": [
+      647,
+      648,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "IAP Standard Treatment Guidelines 2022: Guillain-Barre syndrome",
+      "DMD Care Considerations Working Group (2018)",
+      "International standards of care for spinal muscular atrophy (2018)",
+      "German guideline: management of myasthenic syndromes (2023)",
+      "EAN/PNS guideline on Guillain-Barre syndrome (2023)",
+      "BellPIC trial: prednisolone in Bell palsy of childhood (2022)",
+      "National Policy for Rare Diseases 2021, MoHFW",
+      "US label: delandistrogene moxeparvovec (November 2025)"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-fdg-altq",
+    "q-fdg-smaq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-fdg-level",
+      "level": 1,
+      "text": "Where is the fault?",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-start",
+      "content": [
+        {
+          "text": "A weak child has a fault in one of six places: brain, cord, nerve cell, nerve, junction or muscle. "
+        },
+        {
+          "text": "The knee jerk and the face tell you most of it.",
+          "bold": true
+        },
+        {
+          "text": " Ask three things. Did it come in hours, weeks or years? Does it change through the day? Who else in the family is weak, or lost a baby boy?"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-levels",
+      "caption": "Read the level from the bedside",
+      "rowHeaders": true,
+      "columns": [
+        "Level",
+        "Jerks",
+        "Clues",
+        "First test"
+      ],
+      "rows": [
+        {
+          "id": "r-br",
+          "cells": [
+            "Brain",
+            "Normal or brisk",
+            "Dull, fits, odd face. Stronger than he looks",
+            "MRI, genes"
+          ]
+        },
+        {
+          "id": "r-co",
+          "cells": [
+            "Spinal cord",
+            "Lost, then brisk",
+            "Level on the trunk, bladder",
+            "MRI of the spine today"
+          ]
+        },
+        {
+          "id": "r-ah",
+          "cells": [
+            "Nerve cell (SMA, polio)",
+            [
+              {
+                "text": "Absent",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Bright face, twitching tongue",
+                "bold": true
+              },
+              {
+                "text": ", bell-shaped chest"
+              }
+            ],
+            "SMN1 gene"
+          ]
+        },
+        {
+          "id": "r-ne",
+          "cells": [
+            "Nerve",
+            [
+              {
+                "text": "Lost early",
+                "bold": true
+              }
+            ],
+            "Feet and hands first, tingling, high arches",
+            "Nerve conduction"
+          ]
+        },
+        {
+          "id": "r-ju",
+          "cells": [
+            "Junction (myasthenia, botulism)",
+            "Normal, or weak in botulism",
+            [
+              {
+                "text": "Drooping lids, tires",
+                "bold": true
+              },
+              {
+                "text": ", weak cry. Pupils large in botulism"
+              }
+            ],
+            "Antibody, repetitive stimulation"
+          ]
+        },
+        {
+          "id": "r-mu",
+          "cells": [
+            "Muscle",
+            "Kept until late",
+            "Hips and shoulders first, big calves, long flat face",
+            [
+              {
+                "text": "CPK",
+                "bold": true
+              },
+              {
+                "text": ", then genes"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-fdg-steps",
+      "title": "The floppy baby: what next?",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Breathing hard, weak cough, choking, or suddenly floppy?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Support breathing first. Glucose, sepsis screen and treatment, calcium, potassium"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Can he lift arms and legs against gravity when you tickle him?",
+          "branches": [
+            {
+              "label": "Yes, he is floppy but strong",
+              "outcome": "Look at the brain and the whole body: Down syndrome, asphyxia, low thyroid, Prader-Willi syndrome"
+            },
+            {
+              "label": "No, he is weak",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Jerks absent, bright eyes, tongue twitching?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "**SMN1 and SMN2 test this week.** Call an SMA centre the same day"
+            },
+            {
+              "label": "No",
+              "to": "n-n4"
+            }
+          ]
+        },
+        {
+          "id": "n-n4",
+          "text": "Constipated, drooping lids, sluggish pupils, weak suck for days?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Infant botulism, or myasthenia. Admit to intensive care"
+            },
+            {
+              "label": "No",
+              "outcome": "CPK, ECG and echo (Pompe disease), look at the mother's grip (myotonic dystrophy), then a gene panel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-cong",
+      "content": [
+        {
+          "text": "Muscle faults from birth.",
+          "bold": true
+        },
+        {
+          "text": " Congenital myopathies (nemaline, central core, centronuclear) give a long face, weak eyes or breathing, a normal or near-normal CPK and little change over years. "
+        },
+        {
+          "text": "Central core disease carries malignant hyperthermia.",
+          "bold": true
+        },
+        {
+          "text": " Congenital muscular dystrophy has a high CPK, stiff joints and often a brain or eye fault. Congenital myotonic dystrophy comes from an affected mother: tented lip, clubfeet, poor breathing. Shake her hand, which does not let go. In all of them gene testing now comes before biopsy."
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fdg-smaq",
+      "questionId": "q-fdg-smaq"
+    },
+    {
+      "type": "heading",
+      "id": "h-fdg-sma",
+      "level": 1,
+      "text": "Spinal muscular atrophy: a race against time",
+      "minutes": 6
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-smatype",
+      "caption": "Types, by the best skill ever reached without treatment",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "Starts",
+        "Best skill",
+        "Course"
+      ],
+      "rows": [
+        {
+          "id": "r-t0",
+          "cells": [
+            "0",
+            "Before birth",
+            "None",
+            "Dies within weeks"
+          ]
+        },
+        {
+          "id": "r-t1",
+          "cells": [
+            [
+              {
+                "text": "1",
+                "bold": true
+              },
+              {
+                "text": " (Werdnig-Hoffmann)"
+              }
+            ],
+            "Under 6 months",
+            [
+              {
+                "text": "Never sits",
+                "bold": true
+              }
+            ],
+            "Death or ventilation by 2 years"
+          ]
+        },
+        {
+          "id": "r-t2",
+          "cells": [
+            "2",
+            "6 to 18 months",
+            [
+              {
+                "text": "Sits, never walks",
+                "bold": true
+              }
+            ],
+            "Curved spine, chest infections. Lives into adult life"
+          ]
+        },
+        {
+          "id": "r-t3",
+          "cells": [
+            "3",
+            "After 18 months",
+            [
+              {
+                "text": "Walks",
+                "bold": true
+              },
+              {
+                "text": ", may lose it"
+              }
+            ],
+            "Normal lifespan. Looks like limb-girdle dystrophy"
+          ]
+        },
+        {
+          "id": "r-t4",
+          "cells": [
+            "4",
+            "Adult",
+            "Walks",
+            "Mild"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-smarx",
+      "caption": "Three drugs that raise the missing protein",
+      "rowHeaders": true,
+      "columns": [
+        "Drug",
+        "How it works",
+        "Dose",
+        "Watch"
+      ],
+      "rows": [
+        {
+          "id": "r-ris",
+          "cells": [
+            [
+              {
+                "text": "Risdiplam",
+                "bold": true
+              },
+              {
+                "text": ", by mouth"
+              }
+            ],
+            "Makes SMN2 useful",
+            [
+              {
+                "text": "Once a day: 0.15 mg/kg under 2 months, 0.2 mg/kg to 2 years, 0.25 mg/kg from 2 years, "
+              },
+              {
+                "text": "5 mg from 20 kg",
+                "bold": true
+              }
+            ],
+            "Rash, diarrhoea. Harm to a fetus"
+          ]
+        },
+        {
+          "id": "r-nus",
+          "cells": [
+            "Nusinersen, into the spine",
+            "Makes SMN2 useful",
+            "12 mg on days 0, 14, 28 and 63, then every 4 months. A higher-dose plan now exists",
+            "Platelets, clotting, urine protein"
+          ]
+        },
+        {
+          "id": "r-ona",
+          "cells": [
+            "Onasemnogene, one IV dose",
+            "New SMN1 gene",
+            [
+              {
+                "text": "1.1 x 10^14 vector genomes/kg, "
+              },
+              {
+                "text": "under 2 years",
+                "bold": true
+              },
+              {
+                "text": ". A spinal form is approved in the USA from 2 years"
+              }
+            ],
+            [
+              {
+                "text": "Liver injury",
+                "bold": true
+              },
+              {
+                "text": ": prednisolone from the day before, for at least 2 months. Platelets, troponin"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-smacare",
+      "content": [
+        {
+          "text": "Before symptoms is best.",
+          "bold": true
+        },
+        {
+          "text": " Babies treated before weakness mostly sit and walk near the usual age. Treated late, they keep what is left. Drugs do not replace care: a cough machine, night mask ventilation, safe feeding, no long fasts, spine and hip checks, and vaccines with yearly influenza. SMA is recessive, so "
+        },
+        {
+          "text": "each next baby has a 1 in 4 risk",
+          "bold": true
+        },
+        {
+          "text": ". About 1 in 38 healthy Indians in one study carried it. Offer the couple a carrier test, and a fetal test in the next pregnancy."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fdg-dmd",
+      "level": 1,
+      "text": "Duchenne and the other muscle diseases",
+      "minutes": 9
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-dmdsee",
+      "content": [
+        {
+          "text": "Duchenne muscular dystrophy is X-linked and affects about 1 in 5,000 boys. He walks late, or falls, runs poorly and hates stairs from 2 to 5 years. He climbs up his own legs to stand ("
+        },
+        {
+          "text": "Gower sign",
+          "bold": true
+        },
+        {
+          "text": "), waddles on his toes, and has big firm calves. A third have learning or behaviour trouble. Without steroid he stops walking by about 12 years. Heart and breathing muscles fail in the teens and twenties."
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-fdg-alt",
+      "title": "Where people go wrong: a liver work-up for a muscle disease",
+      "content": [
+        {
+          "text": "ALT and AST come from muscle too. A boy with ALT of 300 and normal bilirubin, GGT and clotting has had scans, hepatitis tests and even a liver biopsy. "
+        },
+        {
+          "text": "Send a CPK first.",
+          "bold": true
+        },
+        {
+          "text": " In Duchenne it is often above 10,000 units/L from birth. A normal CPK rules Duchenne out."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-dmdrx",
+      "caption": "Care that lengthens walking and life",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "What",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-gen",
+          "cells": [
+            "Diagnosis",
+            [
+              {
+                "text": "MLPA or array for deletions and duplications (7 in 10 or more). If normal, sequence the gene. Biopsy rarely. "
+              },
+              {
+                "text": "Test the mother and sisters",
+                "bold": true
+              }
+            ],
+            "At the first high CPK"
+          ]
+        },
+        {
+          "id": "r-ste",
+          "cells": [
+            [
+              {
+                "text": "Steroid",
+                "bold": true
+              }
+            ],
+            "Prednisolone 0.75 mg/kg/day, at most 40 mg, or deflazacort 0.9 mg/kg/day, at most 36 mg. Vamorolone 6 mg/kg/day, at most 300 mg, where sold",
+            "Before he starts to decline, usually 4 to 5 years. Finish live vaccines first. Go on after walking stops"
+          ]
+        },
+        {
+          "id": "r-sid",
+          "cells": [
+            "Side effects",
+            [
+              {
+                "text": "Weight, height, BP, glucose, eyes, mood, spine X-ray, vitamin D. "
+              },
+              {
+                "text": "Never stop suddenly. Extra steroid when ill or for surgery",
+                "bold": true
+              }
+            ],
+            "Every 6 months"
+          ]
+        },
+        {
+          "id": "r-hrt",
+          "cells": [
+            "Heart",
+            "Echo or MRI and ECG. ACE inhibitor by 10 years even if normal",
+            "At diagnosis, then every year. More often once there are symptoms or changes"
+          ]
+        },
+        {
+          "id": "r-lun",
+          "cells": [
+            "Lungs",
+            "Vital capacity while sitting. Cough machine, then mask ventilation at night",
+            "Yearly, then 6-monthly once he uses a wheelchair"
+          ]
+        },
+        {
+          "id": "r-bon",
+          "cells": [
+            "Limbs and spine",
+            "Daily stretching, night splints, light activity, no exhausting exercise. Spine fusion if the curve grows",
+            "All along"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fdg-altq",
+      "questionId": "q-fdg-altq"
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-dmdnew",
+      "content": [
+        {
+          "text": "New drugs, honestly.",
+          "bold": true
+        },
+        {
+          "text": " Exon-skipping injections suit between 1 boy in 7 and 1 in 12 for each drug and make little dystrophin. Givinostat, a syrup, slows loss a little and lowers platelets. The gene therapy delandistrogene missed the main goal of its large trial, and deaths from liver failure led the US regulator in November 2025 to limit it to "
+        },
+        {
+          "text": "walking boys from 4 years",
+          "bold": true
+        },
+        {
+          "text": " with a boxed warning. Europe refused it. Steroid, heart and night breathing care still give the most years."
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-fdg-anaes",
+      "content": [
+        {
+          "text": "Tell every anaesthetist.",
+          "bold": true
+        },
+        {
+          "text": " In Duchenne and other dystrophies suxamethonium can stop the heart through potassium, and gas anaesthetics can break down muscle. Give him a card that says so. Never oxygen alone for night headaches or a poor sleep: it hides rising CO2. He needs ventilation."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-other",
+      "caption": "The other muscle diseases, by their signature",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Signature"
+      ],
+      "rows": [
+        {
+          "id": "r-bec",
+          "cells": [
+            [
+              {
+                "text": "Becker",
+                "bold": true
+              }
+            ],
+            "Same gene, some dystrophin. Walks past 16 years. Heart may fail before the legs"
+          ]
+        },
+        {
+          "id": "r-lgm",
+          "cells": [
+            "Limb-girdle",
+            "Both sexes, hips and shoulders, high CPK. Confused with Duchenne in a girl"
+          ]
+        },
+        {
+          "id": "r-fsh",
+          "cells": [
+            "Facioscapulohumeral",
+            "Cannot whistle or shut the eyes in sleep, winged shoulder blades. Check hearing and retina"
+          ]
+        },
+        {
+          "id": "r-myo",
+          "cells": [
+            "Myotonic dystrophy",
+            "Grip that will not let go, cataract, heart block, sleepy"
+          ]
+        },
+        {
+          "id": "r-emd",
+          "cells": [
+            "Emery-Dreifuss",
+            [
+              {
+                "text": "Early stiff elbows, neck and heels, "
+              },
+              {
+                "text": "heart block",
+                "bold": true
+              },
+              {
+                "text": " needing a pacemaker"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-end",
+          "cells": [
+            "Hormones and toxins",
+            [
+              {
+                "text": "Low or high thyroid, Cushing, "
+              },
+              {
+                "text": "steroid",
+                "bold": true
+              },
+              {
+                "text": " (normal CPK), statin, zidovudine, chloroquine, low vitamin D"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-mca",
+          "cells": [
+            "McArdle",
+            "Cramps in the first minutes of exercise, then a second wind. Dark urine"
+          ]
+        },
+        {
+          "id": "r-cpt",
+          "cells": [
+            "CPT2 or other fat-burning faults",
+            [
+              {
+                "text": "Dark urine "
+              },
+              {
+                "text": "after long exercise, fasting or fever",
+                "bold": true
+              },
+              {
+                "text": ". Give glucose and fluid"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-pom",
+          "cells": [
+            "Pompe",
+            "Floppy baby with a huge heart and short PR. Enzyme can save him"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "practice",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fdg-dmdq",
+      "questionId": "q-fdg-dmdq"
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-pp",
+      "content": [
+        {
+          "text": "Periodic paralysis.",
+          "bold": true
+        },
+        {
+          "text": " A teenager wakes unable to move after a heavy rice meal or hard exercise, awake and breathing. Potassium is low. Give "
+        },
+        {
+          "text": "oral potassium chloride 0.2 to 0.4 mmol/kg every 30 minutes",
+          "bold": true
+        },
+        {
+          "text": " with ECG and repeat levels, and stop as strength returns, since potassium rebounds. Never above 200 mmol in 24 hours, even in an adult-sized teenager. No glucose drip: it lowers potassium further. Always test thyroid function, and look for renal tubular acidosis. Prevent with fewer big starchy meals and acetazolamide 5 to 10 mg/kg/day, at most 1 g. In the hyperkalaemic form attacks are short and follow rest or potassium-rich food."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-fdg-nerve",
+      "level": 1,
+      "text": "Nerve and junction: the treatable emergencies",
+      "minutes": 10
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-gbs",
+      "content": [
+        {
+          "text": "Guillain-Barre syndrome",
+          "bold": true
+        },
+        {
+          "text": " follows a gut or chest infection by 1 to 4 weeks. Legs go first, equally, with lost jerks, and pain that makes a small child refuse to walk. Four in ten or more have a weak face. The low point comes within 2 weeks in 8 in 10, and by 4 weeks in all. Raised CSF protein with few cells supports it but can be absent in week 1. "
+        },
+        {
+          "text": "Do not wait for nerve tests.",
+          "bold": true
+        },
+        {
+          "text": " In India the pure motor axon form (AMAN) is common. Miller Fisher form: eyes that do not move, ataxia, no jerks. A sensory level, early bladder failure, lasting asymmetry or over 50 cells means another disease."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-gbsrx",
+      "caption": "Guillain-Barre: what to do",
+      "rowHeaders": true,
+      "columns": [
+        "Part",
+        "What"
+      ],
+      "rows": [
+        {
+          "id": "r-who",
+          "cells": [
+            "Treat if",
+            "Cannot walk 10 metres alone, fast progress, weak swallowing or breathing, unstable BP or pulse"
+          ]
+        },
+        {
+          "id": "r-iv",
+          "cells": [
+            [
+              {
+                "text": "Immunoglobulin",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "0.4 g/kg/day for 5 days (2 g/kg in all)",
+                "bold": true
+              },
+              {
+                "text": ", best within 2 weeks. Plasma exchange is equal: 200 to 250 mL/kg over 5 sessions. Not one after the other"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-no",
+          "cells": [
+            [
+              {
+                "text": "No steroid",
+                "bold": true
+              }
+            ],
+            "It does not help, and tablets may worsen the outcome"
+          ]
+        },
+        {
+          "id": "r-br",
+          "cells": [
+            "Breathing",
+            [
+              {
+                "text": "Count in one breath, vital capacity, cough, every 4 to 6 hours at first. Vital capacity under 20 mL/kg, or poor cough with rising CO2: intubate early. "
+              },
+              {
+                "text": "No suxamethonium",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-au",
+          "cells": [
+            "Heart and BP",
+            "Monitor. Treat swings gently, since a small dose can overshoot"
+          ]
+        },
+        {
+          "id": "r-ca",
+          "cells": [
+            "Care",
+            "Pain (paracetamol, gabapentin), eyes, skin, clots, bowels, early physiotherapy"
+          ]
+        },
+        {
+          "id": "r-re",
+          "cells": [
+            "Worse again within 2 months after a good start",
+            "Under 1 in 10. Repeat the course. Beyond 8 weeks, think of CIDP, which does respond to steroid"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-junc",
+      "caption": "When the junction fails",
+      "rowHeaders": true,
+      "columns": [
+        "Disease",
+        "Picture",
+        "Treatment"
+      ],
+      "rows": [
+        {
+          "id": "r-jmg",
+          "cells": [
+            [
+              {
+                "text": "Juvenile myasthenia",
+                "bold": true
+              }
+            ],
+            "Drooping lids and double vision, worse by evening. Often eyes only in Asian children",
+            "Pyridostigmine 0.5 to 1 mg/kg a dose, up to 7 mg/kg/day, at most 450 mg/day. Then prednisolone, started low. Thymus removal in some with the receptor antibody"
+          ]
+        },
+        {
+          "id": "r-cri",
+          "cells": [
+            "Myasthenic crisis",
+            "Weak cough, set off by infection or a drug",
+            "Intubate, stop pyridostigmine, immunoglobulin 2 g/kg over 2 to 5 days or plasma exchange"
+          ]
+        },
+        {
+          "id": "r-neo",
+          "cells": [
+            "Baby of a myasthenic mother",
+            "Weak suck and cry in days 1 to 3, gone in weeks",
+            "Neostigmine before feeds, tube feeding"
+          ]
+        },
+        {
+          "id": "r-cms",
+          "cells": [
+            "Congenital myasthenic syndromes",
+            "From birth, no antibodies, sudden apnoea",
+            "Gene test first: pyridostigmine harms some types"
+          ]
+        },
+        {
+          "id": "r-bot",
+          "cells": [
+            [
+              {
+                "text": "Infant botulism",
+                "bold": true
+              }
+            ],
+            "Under 1 year. Constipation, then lids, face, suck, limbs. Honey, dust",
+            [
+              {
+                "text": "Human botulism immunoglobulin early if it can be found. Ventilate. "
+              },
+              {
+                "text": "No aminoglycoside",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-kra",
+          "cells": [
+            "Krait bite",
+            "Woke with drooping lids and belly pain, monsoon night",
+            "Antivenom, ventilation. Neostigmine helps little"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-mgdx",
+      "content": [
+        {
+          "text": "Proving myasthenia.",
+          "bold": true
+        },
+        {
+          "text": " Ask him to look up for a minute: the lids sink. An ice pack on a closed lid for 2 to 5 minutes lifts the droop. Send acetylcholine receptor antibody, then MuSK antibody if it is negative. "
+        },
+        {
+          "text": "A negative test does not rule it out",
+          "bold": true
+        },
+        {
+          "text": ", above all with eyes only. Repetitive nerve stimulation shows a fall of more than 10%. Then do a chest CT or MRI for thymoma, and thyroid tests. Test vital capacity in every child with a weak voice, swallow or cough."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fdg-gbsq",
+      "questionId": "q-fdg-gbsq"
+    },
+    {
+      "type": "trap",
+      "id": "b-fdg-mgdrug",
+      "title": "Where people go wrong: the wrong antibiotic in a myasthenic child",
+      "content": [
+        {
+          "text": "Aminoglycosides, macrolides, fluoroquinolones and magnesium",
+          "bold": true
+        },
+        {
+          "text": " can bring on a crisis. So can beta-blockers. A high first dose of steroid may worsen weakness for 1 to 2 weeks, so start low and go up. For a chest infection use a penicillin or cephalosporin, and watch the breathing."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-fdg-neurop",
+      "caption": "Slow or toxic neuropathies",
+      "rowHeaders": true,
+      "columns": [
+        "Kind",
+        "Clue",
+        "Act"
+      ],
+      "rows": [
+        {
+          "id": "r-cmt",
+          "cells": [
+            [
+              {
+                "text": "Charcot-Marie-Tooth",
+                "bold": true
+              }
+            ],
+            "High arches, thin calves, tripping; a parent with odd feet",
+            [
+              {
+                "text": "Nerve speed under 38 m/s = type 1, PMP22 duplication. Splints, foot surgery. "
+              },
+              {
+                "text": "Vincristine can paralyse him",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-vin",
+          "cells": [
+            "Vincristine",
+            "Foot drop, jaw pain, constipation in leukaemia",
+            "Tell the oncologist. Usually recovers"
+          ]
+        },
+        {
+          "id": "r-lea",
+          "cells": [
+            "Lead, arsenic, thallium",
+            "Wrist drop with anaemia; painful feet with skin change; hair loss",
+            "Remove the source, test, chelate"
+          ]
+        },
+        {
+          "id": "r-inh",
+          "cells": [
+            "Isoniazid",
+            "Burning feet in the poorly fed",
+            "Pyridoxine"
+          ]
+        },
+        {
+          "id": "r-dip",
+          "cells": [
+            "Diphtheria",
+            "Palate first, limbs weeks later",
+            "Look at the heart"
+          ]
+        },
+        {
+          "id": "r-aut",
+          "cells": [
+            "Autonomic nerves",
+            "No tears, no pain, BP swings, vomiting crises from birth (familial dysautonomia). No sweat, fevers, bitten fingers (CIPA)",
+            "Keep cool, protect skin and eyes"
+          ]
+        }
+      ],
+      "segments": [
+        "resident",
+        "pg"
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fdg-mgq",
+      "questionId": "q-fdg-mgq"
+    },
+    {
+      "type": "text",
+      "id": "b-fdg-bell",
+      "content": [
+        {
+          "text": "Bell palsy.",
+          "bold": true
+        },
+        {
+          "text": " One whole side of the face is weak within 3 days, forehead included, in a well child. Look in the ear, the mouth and at the parotid. Take the "
+        },
+        {
+          "text": "BP",
+          "bold": true
+        },
+        {
+          "text": ", and look for pallor and nodes: high BP and leukaemia can start this way. Spare forehead means brain. Both sides, or a rash, means another cause. "
+        },
+        {
+          "text": "Protect the eye",
+          "bold": true
+        },
+        {
+          "text": ": drops by day, ointment and tape at night. Most recover fully. Prednisolone, 1 mg/kg/day for 10 days, did not raise recovery at 1 month in the BellPIC trial, so it is not routine. Scan if there is no movement by 3 months or if it grew slowly."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-fdg-case",
+      "title": "His uncle died at 19",
+      "presentation": "A 5-year-old boy climbs stairs one at a time. His calves are big. He stands up by pushing on his thighs. His mother's brother died at 19 \"of the heart\". CPK is 14,000 units/L.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is the test, and for whom?",
+          "reveal": "DMD gene deletion and duplication test for the boy. If positive, his mother and sister are tested, since a carrier has a 1 in 2 chance of passing it on and may have heart muscle disease herself."
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you check before starting steroid?",
+          "reveal": "Chickenpox and measles vaccines are complete. TB contact. Weight, height, BP, eyes, vitamin D. Then prednisolone 0.75 mg/kg/day."
+        },
+        {
+          "id": "s-s3",
+          "prompt": "What do you tell the parents about gene therapy?",
+          "reveal": "It is not a cure, has caused deaths from liver failure, and is limited abroad to walking boys. It should not delay steroid, stretching and heart checks."
+        },
+        {
+          "id": "s-s4",
+          "prompt": "The mother is 8 weeks pregnant. What now?",
+          "reveal": "Refer to genetics this week. If the fault is known, a chorionic sample can test the fetus at 11 to 13 weeks."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-fdg-bellq",
+      "questionId": "q-fdg-bellq"
+    },
+    {
+      "type": "india",
+      "id": "b-fdg-india",
+      "content": [
+        {
+          "text": "SMA and Duchenne are both on the rare disease list of the "
+        },
+        {
+          "text": "National Policy for Rare Diseases 2021",
+          "bold": true
+        },
+        {
+          "text": " in Group 3, where a patient can get up to Rs 50 lakh through a Centre of Excellence. Register the child early, as funds are limited. An expert panel in 2026 named risdiplam as the only SMA drug approved by the Indian regulator; the others come by special import. Newborn screening for SMA is not national. "
+        },
+        {
+          "text": "Every child under 15 with sudden limp weakness, Guillain-Barre included, is reported as acute flaccid paralysis.",
+          "bold": true
+        }
+      ],
+      "sources": [
+        "National Policy for Rare Diseases 2021, MoHFW",
+        "IAP Standard Treatment Guidelines 2022: Guillain-Barre syndrome"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-fdg-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Floppy with absent jerks and bright eyes: SMN1 test within days. Treat before weakness if you can."
+        },
+        {
+          "id": "p-b",
+          "text": "Clumsy boy or high ALT: CPK before the liver."
+        },
+        {
+          "id": "p-c",
+          "text": "Duchenne: steroid from 4 to 5 years, heart drug by 10, night breathing checks. Sick-day steroid. No suxamethonium."
+        },
+        {
+          "id": "p-d",
+          "text": "Guillain-Barre: immunoglobulin 0.4 g/kg/day for 5 days, no steroid. Watch the breath count."
+        },
+        {
+          "id": "p-e",
+          "text": "Myasthenia: no aminoglycoside, macrolide or quinolone."
+        },
+        {
+          "id": "p-f",
+          "text": "Bell palsy: BP, ear, eye care. Steroid is not routine."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-fdg-smaq",
+      "stem": "A 4-month-old girl smiles and follows faces but has never lifted her legs. She lies like a frog, her belly moves out as her chest sinks in, and her tongue flickers. No knee jerks. CPK is 180 units/L. Which test, and how fast?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MRI of the brain, on the next free slot"
+        },
+        {
+          "key": "B",
+          "text": "Muscle biopsy"
+        },
+        {
+          "key": "C",
+          "text": "SMN1 and SMN2 gene test within days, with a call to an SMA centre now"
+        },
+        {
+          "key": "D",
+          "text": "CPK again in 3 months, with physiotherapy"
+        },
+        {
+          "key": "E",
+          "text": "Acetylcholine receptor antibody"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Late motor skills suggest cerebral palsy",
+          "B": "It was the classic test of a floppy baby",
+          "D": "Watch and exercise suit many late babies",
+          "E": "Weak babies can have myasthenia"
+        },
+        "whyRight": "Bright face, still body, absent jerks. Loss of exon 7 in both SMN1 copies proves it in about 95%, and the number of SMN2 copies predicts severity.",
+        "memoryCues": [
+          "Eyes that dance over legs that do not."
+        ],
+        "allOptions": {
+          "A": "Cerebral palsy keeps the jerks, and she is alert",
+          "B": "The gene test is quicker, painless and exact",
+          "C": "Nerve cells are being lost every week, and treatment saves only those that remain",
+          "D": "Absent jerks with weakness are never \"late\". She may not live 3 months",
+          "E": "Lids, eyes and cry would be weak, not only the limbs"
+        },
+        "references": [
+          {
+            "source": "International standards of care for spinal muscular atrophy (2018)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "SMA",
+        "floppy infant"
+      ],
+      "teaches": [
+        "b-fdg-levels",
+        "b-fdg-steps"
+      ]
+    },
+    {
+      "id": "q-fdg-altq",
+      "stem": "A 4-year-old boy is referred for \"hepatitis\". ALT is 340 and AST 290 units/L, with normal bilirubin, GGT and INR. He walked at 20 months and falls often. Next test?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Liver biopsy"
+        },
+        {
+          "key": "B",
+          "text": "CPK"
+        },
+        {
+          "key": "C",
+          "text": "Ceruloplasmin"
+        },
+        {
+          "key": "D",
+          "text": "Hepatitis B and C tests, and review in 6 months"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Raised enzymes for months invite a tissue answer",
+          "C": "Wilson disease is the liver disease not to miss",
+          "D": "Viral hepatitis is common"
+        },
+        "whyRight": "ALT without GGT is muscle until shown otherwise. One cheap blood test spares him the liver clinic.",
+        "memoryCues": [
+          "High ALT, clumsy boy: CPK."
+        ],
+        "allOptions": {
+          "A": "The liver is normal. This is a risk with no gain",
+          "B": "Muscle releases ALT and AST, and late walking with falls points there",
+          "C": "It is worth sending in a raised ALT, but does not explain falls at 4 years",
+          "D": "Half a year is lost while steroid could be planned"
+        },
+        "references": [
+          {
+            "source": "DMD Care Considerations Working Group (2018)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Duchenne",
+        "raised ALT"
+      ],
+      "teaches": [
+        "b-fdg-alt",
+        "b-fdg-dmdsee"
+      ]
+    },
+    {
+      "id": "q-fdg-dmdq",
+      "stem": "A 9-year-old boy with Duchenne has taken prednisolone for 4 years. He has vomited for a day, missed two doses, and is drowsy with BP 70/40, sodium 126 and potassium 5.9. What does he need besides fluid?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Restart his usual tablet when he stops vomiting"
+        },
+        {
+          "key": "B",
+          "text": "Dopamine for a failing heart"
+        },
+        {
+          "key": "C",
+          "text": "Ondansetron and ORS at home"
+        },
+        {
+          "key": "D",
+          "text": "Suxamethonium to secure the airway quickly"
+        },
+        {
+          "key": "E",
+          "text": "Hydrocortisone IV now, 50 mg at his age, then 6-hourly, with glucose checked"
+        }
+      ],
+      "correct": "E",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "He missed it, so give it back",
+          "B": "His heart muscle is diseased",
+          "C": "Vomiting illnesses are common",
+          "D": "He is drowsy"
+        },
+        "whyRight": "Any boy on daily steroid has a sleeping adrenal. Families need a written sick-day plan and an injection to use.",
+        "memoryCues": [
+          "Missed steroid plus vomiting: hydrocortisone first."
+        ],
+        "allOptions": {
+          "A": "He cannot absorb it, and illness needs several times the usual dose",
+          "B": "Low sodium with high potassium after missed steroid is adrenal crisis. Check the heart too",
+          "C": "He is in shock",
+          "D": "It can cause fatal high potassium in Duchenne",
+          "E": "His own adrenals are asleep after years of steroid"
+        },
+        "references": [
+          {
+            "source": "DMD Care Considerations Working Group (2018)"
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "tags": [
+        "Duchenne",
+        "steroids"
+      ],
+      "teaches": [
+        "b-fdg-dmdrx",
+        "b-fdg-anaes"
+      ]
+    },
+    {
+      "id": "q-fdg-gbsq",
+      "stem": "A 7-year-old boy has had leg pain and climbing weakness for 4 days after diarrhoea. He cannot stand. Jerks are gone, his voice is nasal, and he counts to 9 in one breath. SpO2 is 97%. CSF is normal. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intensive care and immunoglobulin 0.4 g/kg/day for 5 days, today"
+        },
+        {
+          "key": "B",
+          "text": "Wait, since CSF protein is normal"
+        },
+        {
+          "key": "C",
+          "text": "Methylprednisolone for 5 days"
+        },
+        {
+          "key": "D",
+          "text": "Ward care, as SpO2 is 97%"
+        },
+        {
+          "key": "E",
+          "text": "MRI of the spine before anything"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Raised protein is the textbook sign",
+          "C": "It is an immune disease",
+          "D": "The number looks safe",
+          "E": "Cord compression must not be missed"
+        },
+        "whyRight": "He has two reasons for intensive care: a weak throat and a failing chest. Treatment works best early. He is also an acute flaccid paralysis case: report him and send two stools.",
+        "memoryCues": [
+          "Count to 20, not the saturation."
+        ],
+        "allOptions": {
+          "A": "Weak swallowing and a short breath count come before the fall in SpO2",
+          "B": "It is often normal in the first week",
+          "C": "Steroid does not help Guillain-Barre syndrome",
+          "D": "SpO2 falls last. Breath count and cough warn first",
+          "E": "No level, equal weakness and a nasal voice point to nerves. It can follow once he is safe"
+        },
+        "references": [
+          {
+            "source": "IAP Standard Treatment Guidelines 2022: Guillain-Barre syndrome"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "Guillain-Barre syndrome"
+      ],
+      "teaches": [
+        "b-fdg-gbs",
+        "b-fdg-gbsrx"
+      ]
+    },
+    {
+      "id": "q-fdg-mgq",
+      "stem": "A 10-year-old girl with myasthenia on pyridostigmine has fever and a right lower lobe pneumonia. She breathes at 26 a minute and swallows well. Which antibiotic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Azithromycin"
+        },
+        {
+          "key": "B",
+          "text": "Amikacin"
+        },
+        {
+          "key": "C",
+          "text": "Levofloxacin"
+        },
+        {
+          "key": "D",
+          "text": "Ampicillin, with admission to watch her cough and vital capacity"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "One dose a day suits a child at home",
+          "B": "It covers gram-negative germs in hospital",
+          "C": "It reaches the lung well"
+        },
+        "whyRight": "The wrong drug adds a second hit to a junction that infection has already weakened. Watch her for the next days even on the right one.",
+        "memoryCues": [
+          "-mycin, -micin and -floxacin: not for myasthenia."
+        ],
+        "allOptions": {
+          "A": "Macrolides weaken the junction and carry a warning in myasthenia",
+          "B": "Aminoglycosides block release at the nerve ending and can stop her breathing",
+          "C": "Fluoroquinolones carry the same warning",
+          "D": "Penicillins are safe here, and infection is the commonest trigger of a crisis"
+        },
+        "references": [
+          {
+            "source": "German guideline: management of myasthenic syndromes (2023)"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "tags": [
+        "myasthenia",
+        "antibiotics"
+      ],
+      "teaches": [
+        "b-fdg-mgdrug",
+        "b-fdg-junc"
+      ]
+    },
+    {
+      "id": "q-fdg-bellq",
+      "stem": "A 6-year-old boy woke with a droop of the whole left face. He cannot shut that eye or wrinkle that side of his forehead. Ears, limbs and gait are normal. What must you do before he goes home?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT of the brain"
+        },
+        {
+          "key": "B",
+          "text": "Measure his BP, look for pallor and nodes, and teach eye care"
+        },
+        {
+          "key": "C",
+          "text": "Start aciclovir"
+        },
+        {
+          "key": "D",
+          "text": "Promise that prednisolone will bring it back sooner"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A drooping face suggests a stroke",
+          "C": "Herpes is blamed for it",
+          "D": "Adults do recover better with it"
+        },
+        "whyRight": "The nerve heals by itself in most children. Harm comes from a dry cornea or a missed cause.",
+        "memoryCues": [
+          "Weak face: cuff on the arm, tape on the eye."
+        ],
+        "allOptions": {
+          "A": "The forehead is weak too, so the fault is in the nerve, and all else is normal",
+          "B": "High BP and leukaemia can present this way, and the open eye can ulcerate tonight",
+          "C": "Without blisters it has no proven benefit in children",
+          "D": "In the BellPIC trial recovery at 1 month was 49% with it and 57% without"
+        },
+        "references": [
+          {
+            "source": "BellPIC trial: prednisolone in Bell palsy of childhood (2022)"
+          }
+        ]
+      },
+      "difficulty": "easy",
+      "tags": [
+        "Bell palsy",
+        "hypertension"
+      ],
+      "teaches": [
+        "b-fdg-bell"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-fdg-1",
+      "front": "Alert, floppy, no jerks, twitching tongue?",
+      "back": "Spinal muscular atrophy.",
+      "sourceBlockId": "b-fdg-levels",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-2",
+      "front": "Which bedside question splits floppy babies?",
+      "back": "Can he lift his limbs against gravity? Floppy and strong is central; weak is nerve or muscle.",
+      "sourceBlockId": "b-fdg-steps",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-3",
+      "front": "Best skill in SMA types 1, 2 and 3?",
+      "back": "Never sits. Sits, never walks. Walks.",
+      "sourceBlockId": "b-fdg-smatype",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-4",
+      "front": "Main danger after onasemnogene?",
+      "back": "Liver injury. Prednisolone starts the day before.",
+      "sourceBlockId": "b-fdg-smarx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-5",
+      "front": "Risk of SMA in the next baby?",
+      "back": "1 in 4.",
+      "sourceBlockId": "b-fdg-smacare",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-6",
+      "front": "High ALT and AST with normal GGT and bilirubin?",
+      "back": "Think of muscle: send CPK.",
+      "sourceBlockId": "b-fdg-alt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-7",
+      "front": "Steroid dose in Duchenne?",
+      "back": "Prednisolone 0.75 mg/kg/day (max 40 mg) or deflazacort 0.9 mg/kg/day (max 36 mg).",
+      "sourceBlockId": "b-fdg-dmdrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-8",
+      "front": "When does the heart drug start in Duchenne?",
+      "back": "ACE inhibitor by 10 years, even with a normal echo.",
+      "sourceBlockId": "b-fdg-dmdrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-9",
+      "front": "Which two anaesthetic drugs are dangerous in Duchenne?",
+      "back": "Suxamethonium and the volatile gases.",
+      "sourceBlockId": "b-fdg-anaes",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-10",
+      "front": "Immunoglobulin in Guillain-Barre?",
+      "back": "0.4 g/kg/day for 5 days. No steroid.",
+      "sourceBlockId": "b-fdg-gbsrx",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-11",
+      "front": "Which findings speak against Guillain-Barre?",
+      "back": "Sensory level, early bladder failure, lasting asymmetry, over 50 cells in CSF.",
+      "sourceBlockId": "b-fdg-gbs",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-12",
+      "front": "Antibiotics to avoid in myasthenia?",
+      "back": "Aminoglycosides, macrolides, fluoroquinolones.",
+      "sourceBlockId": "b-fdg-mgdrug",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-13",
+      "front": "Constipated infant with drooping lids and weak suck?",
+      "back": "Botulism. No aminoglycoside.",
+      "sourceBlockId": "b-fdg-junc",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-14",
+      "front": "Bell palsy: what must you measure?",
+      "back": "Blood pressure. And protect the eye.",
+      "sourceBlockId": "b-fdg-bell",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-15",
+      "front": "Which drip worsens hypokalaemic periodic paralysis?",
+      "back": "Glucose.",
+      "sourceBlockId": "b-fdg-pp",
+      "kind": "manual"
+    },
+    {
+      "id": "c-fdg-16",
+      "front": "Bedside test for a drooping lid from myasthenia?",
+      "back": "Ice pack on the closed lid for 2 to 5 minutes: the lid lifts.",
+      "sourceBlockId": "b-fdg-mgdx",
+      "kind": "manual"
+    }
+  ]
+}

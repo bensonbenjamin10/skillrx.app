@@ -1,0 +1,1916 @@
+{
+  "schemaVersion": 2,
+  "topic": {
+    "book": "nelson-pediatrics-22e",
+    "slug": "cns-malform-hydrocephalus-ntd",
+    "title": "Big head, odd head, open spine: hydrocephalus, spina bifida and the child's spinal cord",
+    "chapter": 631,
+    "order": 1,
+    "highYield": true,
+    "segments": [
+      {
+        "segment": "resident",
+        "minutes": 28
+      },
+      {
+        "segment": "practice",
+        "minutes": 26
+      },
+      {
+        "segment": "pg",
+        "minutes": 28
+      },
+      {
+        "segment": "mbbs",
+        "minutes": 23
+      }
+    ],
+    "aliases": [
+      "Hydrocephalus",
+      "Macrocephaly",
+      "Microcephaly",
+      "Craniosynostosis",
+      "Flat head",
+      "Neural tube defect",
+      "Spina bifida",
+      "Myelomeningocele",
+      "Tethered cord",
+      "VP shunt",
+      "Chiari malformation",
+      "Transverse myelitis"
+    ],
+    "alsoCovers": [
+      632,
+      754,
+      646
+    ]
+  },
+  "source": {
+    "pages": {
+      "from": 1
+    },
+    "guidelines": [
+      "Congress of Neurological Surgeons: positional plagiocephaly guidelines (2016)",
+      "Congress of Neurological Surgeons: myelomeningocele guidelines (2019)",
+      "Pediatric hydrocephalus evidence-based guidelines (2014)",
+      "EAU-ESPU guidelines on spinal dysraphism in children (2026)",
+      "MOMS trial of repair before birth (2011)",
+      "IAP Standard Treatment Guidelines 2022: neonatal resuscitation",
+      "Anaemia Mukt Bharat, MoHFW"
+    ]
+  },
+  "drafting": {
+    "model": "claude-opus-5-6",
+    "draftedAt": "2026-12-26T00:30:00+05:30",
+    "reviewModel": "claude-opus-5-6"
+  },
+  "warmup": [
+    "q-chn-shuntq",
+    "q-chn-mmcq"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "h-chn-head",
+      "level": 1,
+      "text": "The head: too big, too small, or the wrong shape",
+      "minutes": 7
+    },
+    {
+      "type": "text",
+      "id": "b-chn-measure",
+      "content": [
+        {
+          "text": "The tape finds more brain disease than the hammer.",
+          "bold": true
+        },
+        {
+          "text": " Measure the largest circle over the brow and the back of the head, three times, at every visit to 3 years. The head is about 34 to 35 cm at term. It grows about "
+        },
+        {
+          "text": "2 cm a month to 3 months, 1 cm a month to 6 months, and half a cm a month to 1 year",
+          "bold": true
+        },
+        {
+          "text": ". One value means little. The "
+        },
+        {
+          "text": "line on the chart",
+          "bold": true
+        },
+        {
+          "text": " is what counts."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-size",
+      "caption": "Large or small: sort it out",
+      "rowHeaders": true,
+      "columns": [
+        "Finding",
+        "Think of",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-fam",
+          "cells": [
+            [
+              {
+                "text": "Large, steady along its line, well child, "
+              },
+              {
+                "text": "parent with a large head",
+                "bold": true
+              }
+            ],
+            "Family trait",
+            "Plot the parents. No scan if all else is normal"
+          ]
+        },
+        {
+          "id": "r-besx",
+          "cells": [
+            "Large, crossing lines up to about 12 to 18 months, soft fontanelle, well",
+            [
+              {
+                "text": "Wide spaces outside the brain",
+                "bold": true
+              },
+              {
+                "text": " (benign external type)"
+              }
+            ],
+            "Ultrasound once, measure monthly"
+          ]
+        },
+        {
+          "id": "r-hyd",
+          "cells": [
+            [
+              {
+                "text": "Large and crossing lines, with tense fontanelle or other signs",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hydrocephalus",
+                "bold": true
+              },
+              {
+                "text": ", tumour, subdural blood"
+              }
+            ],
+            "Scan the same day"
+          ]
+        },
+        {
+          "id": "r-meg",
+          "cells": [
+            "Large, slow or losing skills",
+            "Storage disease, Canavan, Alexander, glutaric aciduria",
+            "MRI, urine organic acids"
+          ]
+        },
+        {
+          "id": "r-mic",
+          "cells": [
+            [
+              {
+                "text": "Small: 2 SD or more below the mean",
+                "bold": true
+              },
+              {
+                "text": " (severe: 3 SD)"
+              }
+            ],
+            "Before birth: genes, CMV, rubella, Zika, alcohol. After: asphyxia, meningitis, early closed seams",
+            "Eyes, hearing, CMV test, MRI"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "algorithm",
+      "id": "b-chn-steps",
+      "title": "The head is growing too fast",
+      "nodes": [
+        {
+          "id": "n-n1",
+          "text": "Vomiting, drowsy, downward gaze, sixth nerve palsy, slow pulse, or a tense fontanelle?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Emergency. Head up 30 degrees, scan now, neurosurgeon tonight"
+            },
+            {
+              "label": "No",
+              "to": "n-n2"
+            }
+          ]
+        },
+        {
+          "id": "n-n2",
+          "text": "Is the fontanelle open?",
+          "branches": [
+            {
+              "label": "Yes, ultrasound of the head this week",
+              "to": "n-n3"
+            },
+            {
+              "label": "No, fast MRI",
+              "to": "n-n3"
+            }
+          ]
+        },
+        {
+          "id": "n-n3",
+          "text": "Are the ventricles wide?",
+          "branches": [
+            {
+              "label": "Yes",
+              "outcome": "Neurosurgeon now. Look for the cause"
+            },
+            {
+              "label": "Only the space outside the brain is wide",
+              "outcome": "Measure monthly. Fluid with blood, or bruises, means injury: examine the eyes and skeleton"
+            },
+            {
+              "label": "Normal",
+              "outcome": "Family trait if a parent is large and he develops well"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-flat",
+      "caption": "Flat at the back: pillow or closed seam?",
+      "rowHeaders": true,
+      "columns": [
+        "Look from above",
+        "**Positional flattening**",
+        "**Closed lambdoid seam** (rare)"
+      ],
+      "rows": [
+        {
+          "id": "r-ear",
+          "cells": [
+            "Ear on the flat side",
+            [
+              {
+                "text": "Pushed "
+              },
+              {
+                "text": "forward",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Pulled "
+              },
+              {
+                "text": "back",
+                "bold": true
+              },
+              {
+                "text": " and down"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-shape",
+          "cells": [
+            "Head shape",
+            [
+              {
+                "text": "Parallelogram",
+                "bold": true
+              }
+            ],
+            "Trapezoid"
+          ]
+        },
+        {
+          "id": "r-brow",
+          "cells": [
+            "Forehead on the flat side",
+            "Bulges",
+            "Does not"
+          ]
+        },
+        {
+          "id": "r-seam",
+          "cells": [
+            "Seam",
+            "Open, moves",
+            "Hard ridge"
+          ]
+        },
+        {
+          "id": "r-when",
+          "cells": [
+            "Onset",
+            "Weeks after birth",
+            "At birth"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-chn-tummy",
+      "content": [
+        {
+          "text": "Positional flattening is a clinical diagnosis. No CT.",
+          "bold": true
+        },
+        {
+          "text": " Look for a tight neck muscle. Turn the head at each sleep, carry him upright, and give "
+        },
+        {
+          "text": "tummy time while awake",
+          "bold": true
+        },
+        {
+          "text": ", from a few minutes up to 30 to 60 minutes a day. He must still "
+        },
+        {
+          "text": "sleep on his back",
+          "bold": true
+        },
+        {
+          "text": ", with no shaped pillow. A helmet helps only a marked, lasting shape, best started at 4 to 6 months. It does little after 12 months."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-synos",
+      "caption": "Early closed seams (craniosynostosis)",
+      "rowHeaders": true,
+      "columns": [
+        "Seam",
+        "Shape",
+        "Note"
+      ],
+      "rows": [
+        {
+          "id": "r-sag",
+          "cells": [
+            [
+              {
+                "text": "Sagittal",
+                "bold": true
+              },
+              {
+                "text": ", the commonest"
+              }
+            ],
+            "Long and narrow boat",
+            "Mostly boys"
+          ]
+        },
+        {
+          "id": "r-cor",
+          "cells": [
+            "Coronal",
+            "One side: flat brow, raised eye corner. Both: short and wide",
+            [
+              {
+                "text": "Test FGFR and TWIST1 genes",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-met",
+          "cells": [
+            "Metopic",
+            "Triangle, close-set eyes",
+            "Valproate in pregnancy"
+          ]
+        },
+        {
+          "id": "r-syn",
+          "cells": [
+            "Many seams with odd hands or face",
+            "Apert, Crouzon",
+            "Watch airway, eyes and pressure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-chn-flatq",
+      "questionId": "q-chn-flatq"
+    },
+    {
+      "type": "table",
+      "id": "b-chn-malf",
+      "caption": "Malformations by when they form",
+      "rowHeaders": true,
+      "columns": [
+        "Fault",
+        "What you see",
+        "Point"
+      ],
+      "rows": [
+        {
+          "id": "r-anen",
+          "cells": [
+            "Anencephaly (tube open at the top)",
+            "No skull vault",
+            "Not survivable. Seen by 12 to 14 weeks"
+          ]
+        },
+        {
+          "id": "r-enc",
+          "cells": [
+            "Encephalocele",
+            "Sac at the back, or at the nose bridge",
+            [
+              {
+                "text": "Never put a needle or tube blindly into a midline nose lump",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-holo",
+          "cells": [
+            "Holoprosencephaly",
+            "One front brain, midline face faults",
+            "Sodium, glucose, pituitary. Trisomy 13"
+          ]
+        },
+        {
+          "id": "r-cc",
+          "cells": [
+            "Missing corpus callosum",
+            "May be well, or have fits and delay",
+            "Look for other faults. In girls with spasms: Aicardi"
+          ]
+        },
+        {
+          "id": "r-lis",
+          "cells": [
+            "Smooth brain (lissencephaly)",
+            "Severe delay, spasms",
+            "Gene test (LIS1, DCX)"
+          ]
+        },
+        {
+          "id": "r-dw",
+          "cells": [
+            "Dandy-Walker",
+            "Large cyst at the back, small vermis",
+            "Often needs a shunt"
+          ]
+        },
+        {
+          "id": "r-ch1",
+          "cells": [
+            "Chiari I",
+            [
+              {
+                "text": "Tonsils "
+              },
+              {
+                "text": "5 mm or more",
+                "bold": true
+              },
+              {
+                "text": " below the skull opening"
+              }
+            ],
+            "Cough headache, cord cyst (syrinx), curved spine. Many need nothing"
+          ]
+        },
+        {
+          "id": "r-sod",
+          "cells": [
+            "Septo-optic dysplasia",
+            "Wandering eyes, small penis, low glucose",
+            [
+              {
+                "text": "Hydrocortisone before thyroxine",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "h-chn-hydro",
+      "level": 1,
+      "text": "Hydrocephalus and the shunt",
+      "minutes": 8
+    },
+    {
+      "type": "text",
+      "id": "b-chn-flow",
+      "content": [
+        {
+          "text": "Fluid is made in the ventricles, leaves through the fourth ventricle, and is absorbed over the brain. "
+        },
+        {
+          "text": "Hydrocephalus is too much fluid under pressure.",
+          "bold": true
+        },
+        {
+          "text": " A block "
+        },
+        {
+          "text": "inside",
+          "bold": true
+        },
+        {
+          "text": " (narrow aqueduct, tumour, Dandy-Walker) makes ventricles above it wide. Poor absorption "
+        },
+        {
+          "text": "outside",
+          "bold": true
+        },
+        {
+          "text": " (after a bleed, or TB and other meningitis) widens them all. Wide ventricles from a shrunken brain are not hydrocephalus: the head does not grow fast."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-signs",
+      "caption": "Age decides the signs",
+      "rowHeaders": true,
+      "columns": [
+        "Before 2 years",
+        "After 2 years"
+      ],
+      "rows": [
+        {
+          "id": "r-a",
+          "cells": [
+            [
+              {
+                "text": "Head crosses lines, wide seams",
+                "bold": true
+              },
+              {
+                "text": ", tense fontanelle"
+              }
+            ],
+            [
+              {
+                "text": "Morning headache and vomiting",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-b",
+          "cells": [
+            [
+              {
+                "text": "Shiny scalp, full veins, eyes looking down ("
+              },
+              {
+                "text": "sunset",
+                "bold": true
+              },
+              {
+                "text": ")"
+              }
+            ],
+            "Swollen discs, double vision (sixth nerve)"
+          ]
+        },
+        {
+          "id": "r-c",
+          "cells": [
+            "Irritable, poor feeding, slow",
+            "Falling marks, unsteady, stiff legs"
+          ]
+        },
+        {
+          "id": "r-d",
+          "cells": [
+            "Late: apnoea, slow pulse",
+            "Late: drowsy, slow pulse, high BP"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-cause",
+      "caption": "Causes in India, by age",
+      "rowHeaders": true,
+      "columns": [
+        "Age",
+        "Think of"
+      ],
+      "rows": [
+        {
+          "id": "r-nb",
+          "cells": [
+            "Newborn",
+            "Narrow aqueduct, spina bifida, bleed in the preterm, toxoplasma, CMV. With heart failure and a skull bruit: vein of Galen malformation"
+          ]
+        },
+        {
+          "id": "r-inf",
+          "cells": [
+            "Infant",
+            [
+              {
+                "text": "After meningitis",
+                "bold": true
+              },
+              {
+                "text": ", Dandy-Walker, X-linked (boy with "
+              },
+              {
+                "text": "thumbs folded in",
+                "bold": true
+              },
+              {
+                "text": ": L1CAM gene)"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-ch",
+          "cells": [
+            "Child",
+            [
+              {
+                "text": "TB meningitis",
+                "bold": true
+              },
+              {
+                "text": ", tumour at the back, neurocysticercosis, late aqueduct block"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-treat",
+      "caption": "Treatment moves the fluid. Medicine does not",
+      "rowHeaders": true,
+      "columns": [
+        "Choice",
+        "Best for",
+        "Weak point"
+      ],
+      "rows": [
+        {
+          "id": "r-vp",
+          "cells": [
+            [
+              {
+                "text": "Shunt from ventricle to belly",
+                "bold": true
+              }
+            ],
+            "Any cause, any age",
+            "Blocks: about 4 in 10 within a year. Infection in roughly 1 in 10"
+          ]
+        },
+        {
+          "id": "r-etv",
+          "cells": [
+            [
+              {
+                "text": "Endoscopic opening of the third ventricle (ETV)",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Block inside, over 1 year old",
+                "bold": true
+              }
+            ],
+            "Fails often in young infants and after infection. Can close suddenly, even years later"
+          ]
+        },
+        {
+          "id": "r-evd",
+          "cells": [
+            "External drain, or reservoir",
+            "Emergency, infected shunt, tiny preterm",
+            "Short term. Infection"
+          ]
+        },
+        {
+          "id": "r-tap",
+          "cells": [
+            "Lumbar puncture",
+            "Preterm bleed with free flow, by a specialist",
+            [
+              {
+                "text": "Dangerous if there is a block or a mass",
+                "bold": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trap",
+      "id": "b-chn-acet",
+      "title": "Where people go wrong: acetazolamide to avoid a shunt",
+      "content": [
+        {
+          "text": "In babies with hydrocephalus after a bleed, "
+        },
+        {
+          "text": "acetazolamide and furosemide did not prevent shunts and did harm",
+          "bold": true
+        },
+        {
+          "text": ". They are not recommended. A growing head needs a surgeon, not a syrup."
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "id": "b-chn-shunt",
+      "title": "Headache with a shunt",
+      "presentation": "A girl of 6 with a shunt since infancy has vomited for a day. She is sleepy, with no fever. The local doctor calls it gastritis.",
+      "steps": [
+        {
+          "id": "s-s1",
+          "prompt": "What is it until shown otherwise?",
+          "reveal": [
+            {
+              "text": "A blocked shunt.",
+              "bold": true
+            },
+            {
+              "text": " Vomiting, headache, sleepiness, or \"the mother says it is like last time\"."
+            }
+          ]
+        },
+        {
+          "id": "s-s2",
+          "prompt": "What do you do in the first hour?",
+          "reveal": [
+            {
+              "text": "Head up, oxygen, vital signs, call the neurosurgeon, fast MRI or low-dose CT, and films of the tube. "
+            },
+            {
+              "text": "Compare with an old scan.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "s-s3",
+          "prompt": "The scan is \"no change\". Can she go home?",
+          "reveal": [
+            {
+              "text": "No.",
+              "bold": true
+            },
+            {
+              "text": " Ventricles may stay small in a blocked shunt. Signs win over the scan. Observe, and let the surgeon tap the shunt."
+            }
+          ]
+        },
+        {
+          "id": "s-s4",
+          "prompt": "Her pulse falls to 50 and one pupil widens.",
+          "reveal": [
+            {
+              "text": "Call for surgery now. Bag and tube, "
+            },
+            {
+              "text": "3% saline 3 mL/kg (at most 250 mL)",
+              "bold": true
+            },
+            {
+              "text": " over 10 to 20 minutes."
+            }
+          ]
+        },
+        {
+          "id": "s-s5",
+          "prompt": "What if she had fever instead?",
+          "reveal": [
+            {
+              "text": "Shunt infection, mostly in the "
+            },
+            {
+              "text": "first 6 months",
+              "bold": true
+            },
+            {
+              "text": ": staphylococci. The surgeon takes fluid from the shunt. Vancomycin with a drug for Gram-negative germs, shunt out, external drain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-chn-etvq",
+      "questionId": "q-chn-etvq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-chn-teach",
+      "content": [
+        {
+          "text": "Give every shunt family three things:",
+          "bold": true
+        },
+        {
+          "text": " a card with the shunt type and last operation, a copy of the last well scan, and one rule: \"Vomiting, headache or sleepiness, come the same day.\" Belly pain or swelling can also be the shunt. Pneumococcal and Hib vaccines must be complete."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-chn-shuntq",
+      "questionId": "q-chn-shuntq"
+    },
+    {
+      "type": "heading",
+      "id": "h-chn-ntd",
+      "level": 1,
+      "text": "Spina bifida: day 1 to adult life",
+      "minutes": 8
+    },
+    {
+      "type": "table",
+      "id": "b-chn-types",
+      "caption": "Open or hidden",
+      "rowHeaders": true,
+      "columns": [
+        "Type",
+        "On the back",
+        "Nerves"
+      ],
+      "rows": [
+        {
+          "id": "r-mmc",
+          "cells": [
+            [
+              {
+                "text": "Myelomeningocele",
+                "bold": true
+              }
+            ],
+            "Sac with cord in it, or raw cord. Often leaks",
+            [
+              {
+                "text": "Weak legs, bladder and bowel. "
+              },
+              {
+                "text": "Chiari II and hydrocephalus",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-men",
+          "cells": [
+            "Meningocele",
+            "Skin-covered sac, no cord",
+            "Usually normal"
+          ]
+        },
+        {
+          "id": "r-occ",
+          "cells": [
+            [
+              {
+                "text": "Closed (hidden) dysraphism",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Hair tuft, fat lump, birthmark, sinus or tail",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Normal at first. "
+              },
+              {
+                "text": "Tethered cord later",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-soc",
+          "cells": [
+            "Simple spina bifida occulta on a film",
+            "Nothing",
+            "A normal variant. Do not blame bedwetting on it"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chn-antenatal",
+      "content": [
+        {
+          "text": "Most open spines can be seen before birth.",
+          "bold": true
+        },
+        {
+          "text": " At 18 to 20 weeks the head gives the clue: a pinched front ("
+        },
+        {
+          "text": "lemon sign",
+          "bold": true
+        },
+        {
+          "text": "), a curved cerebellum ("
+        },
+        {
+          "text": "banana sign",
+          "bold": true
+        },
+        {
+          "text": ") and wide ventricles. The mother's alpha-fetoprotein at 15 to 20 weeks is high, at 2.5 times the median or more. It stays normal when skin covers the defect. Then scan for other faults, offer amniocentesis, and let the family meet the surgeon. Plan birth in a hospital that can close the back."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "b-chn-day1",
+      "style": "bullet",
+      "items": [
+        {
+          "id": "i-a",
+          "text": [
+            {
+              "text": "Lay him prone or on his side.",
+              "bold": true
+            },
+            {
+              "text": " Never on the sac. If he needs breaths, use a ring or do it on his side."
+            }
+          ]
+        },
+        {
+          "id": "i-b",
+          "text": [
+            {
+              "text": "Cover with "
+            },
+            {
+              "text": "sterile gauze soaked in warm saline",
+              "bold": true
+            },
+            {
+              "text": ", then clean plastic film. No antiseptic, no dry gauze."
+            }
+          ]
+        },
+        {
+          "id": "i-c",
+          "text": [
+            {
+              "text": "No latex",
+              "bold": true
+            },
+            {
+              "text": " at all, from birth: gloves, catheters, teats."
+            }
+          ]
+        },
+        {
+          "id": "i-d",
+          "text": "Keep warm. No mouth feed until the surgeon has seen him. IV fluid and vitamin K."
+        },
+        {
+          "id": "i-e",
+          "text": "IV antibiotics if the sac leaks or surgery is delayed."
+        },
+        {
+          "id": "i-f",
+          "text": "Record leg movement, anal tone, foot shape, head size and urine stream. Then ultrasound of head and kidneys, and an echo."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "b-chn-close",
+      "content": [
+        {
+          "text": "Close the back within 48 hours",
+          "bold": true
+        },
+        {
+          "text": ", and at the latest by 72. Late closure brings meningitis. Closure protects what works. "
+        },
+        {
+          "text": "It does not bring back lost movement.",
+          "bold": true
+        },
+        {
+          "text": " After closure watch the head daily: about "
+        },
+        {
+          "text": "8 in 10",
+          "bold": true
+        },
+        {
+          "text": " closed after birth needed a shunt within a year in the MOMS trial, often within weeks. Noisy breathing, choking or pauses after closure mean pressure on the brainstem (Chiari II): "
+        },
+        {
+          "text": "check the shunt first",
+          "bold": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-level",
+      "caption": "The level foretells the legs",
+      "rowHeaders": true,
+      "columns": [
+        "Lowest working level",
+        "Can do",
+        "Walking as an adult"
+      ],
+      "rows": [
+        {
+          "id": "r-th",
+          "cells": [
+            "Chest to L2",
+            "Bends hips at most",
+            "Wheelchair"
+          ]
+        },
+        {
+          "id": "r-l3",
+          "cells": [
+            "L3",
+            "Straightens the knee",
+            "Splints and sticks at home. Often a chair later"
+          ]
+        },
+        {
+          "id": "r-l4",
+          "cells": [
+            "L4 to L5",
+            "Lifts the foot, spreads the hip",
+            "Most walk with splints"
+          ]
+        },
+        {
+          "id": "r-s1",
+          "cells": [
+            "Sacral",
+            "Pushes off with the foot",
+            "Nearly all walk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-chn-mmcq",
+      "questionId": "q-chn-mmcq"
+    },
+    {
+      "type": "pearl",
+      "id": "b-chn-teth",
+      "content": [
+        {
+          "text": "A child who loses ground after a stable spell has a cause you can treat",
+          "bold": true
+        },
+        {
+          "text": ": worse walking, new wetting, back pain, a curving spine, or a foot changing shape. Check the "
+        },
+        {
+          "text": "shunt first",
+          "bold": true
+        },
+        {
+          "text": ", then MRI for a "
+        },
+        {
+          "text": "tethered cord",
+          "bold": true
+        },
+        {
+          "text": " or syrinx. Also watch for skin ulcers under splints, obesity, early puberty and low mood."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-bladder",
+      "caption": "Save the kidneys from the first week",
+      "rowHeaders": true,
+      "columns": [
+        "What",
+        "How"
+      ],
+      "rows": [
+        {
+          "id": "r-why",
+          "cells": [
+            "The danger",
+            [
+              {
+                "text": "A tight bladder pushes urine back. "
+              },
+              {
+                "text": "Pressure of 40 cm of water or more",
+                "bold": true
+              },
+              {
+                "text": " harms kidneys, silently"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-cic",
+          "cells": [
+            [
+              {
+                "text": "Clean intermittent catheter",
+                "bold": true
+              }
+            ],
+            "Taught to parents soon after closure, every 3 to 4 hours by day. Clean, not sterile. The child learns by 6 to 8 years"
+          ]
+        },
+        {
+          "id": "r-oxy",
+          "cells": [
+            "Overactive bladder",
+            [
+              {
+                "text": "Oxybutynin 0.2 to 0.6 mg/kg/day",
+                "bold": true
+              },
+              {
+                "text": " in 2 to 3 doses, at most 15 mg a day"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-look",
+          "cells": [
+            "Follow-up",
+            "Ultrasound every 6 months at first, bladder pressure study in the first year, creatinine, BP"
+          ]
+        },
+        {
+          "id": "r-uti",
+          "cells": [
+            "Germs without symptoms",
+            [
+              {
+                "text": "Common with catheters. "
+              },
+              {
+                "text": "Do not treat",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-bow",
+          "cells": [
+            "Bowel",
+            "Fibre, polyethylene glycol, timed toilet, wash-outs. Dry and clean before school"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-chn-tuft",
+      "questionId": "q-chn-tuft"
+    },
+    {
+      "type": "heading",
+      "id": "h-chn-cord",
+      "level": 1,
+      "text": "The older child's spinal cord, and prevention",
+      "minutes": 6
+    },
+    {
+      "type": "trap",
+      "id": "b-chn-dimple",
+      "title": "Where people go wrong: scanning every dimple, or none",
+      "content": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "simple dimple",
+          "bold": true
+        },
+        {
+          "text": " lies within the cleft, "
+        },
+        {
+          "text": "under 2.5 cm from the anus, under 5 mm wide, with a floor you can see and normal skin",
+          "bold": true
+        },
+        {
+          "text": ": leave it alone. Scan the rest: high, large or deep, more than one, leaking, or with hair, a lump, a tail or a birthmark. "
+        },
+        {
+          "text": "Never probe a sinus.",
+          "bold": true
+        },
+        {
+          "text": " It may lead to the cord and cause meningitis."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-cordt",
+      "caption": "Weak legs with a level: which cord disease?",
+      "rowHeaders": true,
+      "columns": [
+        "Pattern",
+        "Clue",
+        "Do"
+      ],
+      "rows": [
+        {
+          "id": "r-comp",
+          "cells": [
+            [
+              {
+                "text": "Compression",
+                "bold": true
+              },
+              {
+                "text": ": TB spine, tumour, abscess"
+              }
+            ],
+            [
+              {
+                "text": "Back pain, worse at night",
+                "bold": true
+              },
+              {
+                "text": ", tender spine, slow or sudden"
+              }
+            ],
+            [
+              {
+                "text": "MRI of the whole spine the same day",
+                "bold": true
+              },
+              {
+                "text": ", surgeon. TB drugs, or steroid for tumour"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-tm",
+          "cells": [
+            [
+              {
+                "text": "Transverse myelitis",
+                "bold": true
+              }
+            ],
+            "Hours to days: weak legs, a level, full bladder, after a cold",
+            [
+              {
+                "text": "MRI with contrast first, then CSF. Test MOG and aquaporin-4 antibodies. "
+              },
+              {
+                "text": "Methylprednisolone 30 mg/kg a day (at most 1 g) for 3 to 5 days",
+                "bold": true
+              },
+              {
+                "text": " IV"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r-inj",
+          "cells": [
+            "Injury",
+            [
+              {
+                "text": "Films may be normal in a young child",
+                "bold": true
+              },
+              {
+                "text": " (SCIWORA)"
+              }
+            ],
+            "Keep the spine still. MRI"
+          ]
+        },
+        {
+          "id": "r-syr",
+          "cells": [
+            "Syrinx",
+            "Painless burns on the hands, curved spine",
+            "MRI. Look for Chiari"
+          ]
+        },
+        {
+          "id": "r-vasc",
+          "cells": [
+            "Cord stroke, vessel malformation",
+            "Weak in minutes",
+            "MRI now"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pearl",
+      "id": "b-chn-shock",
+      "content": [
+        {
+          "text": "An acute cord looks like a floppy illness at first.",
+          "bold": true
+        },
+        {
+          "text": " Jerks are absent in spinal shock and turn brisk days later. So in any child with sudden weak legs, look for a "
+        },
+        {
+          "text": "sensory level, a full bladder and loose anal tone",
+          "bold": true
+        },
+        {
+          "text": " before you write \"Guillain-Barré\". Report every acute flaccid paralysis under 15 years."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "b-chn-folate",
+      "caption": "Folic acid: the tube closes by day 28, before most women know",
+      "rowHeaders": true,
+      "columns": [
+        "Who",
+        "Dose",
+        "When"
+      ],
+      "rows": [
+        {
+          "id": "r-all",
+          "cells": [
+            "Every woman who may conceive",
+            [
+              {
+                "text": "400 micrograms a day",
+                "bold": true
+              }
+            ],
+            "From at least 1 month before, to 12 weeks"
+          ]
+        },
+        {
+          "id": "r-high",
+          "cells": [
+            [
+              {
+                "text": "Earlier baby with a neural tube defect, or a parent with one",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "5 mg a day",
+                "bold": true
+              },
+              {
+                "text": " (4 mg in the trial: 72% fewer)"
+              }
+            ],
+            "The same"
+          ]
+        },
+        {
+          "id": "r-drug",
+          "cells": [
+            "Diabetes, epilepsy medicines",
+            "5 mg a day in Indian practice",
+            [
+              {
+                "text": "Change "
+              },
+              {
+                "text": "valproate",
+                "bold": true
+              },
+              {
+                "text": " before conception if another drug works"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "id": "b-q-chn-cordq",
+      "questionId": "q-chn-cordq"
+    },
+    {
+      "type": "india",
+      "id": "b-chn-india",
+      "content": [
+        {
+          "text": "India has a heavy load: a 2024 pooled estimate gives about "
+        },
+        {
+          "text": "9 in 1,000 births",
+          "bold": true
+        },
+        {
+          "text": ", mostly from hospital series, so the true rate may be lower. The Anaemia Mukt Bharat weekly tablet (500 micrograms) does not replace daily folic acid before conception. "
+        },
+        {
+          "text": "Neural tube defect is on the RBSK list",
+          "bold": true
+        },
+        {
+          "text": " of birth defects: refer through the DEIC for surgery, shunt, splints and therapy. Offer a scan at 11 to 14 and at 18 to 20 weeks. Repair before birth (19 to 25 weeks) is done in very few centres."
+        }
+      ],
+      "sources": [
+        "Burden of neural tube defects in India: meta-analysis (2024)",
+        "RBSK operational guidelines, MoHFW",
+        "Anaemia Mukt Bharat, MoHFW"
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "b-chn-sum",
+      "points": [
+        {
+          "id": "p-a",
+          "text": "Plot the head. Crossing lines with any other sign needs a scan the same day."
+        },
+        {
+          "id": "p-b",
+          "text": "Ear forward: positional. Ear back with a ridge: closed seam."
+        },
+        {
+          "id": "p-c",
+          "text": "Shunt with vomiting or drowsiness: blocked until the surgeon says no, whatever the scan."
+        },
+        {
+          "id": "p-d",
+          "text": "Open spine: prone, wet, warm, latex-free, closed within 48 hours."
+        },
+        {
+          "id": "p-e",
+          "text": "Catheter from the first weeks saves kidneys. New weakness: shunt, then tether."
+        },
+        {
+          "id": "p-f",
+          "text": "Leg weakness with a level or a full bladder: MRI of the whole spine today."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-chn-flatq",
+      "stem": "A 4-month-old has a flat right back of head noticed since 6 weeks. The right ear sits forward and the right brow bulges a little. He prefers to look right. What is best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CT to exclude a closed seam"
+        },
+        {
+          "key": "B",
+          "text": "Neck stretches, turn his head, tummy time awake, and see him in 6 to 8 weeks"
+        },
+        {
+          "key": "C",
+          "text": "A gel pillow at night"
+        },
+        {
+          "key": "D",
+          "text": "Let him sleep on his front"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Parents want proof",
+          "C": "It takes weight off the flat part",
+          "D": "It would take weight off the back"
+        },
+        "whyRight": "Ear forward and a parallelogram shape mean pressure from outside. A closed lambdoid seam pulls the ear back. Most heads improve as he sits and rolls.",
+        "memoryCues": [
+          "Ear forward: pillow. Ear back: seam."
+        ],
+        "allOptions": {
+          "A": "Signs are clear at the bedside. CT brings radiation and is not advised",
+          "B": "Positional flattening with a tight neck muscle",
+          "C": "Soft items in the bed raise the risk of sudden death",
+          "D": "It raises the risk of sudden death sharply"
+        },
+        "references": []
+      },
+      "difficulty": "easy",
+      "tags": [
+        "plagiocephaly"
+      ],
+      "teaches": [
+        "b-chn-flat",
+        "b-chn-tummy"
+      ]
+    },
+    {
+      "id": "q-chn-etvq",
+      "stem": "A boy of 9 has 6 weeks of morning headache and swollen discs. MRI shows a narrow aqueduct with large lateral and third ventricles, a normal fourth, and no mass. Which treatment suits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acetazolamide for 3 months"
+        },
+        {
+          "key": "B",
+          "text": "Lumbar puncture today"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the scan in 3 months"
+        },
+        {
+          "key": "D",
+          "text": "Endoscopic third ventriculostomy"
+        }
+      ],
+      "correct": "D",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "It lowers fluid production",
+          "B": "It lowers pressure in other states",
+          "C": "He is walking and talking"
+        },
+        "whyRight": "ETV lets fluid bypass the aqueduct. Age over 1 year, a block inside and no past infection predict success. Families must still know the signs of late closure.",
+        "memoryCues": [
+          "Block inside plus older child: open the floor."
+        ],
+        "allOptions": {
+          "A": "It does not relieve a block, and his sight is at risk now",
+          "B": "With a block above, taking fluid from below can cause coning",
+          "C": "Swollen discs mean pressure is high now. Sight can be lost",
+          "D": "A block inside, in an older child, is where it works best, with no tube left in"
+        },
+        "references": []
+      },
+      "difficulty": "medium",
+      "tags": [
+        "hydrocephalus"
+      ],
+      "teaches": [
+        "b-chn-treat",
+        "b-chn-acet"
+      ]
+    },
+    {
+      "id": "q-chn-shuntq",
+      "stem": "A boy of 4 with a shunt has headache and is hard to wake. CT reads \"ventricles slightly prominent, no old films\". He has no fever. His tonsils are red. What now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Treat tonsillitis and review in 2 days"
+        },
+        {
+          "key": "B",
+          "text": "Lumbar puncture to look for meningitis"
+        },
+        {
+          "key": "C",
+          "text": "Admit, call the neurosurgeon now, and treat as a blocked shunt"
+        },
+        {
+          "key": "D",
+          "text": "Pump the valve many times at the bedside"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "A red throat explains many headaches",
+          "B": "Drowsy children often need one",
+          "D": "It is said to clear a block"
+        },
+        "whyRight": "Some blocked shunts show no clear change on the scan. Delay costs sight or life.",
+        "memoryCues": [
+          "Sleepy plus shunt means surgeon."
+        ],
+        "allOptions": {
+          "A": "It does not explain a child who is hard to wake",
+          "B": "With a possible shunt block it may cause coning. Fluid is taken from the shunt",
+          "C": "Drowsiness outweighs an unclear scan",
+          "D": "It is a poor test, and can suck the catheter shut"
+        },
+        "references": []
+      },
+      "difficulty": "hard",
+      "tags": [
+        "shunt block"
+      ],
+      "teaches": [
+        "b-chn-shunt"
+      ]
+    },
+    {
+      "id": "q-chn-mmcq",
+      "stem": "A term baby is born at a district hospital with an open, leaking sac over the lower back. He cries well and moves his hips. The surgical centre is 5 hours away. Which plan is right?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prone, warm saline gauze under film, latex-free care, IV antibiotics, and transfer today"
+        },
+        {
+          "key": "B",
+          "text": "Dry gauze and iodine, then transfer when he feeds well"
+        },
+        {
+          "key": "C",
+          "text": "Tie the sac to stop the leak"
+        },
+        {
+          "key": "D",
+          "text": "Refer at 3 months, when anaesthesia is safer"
+        }
+      ],
+      "correct": "A",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "B": "Dry and clean seems safe",
+          "C": "It would stop the fluid",
+          "D": "Some surgery does wait"
+        },
+        "whyRight": "He moves his hips, so there is function to save. Time to closure and a moist cover decide infection.",
+        "memoryCues": [
+          "Prone, wet, warm, no latex, go."
+        ],
+        "allOptions": {
+          "A": "It protects the cord and allows closure within 48 hours",
+          "B": "Both harm raw nerve tissue, and waiting invites meningitis",
+          "C": "It can destroy working nerves and spread infection",
+          "D": "An open back cannot. Most would have meningitis by then"
+        },
+        "references": []
+      },
+      "difficulty": "medium",
+      "tags": [
+        "myelomeningocele"
+      ],
+      "teaches": [
+        "b-chn-day1",
+        "b-chn-close"
+      ]
+    },
+    {
+      "id": "q-chn-tuft",
+      "stem": "A girl of 7 has begun to wet by day again. Her left foot is smaller and high-arched. A tuft of hair lies over the lower spine. Which test gives the answer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urine culture, and a bedwetting alarm"
+        },
+        {
+          "key": "B",
+          "text": "MRI of the spine"
+        },
+        {
+          "key": "C",
+          "text": "Ultrasound of the spine"
+        },
+        {
+          "key": "D",
+          "text": "Plain film of the spine"
+        }
+      ],
+      "correct": "B",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Wetting at 7 is often simple",
+          "C": "It is good and needs no sedation",
+          "D": "It is cheap and near"
+        },
+        "whyRight": "Growth stretches a cord that is fixed low. Release before nerves fail protects bladder and feet, and lost function may not return.",
+        "memoryCues": [
+          "Tuft, foot, wet: scan the cord."
+        ],
+        "allOptions": {
+          "A": "A foot change with a hair tuft means a cord problem",
+          "B": "Foot change, new wetting and a midline skin mark suggest a tethered cord",
+          "C": "Beyond about 3 to 6 months bone blocks the view",
+          "D": "It may show a gap in bone, and cannot show the cord"
+        },
+        "references": []
+      },
+      "difficulty": "medium",
+      "tags": [
+        "tethered cord"
+      ],
+      "teaches": [
+        "b-chn-types",
+        "b-chn-teth"
+      ]
+    },
+    {
+      "id": "q-chn-cordq",
+      "stem": "A boy of 10 has two weeks of back pain that wakes him, and since morning he cannot stand. Jerks in the legs are absent. Touch is dull below the navel and his bladder is full. What first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immunoglobulin for Guillain-Barré syndrome"
+        },
+        {
+          "key": "B",
+          "text": "Lumbar puncture"
+        },
+        {
+          "key": "C",
+          "text": "MRI of the whole spine today, a catheter, and the surgeon told now"
+        },
+        {
+          "key": "D",
+          "text": "Vitamin B12 and review"
+        }
+      ],
+      "correct": "C",
+      "explanation": {
+        "whyYourPickFeltRight": {
+          "A": "Weak legs with absent jerks fit it",
+          "B": "It helps in Guillain-Barré and myelitis",
+          "D": "Lack of it harms the cord"
+        },
+        "whyRight": "Spinal shock hides the brisk jerks. In compression, walking at the time of surgery best predicts walking later, so hours count.",
+        "memoryCues": [
+          "Level plus bladder: scan the spine."
+        ],
+        "allOptions": {
+          "A": "A sensory level and a full bladder point to the cord",
+          "B": "With a possible block, the scan must come first",
+          "C": "Pain plus a level is compression until shown otherwise",
+          "D": "It is slow, with no pain and no level"
+        },
+        "references": []
+      },
+      "difficulty": "medium",
+      "tags": [
+        "spinal cord"
+      ],
+      "teaches": [
+        "b-chn-cordt",
+        "b-chn-shock"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "c-chn-1",
+      "front": "Head growth in the first year?",
+      "back": "2 cm a month to 3 months, 1 cm to 6 months, half a cm to 1 year.",
+      "sourceBlockId": "b-chn-measure",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-2",
+      "front": "Flat head: which way does the ear go?",
+      "back": "Forward in positional flattening. Back in lambdoid synostosis.",
+      "sourceBlockId": "b-chn-flat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-3",
+      "front": "Commonest single seam to close early, and its shape?",
+      "back": "Sagittal. A long, narrow head.",
+      "sourceBlockId": "b-chn-synos",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-4",
+      "front": "Chiari I on MRI?",
+      "back": "Tonsils 5 mm or more below the skull opening.",
+      "sourceBlockId": "b-chn-malf",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-5",
+      "front": "Boy with hydrocephalus and folded thumbs?",
+      "back": "X-linked aqueduct stenosis, L1CAM gene.",
+      "sourceBlockId": "b-chn-cause",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-6",
+      "front": "Best candidate for ETV?",
+      "back": "Block inside the brain, over 1 year old, no past infection.",
+      "sourceBlockId": "b-chn-treat",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-7",
+      "front": "Commonest germs in a shunt infection, and when?",
+      "back": "Staphylococci, mostly in the first 6 months.",
+      "sourceBlockId": "b-chn-shunt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-8",
+      "front": "Acetazolamide for hydrocephalus after a preterm bleed?",
+      "back": "Not recommended. It does not prevent a shunt.",
+      "sourceBlockId": "b-chn-acet",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-9",
+      "front": "Dressing for an open spine?",
+      "back": "Sterile gauze soaked in warm saline, under plastic film.",
+      "sourceBlockId": "b-chn-day1",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-10",
+      "front": "When should an open spine be closed?",
+      "back": "Within 48 hours.",
+      "sourceBlockId": "b-chn-close",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-11",
+      "front": "Bladder pressure that harms the kidneys?",
+      "back": "40 cm of water or more.",
+      "sourceBlockId": "b-chn-bladder",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-12",
+      "front": "New weakness in a child with spina bifida: two things to check?",
+      "back": "The shunt first, then a tethered cord.",
+      "sourceBlockId": "b-chn-teth",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-13",
+      "front": "Which dimple needs no scan?",
+      "back": "In the cleft, under 2.5 cm from the anus, under 5 mm, floor seen, normal skin.",
+      "sourceBlockId": "b-chn-dimple",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-14",
+      "front": "Steroid dose in transverse myelitis?",
+      "back": "Methylprednisolone 30 mg/kg a day, at most 1 g, for 3 to 5 days.",
+      "sourceBlockId": "b-chn-cordt",
+      "kind": "manual"
+    },
+    {
+      "id": "c-chn-15",
+      "front": "Folic acid after a baby with a neural tube defect?",
+      "back": "5 mg a day, from a month before conception to 12 weeks.",
+      "sourceBlockId": "b-chn-folate",
+      "kind": "manual"
+    }
+  ]
+}
